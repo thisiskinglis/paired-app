@@ -1,0 +1,38 @@
+{
+  "name": "PINEAPPLE EXPRESS",
+  "short_name": "PINEAPPLE EXPRESS",
+  "description": "Couples \u2022 Double Dates \u2022 New Friends. Pineapple Express.",
+  "start_url": "https://akchally.com/",
+  "scope": "https://akchally.com/",
+  "id": "https://akchally.com/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140A18",
+  "theme_color": "#2DFF6B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
