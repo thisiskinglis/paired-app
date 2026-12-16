@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Pineapple Express — WHERE EXCLUSIVE COUPLES MEET</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
-<script src="https://cdn.jsdelivr.net/npm/@sb/sb-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVE COUPLES MEET, Find your third, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial,sans-serif;cursor:pointer}
@@ -107,6 +107,7 @@ async function submitAuth(){
   closeAuth(); await loadSession();
 }
 async function loadSession(){
+  if(!sb){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh.'; return; }
   const {data:{user}}=await sb.auth.getUser(); if(!user){hideAll();document.getElementById("gate").style.display="flex";return}
   currentUser=user;
   const {data:prof}=await sb.from("profiles").select("*").eq("id",user.id).single();
