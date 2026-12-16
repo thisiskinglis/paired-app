@@ -5,243 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Pineapple Express — WHERE EXCLUSIVE COUPLES MEET</title>
 <link rel="manifest" href="manifest.json">
-<!-- ============================================================
-  THE PINEAPPLE EXPRESS — CLEAN START v2
-  ONE FILE. FULLY EDITABLE. SEARCHABLE.
-  HOW TO EDIT A SENTENCE:
-  1. Open this file in your editor
-  2. Press Ctrl+F (or Cmd+F)
-  3. Search for the sentence, e.g. WHERE EXCLUSIVE COUPLES MEET
-  4. Change it, Save, Re-deploy
-  LOGO: File must be named exactly logo.png, in SAME folder as this index.html
-  ADMIN LOGIN (demo/dev only — change this before launch):
-  Email: admin@pineappleexpress.co.za
-  Password: Admin2026!
-============================================================ -->
+<meta name="theme-color" content="#0a0a0a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- EDIT ME: Search Ctrl+F for WHERE EXCLUSIVE COUPLES MEET, Find your third, ADMIN_EMAIL, Gold — 3 photos to change any sentence -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}
-a,button{font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial,sans-serif;cursor:pointer}
 #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
-.gate-wrap{max-width:480px;width:100%}
-.gate-logo{width:min(280px,78vw);height:auto;display:block;margin:0 auto 22px;border-radius:999px;object-fit:cover}
+.gate-wrap{max-width:480px;width:100%}.gate-logo{width:min(280px,78vw);height:auto;display:block;margin:0 auto 22px;border-radius:999px;object-fit:cover}
 .slogan{font-size:12px;letter-spacing:.35em;color:#c9a86a;text-transform:uppercase;margin-bottom:16px}
 .gate-wrap h1{font-weight:400;font-size:38px;line-height:1.15;margin-bottom:26px}
-.btn{display:block;width:100%;max-width:420px;margin:10px auto;background:#d4af5e;color:#000;font-weight:700;padding:16px;border-radius:999px;border:none;cursor:pointer;font-size:16px;text-align:center;text-decoration:none}
-.btn-outline{background:transparent;color:#f5ead1;border:1px solid #c9a86a}
-.btn-small{padding:10px 14px;font-size:13px;width:auto;display:inline-block;margin:4px}
-.gate-note{font-size:12px;opacity:.6;margin-top:14px;line-height:1.5;font-family:Arial}
-.gate-note b{color:#c9a86a}
-#app,#admin{display:none}
-.top{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #2a2416;padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:10}
-.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-.top b{letter-spacing:.18em;font-size:14px}
-.top small{display:block;font-size:10px;letter-spacing:.3em;color:#c9a86a;font-family:Arial}
+.btn{display:block;width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#e6c87a,#c9a86a);color:#000;font-weight:700;padding:16px;border-radius:999px;border:none;font-size:16px;text-align:center;text-decoration:none}
+.btn-outline{background:transparent;color:#f5ead1;border:1px solid #c9a86a}.btn-small{padding:10px 14px;font-size:13px;width:auto;display:inline-block;margin:4px}
+.gate-note{font-size:12px;opacity:.6;margin-top:14px;line-height:1.5;font-family:Arial}.gate-note b{color:#c9a86a}
+#app,#admin,#setup{display:none}
+.top{position:sticky;top:0;background:rgba(10,10,10,.96);backdrop-filter:blur(8px);border-bottom:1px solid #2a2416;padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:20}
+.top img.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #c9a86a}
+.top b{letter-spacing:.16em;font-size:14px}.top small{display:block;font-size:9px;letter-spacing:.28em;color:#c9a86a;font-family:Arial}
 .top .spacer{flex:1}
+.profile-icon{width:44px;height:44px;border-radius:50%;border:1.5px solid #d4af5e;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0}
+.profile-icon img{width:100%;height:100%;object-fit:cover}
 .wrap{max-width:560px;margin:0 auto;padding:16px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px}
-.tabs button{background:#1a1a1a;color:#f5ead1;border:1px solid #333;padding:10px 12px;border-radius:999px;cursor:pointer;font-size:13px}
-.tabs button.active{background:#d4af5e;color:#000}
-.card{background:#141414;border:1px solid #2a2416;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h2{font-size:20px;margin-bottom:8px}
-.card p{font-family:Arial;font-size:14px;line-height:1.6;opacity:.85}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px}.tabs button{background:#1a1a1a;color:#f5ead1;border:1px solid #333;padding:10px 12px;border-radius:999px;font-size:13px}.tabs button.active{background:#d4af5e;color:#000}
+.card{background:linear-gradient(180deg,#171713,#101010);border:1px solid #2a2416;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{font-size:20px;margin-bottom:8px}.card p{font-family:Arial;font-size:14px;line-height:1.6;opacity:.85}
 .pill{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;border-radius:999px;padding:4px 10px;font-family:Arial;font-size:11px;margin:4px 4px 0 0}
-input,select,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin:8px 0;font-family:Arial}
-label{font-family:Arial;font-size:12px;opacity:.7}
-.couple{display:flex;gap:12px;align-items:center}
-.avatar{width:64px;height:64px;min-width:64px;border-radius:50%;background:#d4af5e;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px}
-.chat{border:1px solid #2a2416;border-radius:12px;padding:12px;margin-top:10px;font-family:Arial}
-.msg{background:#1f1a10;padding:10px;border-radius:12px;margin:8px 0;font-size:14px}
-.msg.me{background:#d4af5e;color:#000}
-.small{font-family:Arial;font-size:12px;opacity:.6}
-.gold{color:#d4af5e}
-.row{display:flex;gap:8px}
-.row button{flex:1;padding:12px;border-radius:999px;cursor:pointer;border:1px solid #333;background:#222;color:#fff}
-.row button.goldbtn{background:#d4af5e;color:#000;border:none;font-weight:700}
+input,select,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:12px;margin:8px 0;font-family:Arial}
+label{font-family:Arial;font-size:12px;opacity:.7}.couple{display:flex;gap:12px;align-items:center}
+.avatar{width:68px;height:68px;min-width:68px;border-radius:50%;background:#d4af5e;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;border:2px solid #c9a86a}.avatar img{width:100%;height:100%;object-fit:cover}
+.chat{border:1px solid #2a2416;border-radius:12px;padding:12px;margin-top:10px;font-family:Arial}.msg{background:#1f1a10;padding:10px;border-radius:12px;margin:8px 0;font-size:14px}.msg.me{background:#d4af5e;color:#000}
+.small{font-family:Arial;font-size:12px;opacity:.6}.gold{color:#d4af5e}.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff}.row button.goldbtn{background:#d4af5e;color:#000;border:none;font-weight:700}
 footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.5}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px;z-index:50;overflow:auto}
-.modal.open{display:flex}
-.modal-box{background:#141414;border:1px solid #2a2416;border-radius:20px;padding:22px;max-width:440px;width:100%;margin:auto}
-.modal-box h2{margin-bottom:6px}
-.err{color:#ff8a8a;font-family:Arial;font-size:13px;display:none;margin:6px 0}
-.ok{color:#9be7a8;font-family:Arial;font-size:13px;display:none;margin:6px 0}
-table{width:100%;border-collapse:collapse;font-family:Arial;font-size:13px}
-th,td{border-bottom:1px solid #2a2416;padding:8px;text-align:left;vertical-align:top}
-.badge{background:#d4af5e;color:#000;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px;z-index:50;overflow:auto}.modal.open{display:flex}.modal-box{background:#141414;border:1px solid #2a2416;border-radius:20px;padding:22px;max-width:460px;width:100%;margin:auto}.err{color:#ff8a8a;font-family:Arial;font-size:13px;display:none;margin:6px 0}.ok{color:#9be7a8;font-family:Arial;font-size:13px;display:none;margin:6px 0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.photo-slot{aspect-ratio:1;border:1.5px dashed #444;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:#1a1a1a;font-size:28px;cursor:pointer}.photo-slot img{width:100%;height:100%;object-fit:cover}.photo-slot span{position:absolute;bottom:4px;right:6px;font-size:16px;background:rgba(0,0,0,.6);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.cover{width:100%;height:180px;border-radius:16px;object-fit:cover;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:48px}
+.install{position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;background:#d4af5e;color:#000;padding:14px;border-radius:16px;font-family:Arial;font-weight:700;text-align:center;display:none;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
 
-<!-- ============ SCREEN 1: PLACEHOLDER / GATE ============ -->
-<section id="gate">
-  <div class="gate-wrap">
-    <!-- LOGO — search for <img in this file, this is the main logo line -->
-    <img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
-    <div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
-    <h1>Find your third.<br>Find your couple.<br>Find your people.</h1>
-    <button class="btn" onclick="openAuth('Login')">Login</button>
-    <button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
-    <button class="btn btn-outline" onclick="openAuth('Admin Login')" style="opacity:.8;font-size:14px">Admin Login</button>
-    <p class="gate-note">18+ only • Gold &amp; Platinum members only<br><b>Durban • Cape Town • Johannesburg • Pretoria</b><br>Demo/dev build — accounts save in this browser only for now.</p>
-  </div>
-</section>
+<!-- GATE -->
+<section id="gate"><div class="gate-wrap">
+<img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
+<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
+<h1>Find your third.<br>Find your couple.<br>Find your people.</h1>
+<button class="btn" onclick="openAuth('Login')">Login</button>
+<button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
+<button class="btn btn-outline" onclick="openAuth('Admin Login')" style="opacity:.8;font-size:14px">Admin Login</button>
+<p class="gate-note">18+ only • Gold &amp; Platinum members only<br><b>Durban • Cape Town • Johannesburg • Pretoria</b><br>Installable PWA — tap Share → Add to Home Screen.</p>
+<p class="gate-note" id="pwaStatus"></p>
+</div></section>
 
-<!-- ============ AUTH POPUP: LOGIN / SIGN UP / ADMIN ============ -->
-<div class="modal" id="authModal">
-  <div class="modal-box">
-    <h2 id="authTitle">Login</h2>
-    <p class="small" style="font-family:Arial">One joint profile per couple. Couple-to-couple messaging only.</p>
-    <div id="signupFields" style="display:none">
-      <label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay">
-      <label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select>
-      <label>Membership</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select>
-      <label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label>
-    </div>
-    <label>Email</label><input id="fEmail" placeholder="you@email.com">
-    <label>Password</label><input id="fPass" type="password" placeholder="••••••••">
-    <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
-    <button class="btn" id="authBtn" onclick="submitAuth()">Continue → Enter Pineapple Express</button>
-    <button class="btn btn-outline" onclick="closeAuth()">Back</button>
-    <p class="gate-note" id="authHint">Admin? Use Admin Login on the gate — or type your admin email here, it works from Login too.</p>
-  </div>
-</div>
+<!-- AUTH -->
+<div class="modal" id="authModal"><div class="modal-box">
+<h2 id="authTitle">Login</h2><p class="small" style="font-family:Arial">One joint profile per couple. Couple-to-couple messaging only.</p>
+<div id="signupFields" style="display:none"><label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay"><label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>Membership</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select><label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label></div>
+<label>Email</label><input id="fEmail" placeholder="you@email.com"><label>Password</label><input id="fPass" type="password" placeholder="••••••••">
+<p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
+<button class="btn" onclick="submitAuth()">Continue →</button>
+<button class="btn btn-outline" onclick="closeAuth()">Back</button>
+<p class="gate-note">Admin? Use Admin Login — or type your admin email here, it works from Login too.</p>
+</div></div>
 
-<!-- ============ SCREEN 2: THE APP ============ -->
+<!-- PROFILE SETUP (first time after Sign Up) -->
+<section id="setup"><div class="wrap">
+<div class="card"><h2>✨ Create Your Couple Profile</h2><p>This is what other couples will see. You can change it anytime by tapping your profile icon at the top.</p>
+<label>Couple Names</label><input id="sCouple"><label>City</label><select id="sCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us</label><textarea id="sAbout" rows="3">We are a fun, luxe couple looking for genuine couples to share double dates and weekends with.</textarea>
+<label>Your Photos — tap + to add (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="setupPhotos"></div><input type="file" id="setupFile" accept="image/*" style="display:none">
+<button class="btn" onclick="finishSetup()">Save Profile &amp; Enter App →</button></div>
+</div></section>
+
+<!-- APP -->
 <div id="app">
-  <div class="top"><img src="logo.png" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVE COUPLES MEET</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="backToAdmin()" style="margin:0;display:none" id="backToAdminBtn">← Back to Admin</button><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
-  <div class="wrap">
-    <p class="small" style="font-family:Arial;text-align:center">Logged in as <b id="whoLabel" style="color:#d4af5e"></b> • <span id="planLabel"></span></p>
-    <div class="tabs">
-      <button class="active" onclick="showTab('discover',this)">Discover</button>
-      <button onclick="showTab('matches',this)">Matches</button>
-      <button onclick="showTab('planner',this)">Date Planner</button>
-      <button onclick="showTab('premium',this)">Premium</button>
-      <button onclick="showTab('profile',this)">Profile</button>
-    </div>
-    <div id="discover">
-      <div class="card"><h2>Discover</h2><p>Search by city • Gold = 3 photos • Platinum = 5 photos</p><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><div id="discoverList"></div></div>
-    </div>
-    <div id="matches" style="display:none">
-      <div class="card"><h2>Matches</h2><p>Couple-to-couple messaging only.</p></div>
-      <div class="card"><h2>Mia &amp; Jay</h2><div class="chat" id="chatBox"><div class="msg">Hi loves! Double date Friday?</div><div class="msg me">Yes! Dinner in Durban?</div></div><input id="chatInput" placeholder="Message Mia & Jay..."><button class="btn" onclick="sendChat()">Send Message</button></div>
-      <div class="card"><h2 class="gold">Platinum Group Chat</h2><p>Platinum members can start a group chat for everyone to see.</p><div class="chat"><div class="msg"><b>Platinum Host:</b> Welcome to Friday socials! Who is in?</div></div><input placeholder="Message the group..."><button class="btn" onclick="alert('Group message sent (demo)')">Send to Group</button></div>
-    </div>
-    <div id="planner" style="display:none">
-      <div class="card"><h2>Double Date Planner</h2><label>Pick a couple</label><select><option>Mia &amp; Jay</option><option>Nicole &amp; Sam</option><option>Ava &amp; Leo</option></select><label>Date</label><input type="date"><label>Activity</label><select><option>Dinner</option><option>Beach Picnic</option><option>Wine Tasting</option><option>Games Night</option></select><label>Location</label><select><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><button class="btn" onclick="alert('Date request sent!')">Send Date Request</button></div>
-    </div>
-    <div id="premium" style="display:none">
-      <div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVE COUPLES MEET</p></div>
-      <div class="card"><h2>Gold</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="alert('Gold checkout — add price + payment link here')">Join Gold</button></div>
-      <div class="card"><h2>Platinum</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="alert('Platinum checkout — add price + payment link here')">Join Platinum</button></div>
-    </div>
-    <div id="profile" style="display:none">
-      <div class="card"><h2>Our Profile — One Joint Profile</h2><label>Couple Names</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us</label><textarea id="pAbout" rows="4">We are a fun, luxe couple looking for genuine couples to share double dates and weekends with.</textarea><label>Photos (Gold: 3 / Platinum: 5)</label><input type="file" accept="image/*"><input type="file" accept="image/*"><input type="file" accept="image/*"><button class="btn" onclick="saveProfile()">Save Profile</button><p class="ok" id="profileOk">Profile saved.</p></div>
-    </div>
-    <footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVE COUPLES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
-  </div>
+<div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVE COUPLES MEET</small></div><div class="spacer"></div>
+<!-- PROFILE ICON — TOP RIGHT — TAP TO OPEN YOUR PROFILE -->
+<div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div>
 </div>
+<div class="wrap">
+<p class="small" style="font-family:Arial;text-align:center">Logged in as <b id="whoLabel" style="color:#d4af5e"></b> • <span id="planLabel"></span> • Tap your profile icon (top right) to edit</p>
+<div class="tabs"><button class="active" onclick="showTab('discover',this)">Discover</button><button onclick="showTab('matches',this)">Matches</button><button onclick="showTab('planner',this)">Date Planner</button><button onclick="showTab('premium',this)">Premium</button><button onclick="showTab('profile',this)">My Profile</button></div>
 
-<!-- ============ SCREEN 3: ADMIN ============ -->
-<div id="admin">
-  <div class="top"><img src="logo.png" alt="The Pineapple Express"><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY • NICOLE &amp; KAYLEE</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
-  <div class="wrap">
-    <div class="card"><h2>Admin Dashboard</h2>
-    <p style="margin-bottom:10px">Want to see the app like a client sees it? Tap this:</p>
-    <button class="btn" onclick="enterAppAsClient()">👀 View App as a Paying Couple (Platinum)</button>
-    <button class="btn btn-outline" onclick="enterAppAsClientGold()">View App as Gold Couple (3 photos)</button><p>Check updates as we develop. This is demo/dev data — saved in this browser only. Real build will move this to a secure database.</p><p><span class="badge" id="statUsers">0 couples</span> <span class="badge" id="statReports">0 reports</span></p></div>
-    <div class="card"><h2>All Couple Accounts</h2><div id="adminUsers"></div><button class="btn btn-outline" onclick="seedDemo()">Add Demo Couples (for testing)</button><button class="btn btn-outline" onclick="clearAll()">Clear Test Accounts</button></div>
-    <div class="card"><h2>Reports / Blocked</h2><div id="adminReports"></div><input id="reportInput" placeholder="e.g. Reported Mia & Jay — spam"><button class="btn" onclick="addReport()">Add Report (test)</button></div>
-    <div class="card"><h2>Dev Notes / Updates Log</h2><textarea id="devNotes" rows="5" placeholder="Write what changed today... e.g. Fixed slogan, added Admin Login, fixed logo path"></textarea><button class="btn" onclick="saveNotes()">Save Notes</button><p class="ok" id="notesOk">Notes saved.</p><div id="notesList" style="font-family:Arial;font-size:13px;margin-top:10px"></div></div>
-    <div class="card"><h2>What To Change In This File</h2><p>Search (Ctrl+F) for these exact phrases to edit sentences:<br>• WHERE EXCLUSIVE COUPLES MEET = slogan<br>• Find your third = gate headline<br>• Admin Login = admin button<br>• admin@pineappleexpress.co.za = admin email (top of file in the comment + in the code below)</p></div>
-  </div>
-</div>
+<div id="discover"><div class="card"><h2>Discover</h2><p>Real couples who signed up. Search by city.</p><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><div id="discoverList"></div></div></div>
+
+<div id="matches" style="display:none"><div class="card"><h2>Matches</h2><p>Couple-to-couple messaging only. Messages save — they stay when you come back.</p></div><div id="matchesList"></div><div class="card"><h2 class="gold">Platinum Group Chat</h2><p>Platinum members can start a group chat for everyone to see.</p><div class="chat" id="groupChat"></div><input id="groupInput" placeholder="Message the group..."><button class="btn" onclick="sendGroup()">Send to Group</button></div></div>
+
+<div id="planner" style="display:none"><div class="card"><h2>Double Date Planner</h2><label>Pick a couple</label><select id="plannerCouple"></select><label>Date</label><input type="date" id="plannerDate"><label>Activity</label><select id="plannerAct"><option>Dinner</option><option>Beach Picnic</option><option>Wine Tasting</option><option>Games Night</option></select><label>Location</label><select id="plannerLoc"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><button class="btn" onclick="sendDate()">Send Date Request</button><div id="plannerList" style="margin-top:12px;font-family:Arial;font-size:13px"></div></div></div>
+
+<div id="premium" style="display:none"><div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVE COUPLES MEET</p></div><div class="card"><h2>Gold — 3 photos</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="switchPlan('Gold — 3 photos')">Switch to Gold</button></div><div class="card"><h2>Platinum — 5 photos</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="switchPlan('Platinum — 5 photos')">Switch to Platinum</button></div></div>
+
+<div id="profile" style="display:none"><div class="card"><h2>Our Profile — One Joint Profile</h2><div class="cover" id="profileCover">🍍</div>
+<label>Couple Names</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us</label><textarea id="pAbout" rows="4"></textarea>
+<label>Your Photos — tap + to add, tap ✕ to remove (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="profilePhotos"></div><input type="file" id="profileFile" accept="image/*" style="display:none">
+<label>Membership</label><select id="pPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select>
+<button class="btn" onclick="saveProfile()">Save Changes</button><p class="ok" id="profileOk">Profile saved ✓</p>
+<button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
+
+<footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVE COUPLES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
+</div></div>
+
+<!-- ADMIN -->
+<div id="admin"><div class="top"><img src="logo.png" class="logo" alt=""><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
+<div class="wrap"><div class="card"><h2>Admin Dashboard</h2><button class="btn" onclick="enterAppAsClient()">👀 View App as Platinum Couple</button><button class="btn btn-outline" onclick="enterAppAsClientGold()">View App as Gold Couple</button><p style="margin-top:10px"><span id="statUsers"></span> • <span id="statReports"></span></p></div>
+<div class="card"><h2>All Couple Accounts</h2><div id="adminUsers"></div><button class="btn btn-outline" onclick="seedDemo()">Add Demo Couples</button><button class="btn btn-outline" onclick="clearAll()">Clear Test Accounts</button></div>
+<div class="card"><h2>Reports</h2><div id="adminReports"></div></div>
+<div class="card"><h2>Dev Notes</h2><textarea id="devNotes" rows="4" placeholder="What changed today..."></textarea><button class="btn" onclick="saveNotes()">Save Notes</button><p class="ok" id="notesOk">Notes saved.</p><div id="notesList" style="font-family:Arial;font-size:13px"></div></div>
+</div></div>
+
+<div class="install" id="installBar">📱 Install Pineapple Express — <button onclick="installPWA()" style="background:#000;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-weight:700">Install App</button> <button onclick="document.getElementById('installBar').style.display='none'" style="background:transparent;border:none;font-size:18px">✕</button></div>
 
 <script>
-// ===== EDITABLE SETTINGS — search for ADMIN_EMAIL to change admin login =====
-var ADMIN_EMAIL = "admin@pineappleexpress.co.za";
-var ADMIN_PASS = "Admin2026!";
-var currentMode = "Login";
-var currentUser = null;
-var demoCouples = [
-  {name:"Mia & Jay", city:"Durban", vibe:"Soft / Playful", about:"Looking for double dates, dinners and weekends away."},
-  {name:"Nicole & Sam", city:"Cape Town", vibe:"Luxe / Social", about:"Dinners, wine tasting, weekends away."},
-  {name:"Ava & Leo", city:"Johannesburg", vibe:"Adventurous", about:"Hikes, road trips, games nights."},
-  {name:"Zoe & Max", city:"Pretoria", vibe:"After Dark", about:"Evenings out, socials, exploring together."}
-];
-function getUsers(){try{return JSON.parse(localStorage.getItem("pe_users")||"[]")}catch(e){return []}}
-function saveUsers(u){localStorage.setItem("pe_users", JSON.stringify(u))}
-function getReports(){try{return JSON.parse(localStorage.getItem("pe_reports")||"[]")}catch(e){return []}}
-function saveReports(r){localStorage.setItem("pe_reports", JSON.stringify(r))}
-function openAuth(mode){currentMode=mode;document.getElementById("authTitle").textContent=mode;document.getElementById("signupFields").style.display=(mode==="Sign Up"?"block":"none");document.getElementById("authHint").textContent=(mode==="Admin Login"?"Admins: use your admin email + password. Founders only.":"Admin? Use Admin Login on the gate — or type your admin email here, it works from Login too.");document.getElementById("authErr").style.display="none";document.getElementById("authOk").style.display="none";document.getElementById("authModal").classList.add("open")}
+var ADMIN_EMAIL="admin@pineappleexpress.co.za";var ADMIN_PASS="Admin2026!";
+var currentMode="Login";var currentUser=null;var isAdminPreview=false;var pendingPhotos=[];var deferredPrompt=null;
+var seedCouples=[{name:"Mia & Jay",city:"Durban",vibe:"Soft / Playful",about:"Looking for double dates, dinners and weekends away.",plan:"Gold — 3 photos",photos:[]},{name:"Nicole & Sam",city:"Cape Town",vibe:"Luxe / Social",about:"Dinners, wine tasting, weekends away.",plan:"Platinum — 5 photos",photos:[]},{name:"Ava & Leo",city:"Johannesburg",vibe:"Adventurous",about:"Hikes, road trips, games nights.",plan:"Gold — 3 photos",photos:[]}];
+function getUsers(){try{return JSON.parse(localStorage.getItem("pe_users")||"[]")}catch(e){return[]}}
+function saveUsers(u){localStorage.setItem("pe_users",JSON.stringify(u))}
+function getReports(){try{return JSON.parse(localStorage.getItem("pe_reports")||"[]")}catch(e){return[]}}
+function saveReports(r){localStorage.setItem("pe_reports",JSON.stringify(r))}
+function getChats(){try{return JSON.parse(localStorage.getItem("pe_chats")||"{}")}catch(e){return{}}}
+function saveChats(c){localStorage.setItem("pe_chats",JSON.stringify(c))}
+function getDates(){try{return JSON.parse(localStorage.getItem("pe_dates")||"[]")}catch(e){return[]}}
+function saveDates(d){localStorage.setItem("pe_dates",JSON.stringify(d))}
+function openAuth(m){currentMode=m;document.getElementById("authTitle").textContent=m;document.getElementById("signupFields").style.display=(m==="Sign Up"?"block":"none");document.getElementById("authModal").classList.add("open")}
 function closeAuth(){document.getElementById("authModal").classList.remove("open")}
 function showErr(t){var e=document.getElementById("authErr");e.textContent=t;e.style.display="block"}
 function submitAuth(){
-  var email=document.getElementById("fEmail").value.trim().toLowerCase();
-  var pass=document.getElementById("fPass").value;
-  if(!email||!pass){showErr("Please enter email + password.");return}
-  // ADMIN WORKS FROM ANY LOGIN SCREEN — so you can't get locked out by tapping the wrong button
-  if(email===ADMIN_EMAIL && pass===ADMIN_PASS){closeAuth();openAdmin();return}
-  if(currentMode==="Admin Login"){
-    showErr("Wrong admin email or password. Founders only.");return
-  }
-  var users=getUsers();
-  if(currentMode==="Sign Up"){
-    var couple=document.getElementById("fCouple").value.trim();
-    var city=document.getElementById("fCity").value;
-    var plan=document.getElementById("fPlan").value;
-    if(!couple){showErr("Please enter your couple names.");return}
-    if(!document.getElementById("fAge").checked){showErr("Please confirm you are both 18+.");return}
-    if(users.find(function(u){return u.email===email})){showErr("That email already has an account. Try Login.");return}
-    var nu={email:email,pass:pass,couple:couple,city:city,plan:plan,created:new Date().toLocaleString()};
-    users.push(nu);saveUsers(users);currentUser=nu;closeAuth();enterApp();return
-  }
-  // Login
-  var found=users.find(function(u){return u.email===email && u.pass===pass});
-  if(!found){showErr("No account with that email + password. Try Sign Up.");return}
-  currentUser=found;closeAuth();enterApp();
+ var email=document.getElementById("fEmail").value.trim().toLowerCase();var pass=document.getElementById("fPass").value;
+ if(!email||!pass){showErr("Please enter email + password.");return}
+ if(email===ADMIN_EMAIL&&pass===ADMIN_PASS){closeAuth();openAdmin();return}
+ if(currentMode==="Admin Login"){showErr("Wrong admin email or password. Founders only.");return}
+ var users=getUsers();
+ if(currentMode==="Sign Up"){
+  var couple=document.getElementById("fCouple").value.trim();var city=document.getElementById("fCity").value;var plan=document.getElementById("fPlan").value;
+  if(!couple){showErr("Please enter your couple names.");return}
+  if(!document.getElementById("fAge").checked){showErr("Please confirm you are both 18+.");return}
+  if(users.find(u=>u.email===email)){showErr("That email already has an account. Try Login.");return}
+  var nu={email:email,pass:pass,couple:couple,city:city,plan:plan,about:"We are a fun, luxe couple looking for genuine couples to share double dates and weekends with.",photos:[],created:new Date().toLocaleString()};
+  users.push(nu);saveUsers(users);currentUser=nu;localStorage.setItem("pe_session",email);closeAuth();openSetup();return
+ }
+ var found=users.find(u=>u.email===email&&u.pass===pass);
+ if(!found){showErr("No account with that email + password. Try Sign Up.");return}
+ currentUser=found;localStorage.setItem("pe_session",email);closeAuth();enterApp();
 }
-function enterApp(){
-  document.getElementById("gate").style.display="none";document.getElementById("admin").style.display="none";document.getElementById("app").style.display="block";
-  document.getElementById("whoLabel").textContent=currentUser?currentUser.couple:"Guest couple";
-  document.getElementById("planLabel").textContent=currentUser?currentUser.plan:"Gold — 3 photos";
-  if(currentUser){document.getElementById("pCouple").value=currentUser.couple;document.getElementById("pCity").value=currentUser.city}
-  renderDiscover();window.scrollTo(0,0)
-}
-function openAdmin(){
-  document.getElementById("gate").style.display="none";document.getElementById("app").style.display="none";document.getElementById("admin").style.display="block";renderAdmin();window.scrollTo(0,0)
-}
-var isAdminPreview=false;
-function enterAppAsClient(){isAdminPreview=true;currentUser={email:ADMIN_EMAIL,couple:"Demo Couple (Platinum Preview)",city:"Durban",plan:"Platinum — 5 photos",created:"Admin preview"};document.getElementById("backToAdminBtn").style.display="inline-block";enterApp()}
-function enterAppAsClientGold(){isAdminPreview=true;currentUser={email:ADMIN_EMAIL,couple:"Demo Couple (Gold Preview)",city:"Durban",plan:"Gold — 3 photos",created:"Admin preview"};document.getElementById("backToAdminBtn").style.display="inline-block";enterApp()}
-function backToAdmin(){document.getElementById("backToAdminBtn").style.display="none";isAdminPreview=false;openAdmin()}
-function logout(){document.getElementById("backToAdminBtn").style.display="none";isAdminPreview=false;document.getElementById("app").style.display="none";document.getElementById("admin").style.display="none";document.getElementById("gate").style.display="flex";currentUser=null}
-function showTab(id,btn){["discover","matches","planner","premium","profile"].forEach(function(t){document.getElementById(t).style.display=(t===id?"block":"none")});document.querySelectorAll(".tabs button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active")}
+function openSetup(){hideAll();document.getElementById("setup").style.display="block";document.getElementById("sCouple").value=currentUser.couple;document.getElementById("sCity").value=currentUser.city;document.getElementById("sAbout").value=currentUser.about;pendingPhotos=[].concat(currentUser.photos||[]);renderPhotoGrid("setupPhotos",pendingPhotos,addSetupPhoto,removePending)}
+function finishSetup(){currentUser.couple=document.getElementById("sCouple").value.trim()||currentUser.couple;currentUser.city=document.getElementById("sCity").value;currentUser.about=document.getElementById("sAbout").value;currentUser.photos=pendingPhotos;persistCurrent();enterApp()}
+function persistCurrent(){var users=getUsers();var i=users.findIndex(u=>u.email===currentUser.email);if(i>=0){users[i]=currentUser;saveUsers(users)}}
+function hideAll(){["gate","app","admin","setup"].forEach(id=>document.getElementById(id).style.display="none")}
+function enterApp(){hideAll();document.getElementById("app").style.display="block";document.getElementById("whoLabel").textContent=currentUser?currentUser.couple:"Guest";document.getElementById("planLabel").textContent=currentUser?currentUser.plan:"";updateTopIcon();renderDiscover();renderMatches();renderPlanner();loadProfileForm();window.scrollTo(0,0)}
+function openAdmin(){hideAll();document.getElementById("admin").style.display="block";renderAdmin();window.scrollTo(0,0)}
+function logout(){localStorage.removeItem("pe_session");currentUser=null;isAdminPreview=false;hideAll();document.getElementById("gate").style.display="flex"}
+function backToAdmin(){openAdmin()}
+function openMyProfile(){showTab("profile",document.querySelectorAll(".tabs button")[4]);window.scrollTo(0,0)}
+function updateTopIcon(){var el=document.getElementById("topProfileIcon");if(currentUser&&currentUser.photos&&currentUser.photos[0]){el.innerHTML='<img src="'+currentUser.photos[0]+'">'}else{el.textContent="👤"}}
+function showTab(id,btn){["discover","matches","planner","premium","profile"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active")}
 function renderDiscover(){
-  var city=document.getElementById("filterCity").value;
-  var all=demoCouples.concat(getUsers().map(function(u){return {name:u.couple,city:u.city,vibe:u.plan,about:"New couple — say hi! ("+u.email+")"}}));
-  var list=all.filter(function(c){return city==="All Cities"||c.city===city});
-  document.getElementById("discoverList").innerHTML=list.map(function(c){return '<div class="card"><div class="couple"><div class="avatar">🍍</div><div><h2>'+c.name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+c.vibe+' — '+c.about+'</p><span class="pill">'+c.city+'</span><span class="pill">'+c.vibe+'</span><div class="row" style="margin-top:12px"><button onclick="alert(\'Passed\')">Pass</button><button class="goldbtn" onclick="alert(\'Liked — match request sent\')">Like Couple</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="addReportFrom(\''+c.name+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="addReportFrom(\''+c.name+'\');return false" style="color:#fff">Report</a></p></div>'}).join("") || "<p class='small' style='font-family:Arial'>No couples in this city yet.</p>";
+ var city=document.getElementById("filterCity").value;
+ var all=seedCouples.concat(getUsers().filter(u=>!currentUser||u.email!==currentUser.email).map(u=>({name:u.couple,city:u.city,vibe:u.plan,about:u.about,plan:u.plan,photos:u.photos||[],email:u.email})));
+ var list=all.filter(c=>city==="All Cities"||c.city===city);
+ document.getElementById("discoverList").innerHTML=list.map(c=>{
+  var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>';
+  return '<div class="card"><div class="couple">'+img+'<div><h2>'+c.name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+c.vibe+' — '+c.about+'</p><span class="pill">'+c.city+'</span><span class="pill">'+c.plan+'</span><div class="row" style="margin-top:12px"><button onclick="alert(\'Passed\')">Pass</button><button class="goldbtn" onclick="likeCouple(\''+c.name.replace(/'/g,"")+'\')">Like Couple</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="addReportFrom(\''+c.name.replace(/'/g,"")+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="addReportFrom(\''+c.name.replace(/'/g,"")+'\');return false" style="color:#fff">Report</a></p></div>'}).join("")||"<p class='small'>No couples in this city yet — be the first!</p>";
 }
-function sendChat(){var v=document.getElementById("chatInput").value.trim();if(!v)return;var d=document.createElement("div");d.className="msg me";d.textContent=v;document.getElementById("chatBox").appendChild(d);document.getElementById("chatInput").value=""}
+function likeCouple(name){var chats=getChats();var key="chat_"+name;if(!chats[key])chats[key]=[{who:"them",text:"Hi loves! Thanks for liking us — want to plan a double date?"}];saveChats(chats);renderMatches();showTab("matches",document.querySelectorAll(".tabs button")[1]);alert("Liked "+name+" — chat opened in Matches");}
+function renderMatches(){
+ var chats=getChats();var keys=Object.keys(chats);
+ document.getElementById("matchesList").innerHTML=keys.length?keys.map(k=>{
+  var name=k.replace("chat_","");var msgs=chats[k].map(m=>'<div class="msg '+(m.who==="me"?"me":"")+'">'+m.text+'</div>').join("");
+  return '<div class="card"><h2>'+name+'</h2><div class="chat" id="chat_'+name+'">'+msgs+'</div><input id="in_'+name+'" placeholder="Message '+name+'..."><button class="btn" onclick="sendTo(\''+name+'\')">Send Message</button></div>'}).join(""):'<div class="card"><p>Like a couple in Discover to start a chat. Your chats save and stay here.</p></div>';
+ var g=chats["group"]||[{who:"them",text:"Welcome to Friday socials! Who is in?"}];document.getElementById("groupChat").innerHTML=g.map(m=>'<div class="msg '+(m.who==="me"?"me":"")+'">'+m.text+'</div>').join("");
+ // planner couple options
+ var all=seedCouples.concat(getUsers().map(u=>u.couple));document.getElementById("plannerCouple").innerHTML=all.map(n=>"<option>"+n+"</option>").join("");
+ var ds=getDates();document.getElementById("plannerList").innerHTML=ds.length?("<b>Your dates:</b><br>"+ds.map(d=>d.couple+" — "+d.date+" — "+d.act+" — "+d.loc).join("<br>")):"No dates yet.";
+}
+function sendTo(name){var inp=document.getElementById("in_"+name);var v=inp.value.trim();if(!v)return;var chats=getChats();var k="chat_"+name;if(!chats[k])chats[k]=[];chats[k].push({who:"me",text:v});saveChats(chats);inp.value="";renderMatches()}
+function sendGroup(){var v=document.getElementById("groupInput").value.trim();if(!v)return;var chats=getChats();if(!chats["group"])chats["group"]=[];chats["group"].push({who:"me",text:v});saveChats(chats);document.getElementById("groupInput").value="";renderMatches()}
+function sendDate(){var d={couple:document.getElementById("plannerCouple").value,date:document.getElementById("plannerDate").value,act:document.getElementById("plannerAct").value,loc:document.getElementById("plannerLoc").value};var a=getDates();a.push(d);saveDates(a);renderMatches();alert("Date request sent to "+d.couple+"!")}
+function renderPlanner(){renderMatches()}
+function switchPlan(p){if(!currentUser)return;currentUser.plan=p;persistCurrent();document.getElementById("planLabel").textContent=p;alert("Switched to "+p+" — photo limit updated.");loadProfileForm()}
+function loadProfileForm(){if(!currentUser)return;document.getElementById("pCouple").value=currentUser.couple;document.getElementById("pCity").value=currentUser.city;document.getElementById("pAbout").value=currentUser.about;document.getElementById("pPlan").value=currentUser.plan;pendingPhotos=[].concat(currentUser.photos||[]);renderPhotoGrid("profilePhotos",pendingPhotos,addProfilePhoto,removePending);var cov=document.getElementById("profileCover");cov.innerHTML=currentUser.photos&&currentUser.photos[0]?'<img src="'+currentUser.photos[0]+'" style="width:100%;height:100%;object-fit:cover;border-radius:16px">':"🍍"}
+function renderPhotoGrid(elId,photos,addFn,removeFn){
+ var max=currentUser&&currentUser.plan&&currentUser.plan.indexOf("Platinum")>=0?5:3;
+ var html="";
+ for(var i=0;i<max;i++){if(photos[i]){html+='<div class="photo-slot"><img src="'+photos[i]+'"><span onclick="removePhoto('+i+',\''+elId+'\')">✕</span></div>'}else{html+='<div class="photo-slot" onclick="addPhoto(\''+elId+'\')">+</div>'}}
+ document.getElementById(elId).innerHTML=html;
+}
+function addPhoto(elId){var inp=elId==="setupPhotos"?document.getElementById("setupFile"):document.getElementById("profileFile");inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){pendingPhotos.push(ev.target.result);renderPhotoGrid(elId,pendingPhotos);if(elId==="profilePhotos"){}else{};updateTopIconPreview()};r.readAsDataURL(f);inp.value=""};inp.click()}
+function addSetupPhoto(){} function addProfilePhoto(){}
+function removePhoto(i,elId){pendingPhotos.splice(i,1);renderPhotoGrid(elId,pendingPhotos)}
+function removePending(i){pendingPhotos.splice(i,1)}
+function updateTopIconPreview(){if(pendingPhotos[0])document.getElementById("topProfileIcon").innerHTML='<img src="'+pendingPhotos[0]+'">'}
 function saveProfile(){
-  if(!currentUser)return;
-  var users=getUsers();var idx=users.findIndex(function(u){return u.email===currentUser.email});
-  if(idx>=0){users[idx].couple=document.getElementById("pCouple").value;users[idx].city=document.getElementById("pCity").value;saveUsers(users);currentUser=users[idx];document.getElementById("whoLabel").textContent=currentUser.couple}
-  document.getElementById("profileOk").style.display="block";setTimeout(function(){document.getElementById("profileOk").style.display="none"},2000)
+ if(!currentUser)return;
+ currentUser.couple=document.getElementById("pCouple").value.trim()||currentUser.couple;currentUser.city=document.getElementById("pCity").value;currentUser.about=document.getElementById("pAbout").value;currentUser.plan=document.getElementById("pPlan").value;currentUser.photos=pendingPhotos;persistCurrent();updateTopIcon();document.getElementById("whoLabel").textContent=currentUser.couple;document.getElementById("planLabel").textContent=currentUser.plan;document.getElementById("profileOk").style.display="block";setTimeout(()=>document.getElementById("profileOk").style.display="none",2000);renderDiscover();
 }
-function renderAdmin(){
-  var users=getUsers();var reports=getReports();
-  document.getElementById("statUsers").textContent=users.length+" couples";
-  document.getElementById("statReports").textContent=reports.length+" reports";
-  document.getElementById("adminUsers").innerHTML=users.length?("<table><tr><th>Couple</th><th>Email</th><th>City / Plan</th><th>Created</th></tr>"+users.map(function(u){return "<tr><td><b>"+u.couple+"</b></td><td>"+u.email+"</td><td>"+u.city+"<br>"+u.plan+"</td><td>"+(u.created||"")+"</td></tr>"}).join("")+"</table>"):"<p class='small' style='font-family:Arial'>No sign-ups yet. Tap 'Add Demo Couples' to test, or Sign Up as a couple from the gate.</p>";
-  document.getElementById("adminReports").innerHTML=reports.length?reports.map(function(r){return "<p style='font-family:Arial;font-size:13px'>• "+r+"</p>"}).join(""):"<p class='small' style='font-family:Arial'>No reports yet.</p>";
-  var notes=localStorage.getItem("pe_notes")||"";document.getElementById("devNotes").value=notes;document.getElementById("notesList").innerHTML=notes?"<b>Saved notes:</b><br>"+notes.replace(/\n/g,"<br>"):"";
-}
-function addReportFrom(name){var r="Reported / Blocked: "+name+" — "+new Date().toLocaleString();var a=getReports();a.push(r);saveReports(a);alert(r+" (saved — see Admin > Reports)")}
-function addReport(){var v=document.getElementById("reportInput").value.trim();if(!v)return;var a=getReports();a.push(v+" — "+new Date().toLocaleString());saveReports(a);document.getElementById("reportInput").value="";renderAdmin()}
-function seedDemo(){var u=getUsers();["Mia & Jay","Nicole & Sam","Ava & Leo"].forEach(function(n,i){if(!u.find(function(x){return x.couple===n})){u.push({email:"demo"+i+"@test.com",pass:"demo",couple:n,city:["Durban","Cape Town","Johannesburg"][i],plan:i===2?"Platinum — 5 photos":"Gold — 3 photos",created:new Date().toLocaleString()})}});saveUsers(u);renderAdmin()}
+function enterAppAsClient(){isAdminPreview=true;currentUser={email:ADMIN_EMAIL,couple:"Demo Couple (Platinum Preview)",city:"Durban",plan:"Platinum — 5 photos",about:"Admin preview — testing as a paying Platinum couple.",photos:[],created:"Admin preview"};enterApp()}
+function enterAppAsClientGold(){isAdminPreview=true;currentUser={email:ADMIN_EMAIL,couple:"Demo Couple (Gold Preview)",city:"Durban",plan:"Gold — 3 photos",about:"Admin preview — testing as a paying Gold couple.",photos:[],created:"Admin preview"};enterApp()}
+function renderAdmin(){var users=getUsers();var reports=getReports();document.getElementById("statUsers").textContent=users.length+" couples";document.getElementById("statReports").textContent=reports.length+" reports";document.getElementById("adminUsers").innerHTML=users.length?users.map(u=>"<p style='font-family:Arial;font-size:13px'>• <b>"+u.couple+"</b> — "+u.email+" — "+u.city+" — "+u.plan+" — "+(u.created||"")+"</p>").join(""):"<p class='small'>No sign-ups yet.</p>";document.getElementById("adminReports").innerHTML=reports.length?reports.map(r=>"<p style='font-family:Arial;font-size:13px'>• "+r+"</p>").join(""):"<p class='small'>No reports yet.</p>";var notes=localStorage.getItem("pe_notes")||"";document.getElementById("devNotes").value=notes;document.getElementById("notesList").innerHTML=notes?"<b>Saved:</b><br>"+notes.replace(/\n/g,"<br>"):""}
+function addReportFrom(n){var r="Reported / Blocked: "+n+" — "+new Date().toLocaleString();var a=getReports();a.push(r);saveReports(a);alert(r+" (saved — see Admin > Reports)")}
+function seedDemo(){var u=getUsers();["Mia & Jay","Nicole & Sam","Ava & Leo"].forEach((n,i)=>{if(!u.find(x=>x.couple===n))u.push({email:"demo"+i+"@test.com",pass:"demo",couple:n,city:["Durban","Cape Town","Johannesburg"][i],plan:i===2?"Platinum — 5 photos":"Gold — 3 photos",about:"Demo couple",photos:[],created:new Date().toLocaleString()})});saveUsers(u);renderAdmin()}
 function clearAll(){if(!confirm("Clear all test accounts + reports?"))return;localStorage.removeItem("pe_users");localStorage.removeItem("pe_reports");renderAdmin()}
 function saveNotes(){localStorage.setItem("pe_notes",document.getElementById("devNotes").value);document.getElementById("notesOk").style.display="block";renderAdmin()}
+function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById("installBar").style.display="none"})}else{alert("On iPhone: Share → Add to Home Screen. On Android: Menu → Install app / Add to Home Screen.")}}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBar").style.display="block"});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").then(()=>{document.getElementById("pwaStatus").textContent="✓ PWA ready — installable, works offline."}).catch(()=>{document.getElementById("pwaStatus").textContent="PWA: service worker needs HTTPS / GitHub Pages to install."})})}
+// Auto-login if session exists
+(function(){var s=localStorage.getItem("pe_session");if(s){var u=getUsers().find(x=>x.email===s);if(u){currentUser=u;enterApp()}}})();
 renderDiscover();
 </script>
 </body>
