@@ -36,7 +36,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <button class="btn" onclick="openAuth('Login')">Login</button>
 <button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
 <button class="btn btn-outline" onclick="openAuth('Admin Login')" style="opacity:.8;font-size:14px">Admin Login</button>
-<p class="gate-note">18+ only • Gold &amp; Platinum members only<br><b>Durban • Cape Town • Johannesburg • Pretoria</b><br><span id="connStatus">Connecting to Supabase...</span></p>
+<p class="gate-note">18+ only • Gold &amp; Platinum members only<br><b>Durban • Cape Town • Johannesburg • Pretoria</b><br><span id="connStatus">Connecting to Supabase...</span><br><span id="jsErr" style="color:#ff8a8a"></span></p>
 </div></section>
 
 <div class="modal" id="authModal"><div class="modal-box">
@@ -80,13 +80,16 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <script>
 const SUPABASE_URL = "https://efswyjdxftlpurrzugna.supabase.co";
 const SUPABASE_KEY = "sb_publishable__R8KOTfuyS62sa0rNiz3AQ_-RJjGRVt";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let supabase = null;
+try{ supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.warn('Supabase CDN failed', e); }
+function needSupabase(){ if(!supabase){ showErr('Still connecting to Supabase — wait 3 seconds and try again. If this keeps happening, hard-refresh (hold refresh) to clear the old cached app.'); return false; } return true; }
 let currentMode="Login"; let currentUser=null; let currentProfile=null; let pendingPhotos=[]; let allProfiles=[];
-async function checkConn(){try{const {error}=await supabase.from("profiles").select("id").limit(1); document.getElementById("connStatus").textContent = error ? "⚠ Supabase connected, but tables not created yet — run the SQL I gave you in SQL Editor." : "✓ Connected to Supabase — pineapple-express";}catch(e){document.getElementById("connStatus").textContent="⚠ Could not connect — check Project URL / key and that tables exist."}}
+async function checkConn(){ if(!supabase){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh this page.'; return; } try{const {error}=await supabase.from("profiles").select("id").limit(1); document.getElementById("connStatus").textContent = error ? "⚠ Supabase connected, but tables not created yet — run the SQL I gave you in SQL Editor." : "✓ Connected to Supabase — pineapple-express";}catch(e){document.getElementById("connStatus").textContent="⚠ Could not connect — check Project URL / key and that tables exist."}}
 function openAuth(m){currentMode=m;document.getElementById("authTitle").textContent=m;document.getElementById("signupFields").style.display=(m==="Sign Up"?"block":"none");document.getElementById("authModal").classList.add("open")}
 function closeAuth(){document.getElementById("authModal").classList.remove("open")}
 function showErr(t){var e=document.getElementById("authErr");e.textContent=t;e.style.display="block"}
 async function submitAuth(){
+  if(!needSupabase()) return;
   var email=document.getElementById("fEmail").value.trim().toLowerCase(); var pass=document.getElementById("fPass").value;
   if(!email||!pass){showErr("Please enter email + password.");return}
   if(currentMode==="Sign Up"){
@@ -173,7 +176,8 @@ function enterAppAsClient(){ alert("In the real Supabase version, Admins view th
 async function renderAdmin(){ const {data:users}=await supabase.from("profiles").select("*").order("created_at",{ascending:false}); const {data:reps}=await supabase.from("reports").select("*, reporter:profiles!reports_reporter_id_fkey(couple_name), reported:profiles!reports_reported_id_fkey(couple_name)"); document.getElementById("adminUsers").innerHTML=(users||[]).map(u=>"<div class='card'><b>"+u.couple_name+"</b> — "+u.email+" — "+u.city+" — "+u.plan+"<br>Approved: "+(u.is_approved?"YES ✓":"NO — awaiting")+" • Admin: "+(u.is_admin?"YES":"no")+"<br><button class='btn btn-small' onclick=\"approveUser('"+u.id+"',true)\">Approve</button><button class='btn btn-small btn-outline' onclick=\"approveUser('"+u.id+"',false)\">Unapprove</button><button class='btn btn-small btn-outline' onclick=\"makeAdmin('"+u.id+"')\">Make Admin</button></div>").join("")||"No users yet."; document.getElementById("adminReports").innerHTML=(reps||[]).length?reps.map(r=>"<p style='font-family:Arial;font-size:13px'>• "+(r.reporter?r.reporter.couple_name:"")+" reported "+(r.reported?r.reported.couple_name:"")+" — "+r.reason+"</p>").join(""):"No reports yet."; }
 async function approveUser(id,val){ await supabase.from("profiles").update({is_approved:val}).eq("id",id); renderAdmin(); }
 async function makeAdmin(id){ if(!confirm("Make this user an admin? Founders only."))return; await supabase.from("profiles").update({is_admin:true}).eq("id",id); renderAdmin(); }
-if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").catch(()=>{}) }) }
+if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{}); }) }
+window.addEventListener('error', e=>{ var el=document.getElementById('jsErr'); if(el) el.textContent='Error: '+(e.message||'script failed')+' — hard-refresh.'; });
 checkConn(); loadSession();
 </script>
 </body>
