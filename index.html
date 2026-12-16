@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Pineapple Express — WHERE EXCLUSIVE COUPLES MEET</title>
+<title>The Pineapple Express — WHERE EXCLUSIVES MEET</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVE COUPLES MEET, Find your third, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
+<!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVES MEET, Find your third, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial,sans-serif;cursor:pointer}
 #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.gate-wrap{max-width:480px;width:100%}.gate-logo{width:min(280px,78vw);height:auto;display:block;margin:0 auto 22px;border-radius:999px;object-fit:cover}
@@ -31,7 +31,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <body>
 <section id="gate"><div class="gate-wrap">
 <img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
-<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
+<div class="slogan">WHERE EXCLUSIVES MEET</div>
 <h1>Find your third.<br>Find your couple.<br>Find your people.</h1>
 <button class="btn" onclick="openAuth('Login')">Login</button>
 <button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
@@ -55,20 +55,20 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <button class="btn" onclick="finishSetup()">Save Profile &amp; Enter App →</button></div></div></section>
 
 <div id="app">
-<div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVE COUPLES MEET</small></div><div class="spacer"></div><div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div></div>
+<div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVES MEET</small></div><div class="spacer"></div><div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div></div>
 <div class="wrap">
 <p class="small" style="font-family:Arial;text-align:center">Logged in as <b id="whoLabel" style="color:#d4af5e"></b> • <span id="planLabel"></span> • Tap your profile icon (top right) to edit • <span id="approveLabel"></span></p>
 <div class="tabs"><button class="active" onclick="showTab('discover',this)">Discover</button><button onclick="showTab('matches',this)">Matches</button><button onclick="showTab('planner',this)">Date Planner</button><button onclick="showTab('premium',this)">Premium</button><button onclick="showTab('profile',this)">My Profile</button></div>
 <div id="discover"><div class="card"><h2>Discover</h2><p>Real couples from Supabase. Only approved couples show here.</p><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><div id="discoverList"><p class="small">Loading couples...</p></div></div></div>
 <div id="matches" style="display:none"><div class="card"><h2>Matches</h2><p>Couple-to-couple messaging only. Messages save in Supabase.</p></div><div id="matchesList"></div><div class="card"><h2 class="gold">Platinum Group Chat</h2><p>Platinum members can start a group chat for everyone to see.</p><div class="chat" id="groupChat"></div><input id="groupInput" placeholder="Message the group..."><button class="btn" onclick="sendGroup()">Send to Group</button></div></div>
 <div id="planner" style="display:none"><div class="card"><h2>Double Date Planner</h2><label>Pick a couple</label><select id="plannerCouple"></select><label>Date</label><input type="date" id="plannerDate"><label>Activity</label><select id="plannerAct"><option>Dinner</option><option>Beach Picnic</option><option>Wine Tasting</option><option>Games Night</option></select><label>Location</label><select id="plannerLoc"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><button class="btn" onclick="sendDate()">Send Date Request</button><div id="plannerList" style="margin-top:12px;font-family:Arial;font-size:13px"></div></div></div>
-<div id="premium" style="display:none"><div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVE COUPLES MEET</p></div><div class="card"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="switchPlan('Gold — 3 photos')">Switch to Gold — R499</button></div><div class="card"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="switchPlan('Platinum — 5 photos')">Switch to Platinum — R599</button></div><div class="card"><h2>How to Pay</h2><p>For launch v1: pay via the link Nicole sends you, then Nicole approves you in Admin. Your plan updates after approval. No payment is taken in this app yet.</p></div></div>
+<div id="premium" style="display:none"><div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVES MEET</p></div><div class="card"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="switchPlan('Gold — 3 photos')">Switch to Gold — R499</button></div><div class="card"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="switchPlan('Platinum — 5 photos')">Switch to Platinum — R599</button></div><div class="card"><h2>How to Pay</h2><p>For launch v1: pay via the link Nicole sends you, then Nicole approves you in Admin. Your plan updates after approval. No payment is taken in this app yet.</p></div></div>
 <div id="profile" style="display:none"><div class="card"><h2>Our Profile — One Joint Profile</h2><div class="cover" id="profileCover">🍍</div>
 <label>Couple Names</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us</label><textarea id="pAbout" rows="4"></textarea>
 <label>Your Photos — tap + to add, tap ✕ to remove (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="profilePhotos"></div><input type="file" id="profileFile" accept="image/*" style="display:none">
 <label>Membership</label><select id="pPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select>
 <button class="btn" onclick="saveProfile()">Save Changes</button><p class="ok" id="profileOk">Profile saved ✓</p><button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
-<footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVE COUPLES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
+<footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
 </div></div>
 
 <div id="admin"><div class="top"><img src="logo.png" class="logo" alt=""><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
