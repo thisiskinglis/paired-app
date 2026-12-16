@@ -102,7 +102,7 @@ th,td{border-bottom:1px solid #2a2416;padding:8px;text-align:left;vertical-align
     <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
     <button class="btn" id="authBtn" onclick="submitAuth()">Continue → Enter Pineapple Express</button>
     <button class="btn btn-outline" onclick="closeAuth()">Back</button>
-    <p class="gate-note" id="authHint">New here? Tap Sign Up on the gate screen to create a couple account.</p>
+    <p class="gate-note" id="authHint">Admin? Use Admin Login on the gate — or type your admin email here, it works from Login too.</p>
   </div>
 </div>
 
@@ -169,15 +169,16 @@ function getUsers(){try{return JSON.parse(localStorage.getItem("pe_users")||"[]"
 function saveUsers(u){localStorage.setItem("pe_users", JSON.stringify(u))}
 function getReports(){try{return JSON.parse(localStorage.getItem("pe_reports")||"[]")}catch(e){return []}}
 function saveReports(r){localStorage.setItem("pe_reports", JSON.stringify(r))}
-function openAuth(mode){currentMode=mode;document.getElementById("authTitle").textContent=mode;document.getElementById("signupFields").style.display=(mode==="Sign Up"?"block":"none");document.getElementById("authHint").textContent=(mode==="Admin Login"?"Admins: use your admin email + password. Founders only.":"New here? Tap Sign Up on the gate screen to create a couple account.");document.getElementById("authErr").style.display="none";document.getElementById("authOk").style.display="none";document.getElementById("authModal").classList.add("open")}
+function openAuth(mode){currentMode=mode;document.getElementById("authTitle").textContent=mode;document.getElementById("signupFields").style.display=(mode==="Sign Up"?"block":"none");document.getElementById("authHint").textContent=(mode==="Admin Login"?"Admins: use your admin email + password. Founders only.":"Admin? Use Admin Login on the gate — or type your admin email here, it works from Login too.");document.getElementById("authErr").style.display="none";document.getElementById("authOk").style.display="none";document.getElementById("authModal").classList.add("open")}
 function closeAuth(){document.getElementById("authModal").classList.remove("open")}
 function showErr(t){var e=document.getElementById("authErr");e.textContent=t;e.style.display="block"}
 function submitAuth(){
   var email=document.getElementById("fEmail").value.trim().toLowerCase();
   var pass=document.getElementById("fPass").value;
   if(!email||!pass){showErr("Please enter email + password.");return}
+  // ADMIN WORKS FROM ANY LOGIN SCREEN — so you can't get locked out by tapping the wrong button
+  if(email===ADMIN_EMAIL && pass===ADMIN_PASS){closeAuth();openAdmin();return}
   if(currentMode==="Admin Login"){
-    if(email===ADMIN_EMAIL && pass===ADMIN_PASS){closeAuth();openAdmin();return}
     showErr("Wrong admin email or password. Founders only.");return
   }
   var users=getUsers();
