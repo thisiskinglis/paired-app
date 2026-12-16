@@ -108,7 +108,7 @@ th,td{border-bottom:1px solid #2a2416;padding:8px;text-align:left;vertical-align
 
 <!-- ============ SCREEN 2: THE APP ============ -->
 <div id="app">
-  <div class="top"><img src="logo.png" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVE COUPLES MEET</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
+  <div class="top"><img src="logo.png" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVE COUPLES MEET</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="backToAdmin()" style="margin:0;display:none" id="backToAdminBtn">← Back to Admin</button><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
   <div class="wrap">
     <p class="small" style="font-family:Arial;text-align:center">Logged in as <b id="whoLabel" style="color:#d4af5e"></b> • <span id="planLabel"></span></p>
     <div class="tabs">
@@ -145,7 +145,10 @@ th,td{border-bottom:1px solid #2a2416;padding:8px;text-align:left;vertical-align
 <div id="admin">
   <div class="top"><img src="logo.png" alt="The Pineapple Express"><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY • NICOLE &amp; KAYLEE</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
   <div class="wrap">
-    <div class="card"><h2>Admin Dashboard</h2><p>Check updates as we develop. This is demo/dev data — saved in this browser only. Real build will move this to a secure database.</p><p><span class="badge" id="statUsers">0 couples</span> <span class="badge" id="statReports">0 reports</span></p></div>
+    <div class="card"><h2>Admin Dashboard</h2>
+    <p style="margin-bottom:10px">Want to see the app like a client sees it? Tap this:</p>
+    <button class="btn" onclick="enterAppAsClient()">👀 View App as a Paying Couple (Platinum)</button>
+    <button class="btn btn-outline" onclick="enterAppAsClientGold()">View App as Gold Couple (3 photos)</button><p>Check updates as we develop. This is demo/dev data — saved in this browser only. Real build will move this to a secure database.</p><p><span class="badge" id="statUsers">0 couples</span> <span class="badge" id="statReports">0 reports</span></p></div>
     <div class="card"><h2>All Couple Accounts</h2><div id="adminUsers"></div><button class="btn btn-outline" onclick="seedDemo()">Add Demo Couples (for testing)</button><button class="btn btn-outline" onclick="clearAll()">Clear Test Accounts</button></div>
     <div class="card"><h2>Reports / Blocked</h2><div id="adminReports"></div><input id="reportInput" placeholder="e.g. Reported Mia & Jay — spam"><button class="btn" onclick="addReport()">Add Report (test)</button></div>
     <div class="card"><h2>Dev Notes / Updates Log</h2><textarea id="devNotes" rows="5" placeholder="Write what changed today... e.g. Fixed slogan, added Admin Login, fixed logo path"></textarea><button class="btn" onclick="saveNotes()">Save Notes</button><p class="ok" id="notesOk">Notes saved.</p><div id="notesList" style="font-family:Arial;font-size:13px;margin-top:10px"></div></div>
@@ -207,7 +210,11 @@ function enterApp(){
 function openAdmin(){
   document.getElementById("gate").style.display="none";document.getElementById("app").style.display="none";document.getElementById("admin").style.display="block";renderAdmin();window.scrollTo(0,0)
 }
-function logout(){document.getElementById("app").style.display="none";document.getElementById("admin").style.display="none";document.getElementById("gate").style.display="flex";currentUser=null}
+var isAdminPreview=false;
+function enterAppAsClient(){isAdminPreview=true;currentUser={email:ADMIN_EMAIL,couple:"Demo Couple (Platinum Preview)",city:"Durban",plan:"Platinum — 5 photos",created:"Admin preview"};document.getElementById("backToAdminBtn").style.display="inline-block";enterApp()}
+function enterAppAsClientGold(){isAdminPreview=true;currentUser={email:ADMIN_EMAIL,couple:"Demo Couple (Gold Preview)",city:"Durban",plan:"Gold — 3 photos",created:"Admin preview"};document.getElementById("backToAdminBtn").style.display="inline-block";enterApp()}
+function backToAdmin(){document.getElementById("backToAdminBtn").style.display="none";isAdminPreview=false;openAdmin()}
+function logout(){document.getElementById("backToAdminBtn").style.display="none";isAdminPreview=false;document.getElementById("app").style.display="none";document.getElementById("admin").style.display="none";document.getElementById("gate").style.display="flex";currentUser=null}
 function showTab(id,btn){["discover","matches","planner","premium","profile"].forEach(function(t){document.getElementById(t).style.display=(t===id?"block":"none")});document.querySelectorAll(".tabs button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active")}
 function renderDiscover(){
   var city=document.getElementById("filterCity").value;
