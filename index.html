@@ -209,7 +209,7 @@ async function renderDiscover(){
   document.getElementById("discoverList").innerHTML=list.map(c=>{ var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>'; return '<div class="card"><div style="margin-bottom:8px">'+planBadge(c.plan,c.is_approved)+'</div><div class="couple">'+img+'<div><h2>'+c.couple_name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+(c.about||"")+'</p><span class="pill">'+c.city+'</span>'+(c.looking_for?c.looking_for.split(',').map(x=>'<span class="pill">'+x.trim()+'</span>').join(''):'')+'<div class="row" style="margin-top:12px"><button onclick="followCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Follow</button><button class="goldbtn" onclick="messageCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Message</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="blockCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Report</a></p></div>'}).join("");
   var sel=document.getElementById("plannerCouple"); if(sel) sel.innerHTML=allProfiles.map(p=>"<option value='"+p.id+"'>"+p.couple_name+"</option>").join("");
 }
-async function followCouple(id,name){ const {error}=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id}); if(error){ if(error.message.includes("duplicate")) alert("Already following "+name); else alert(error.message); return;} alert("Following "+name+" ✓"); }
+async function followCouple(id,name){ const {error}=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id}); if(error){ if(error.message.includes("duplicate")) alert("Already following "+name); else alert(error.message); return;} alert("Following "+name+" ✓"); renderSocialLists(); }
 async function messageCouple(id,name){
   // open a chat by inserting a first message? Instead just switch to Matches and show a composer for that couple
   window._msgTarget={id:id,name:name}; showTab("matches",document.querySelectorAll(".tabs button")[1]); await renderMatches(); alert("Message "+name+" — type below and send.");
@@ -243,13 +243,21 @@ async function renderSocialLists(){
   var bEl = document.getElementById('blockedList');
   if(bEl) bEl.innerHTML = blocked.length ? blocked.map(b=>"<p style='font-family:Arial;font-size:13px'>• "+b.name+" <button class='btn btn-small btn-outline' onclick=\"unblockCouple('"+b.id+"','"+b.name.replace(/'/g,"")+"')\">Unblock</button></p>").join("") : "<p class='small'>No blocked couples.</p>";
   try{
-    var fol = await sb.from('follows').select('following_id, following:profiles!follows_following_id_fkey(couple_name, city, plan)').eq('follower_id', currentUser.id);
+    var fol = await sb.from('follows').select('following_id').eq('follower_id', currentUser.id);
     var fEl = document.getElementById('followingList');
-    if(fEl) fEl.innerHTML = (fol.data||[]).length ? (fol.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.following?f.following.couple_name:'Couple')+" — "+(f.following?f.following.city:'')+" • "+(f.following?f.following.plan:'')+"</p>").join("") : "<p class='small'>You're not following anyone yet. Follow a couple in Discover.</p>";
-    var fr = await sb.from('follows').select('follower_id, follower:profiles!follows_follower_id_fkey(couple_name, city, plan)').eq('following_id', currentUser.id);
+    if(fEl){
+      var ids=(fol.data||[]).map(x=>x.following_id);
+      if(!ids.length){ fEl.innerHTML="<p class='small'>You're not following anyone yet. Follow a couple in Discover.</p>"; }
+      else { var profs=await sb.from('profiles').select('id,couple_name,city,plan').in('id', ids); fEl.innerHTML=(profs.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+f.couple_name+" — "+f.city+" • "+f.plan+"</p>").join("")||"<p class='small'>Following list loading...</p>"; }
+    }
+    var fr = await sb.from('follows').select('follower_id').eq('following_id', currentUser.id);
     var frEl = document.getElementById('followersList');
-    if(frEl) frEl.innerHTML = (fr.data||[]).length ? (fr.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.follower?f.follower.couple_name:'Couple')+" — "+(f.follower?f.follower.city:'')+" • "+(f.follower?f.follower.plan:'')+"</p>").join("") : "<p class='small'>No followers yet. Couples will appear here when they follow you.</p>";
-  }catch(e){ /* follows table may not have FK names yet - show fallback */ }
+    if(frEl){
+      var ids2=(fr.data||[]).map(x=>x.follower_id);
+      if(!ids2.length){ frEl.innerHTML="<p class='small'>No followers yet. Couples will appear here when they follow you.</p>"; }
+      else { var profs2=await sb.from('profiles').select('id,couple_name,city,plan').in('id', ids2); frEl.innerHTML=(profs2.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+f.couple_name+" — "+f.city+" • "+f.plan+"</p>").join("")||"<p class='small'>Followers loading...</p>"; }
+    }
+  }catch(e){ console.warn('social lists', e); }
 }
 function blockCouple(id, name){
   if(!confirm('Block ' + name + '? They will not see you in Discover anymore.')) return;
