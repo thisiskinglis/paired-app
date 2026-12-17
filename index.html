@@ -206,7 +206,7 @@ function planBadge(plan, isApproved){
   return badge + ' ' + ver;
 }
 async function renderDiscover(){
-  const {data,error}=await sb.from("profiles").select("*").eq("is_approved",true).order("created_at",{ascending:false});
+  const {data,error}=await sb.from("profiles").select("*").eq("is_approved",true).eq("is_admin",false).order("created_at",{ascending:false});
   if(error){document.getElementById("discoverList").innerHTML="<p class='small'>"+error.message+"</p>";return}
   allProfiles=data||[]; var city=document.getElementById("filterCity").value;
   var blockedIds = getBlocked().map(b=>b.id); var list=allProfiles.filter(c=>c.id!==currentUser?.id && !blockedIds.includes(c.id) && (city==="All Cities"||c.city===city));
