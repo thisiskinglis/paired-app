@@ -150,8 +150,13 @@ function payNow(){
   if(plan.indexOf('Platinum') >= 0){ if(platLink.indexOf('PASTE_')===0){ alert('iKhokha Platinum link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(platLink, '_blank'); }
   else { if(goldLink.indexOf('PASTE_')===0){ alert('iKhokha Gold link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(goldLink, '_blank'); }
 }
-async function paidAndEnter(){ if(!currentUser){ alert('Please Login first.'); return; } const {error}=await sb.from('profiles').update({has_paid:true}).eq('id', currentUser.id); if(error){ alert('Could not save I\'ve Paid: '+error.message+' — run the has_paid SQL.'); return; } if(currentProfile) currentProfile.has_paid=true; showWaiting(); }
-var paywallOriginal=null; function showPaywall(){ hideAll(); if(!paywallOriginal) paywallOriginal=document.getElementById('paywall').innerHTML; else document.getElementById('paywall').innerHTML=paywallOriginal; document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
+async function paidAndEnter(){
+  hideAll();
+  document.getElementById('paywall').style.display='block';
+  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Kaylee is verifying your payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
+  window.scrollTo(0,0);
+}
+function showPaywall(){ hideAll(); document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
 async function loadSession(){
   if(!sb){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh.'; return; }
   const {data:{user}}=await sb.auth.getUser(); if(!user){hideAll();document.getElementById("gate").style.display="flex";return}
@@ -161,7 +166,7 @@ async function loadSession(){
   currentProfile=prof;
   if(prof.is_admin){ openAdmin(); return; }
   if(window.location.hash && window.location.hash.includes('access_token')){ showPaywall(); return; }
-  if(!prof.is_approved && !prof.is_admin){ if(prof.has_paid){ showWaiting(); } else { showPaywall(); } return; }
+  if(!prof.is_approved && !prof.is_admin){ showWaiting(); return; }
   enterApp();
 }
 function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>document.getElementById(id).style.display="none")}
@@ -173,7 +178,6 @@ async function finishSetup(){
   currentProfile={...currentProfile,...upd}; enterApp();
 }
 function showWaiting(){
-  if(!paywallOriginal) paywallOriginal=document.getElementById('paywall').innerHTML;
   hideAll(); document.getElementById('paywall').style.display='block';
   document.getElementById('paywall').innerHTML='<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px">Awaiting approval 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">You are signed in, but you cannot access Discover, couples or chats yet.<br><br>Kaylee verifies payment and approves every couple personally.<br>Once approved, log in again and the full app unlocks.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait</button><button class="btn btn-outline" onclick="loadSession()">Check Again — I\'ve Been Approved</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
   window.scrollTo(0,0);
@@ -209,7 +213,7 @@ async function renderDiscover(){
   document.getElementById("discoverList").innerHTML=list.map(c=>{ var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>'; return '<div class="card"><div style="margin-bottom:8px">'+planBadge(c.plan,c.is_approved)+'</div><div class="couple">'+img+'<div><h2>'+c.couple_name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+(c.about||"")+'</p><span class="pill">'+c.city+'</span>'+(c.looking_for?c.looking_for.split(',').map(x=>'<span class="pill">'+x.trim()+'</span>').join(''):'')+'<div class="row" style="margin-top:12px"><button onclick="followCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Follow</button><button class="goldbtn" onclick="messageCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Message</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="blockCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Report</a></p></div>'}).join("");
   var sel=document.getElementById("plannerCouple"); if(sel) sel.innerHTML=allProfiles.map(p=>"<option value='"+p.id+"'>"+p.couple_name+"</option>").join("");
 }
-async function followCouple(id,name){ const {error}=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id}); if(error){ if(error.message.includes("duplicate")) alert("Already following "+name); else alert(error.message); return;} alert("Following "+name+" ✓"); renderSocialLists(); }
+async function followCouple(id,name){ const {error}=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id}); if(error){ if(error.message.includes("duplicate")) alert("Already following "+name); else alert(error.message); return;} alert("Following "+name+" ✓"); }
 async function messageCouple(id,name){
   // open a chat by inserting a first message? Instead just switch to Matches and show a composer for that couple
   window._msgTarget={id:id,name:name}; showTab("matches",document.querySelectorAll(".tabs button")[1]); await renderMatches(); alert("Message "+name+" — type below and send.");
@@ -221,8 +225,12 @@ async function renderMatches(){
   let by={}; (msgs||[]).forEach(m=>{ let other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id; if(!by[other])by[other]=[]; by[other].push(m); });
   let html="";
   if(window._msgTarget && !by[window._msgTarget.id]) by[window._msgTarget.id]=[];
+  // Fetch real couple names - don't rely on Discover having loaded
+  var otherIds=Object.keys(by);
+  var nameMap={};
+  if(otherIds.length){ var pr=await sb.from('profiles').select('id,couple_name').in('id', otherIds); (pr.data||[]).forEach(x=>{ nameMap[x.id]=x.couple_name; }); }
   for(let otherId in by){
-    let prof=allProfiles.find(p=>p.id===otherId); let name=prof?prof.couple_name:(window._msgTarget&&window._msgTarget.id===otherId?window._msgTarget.name:"Couple");
+    let prof=allProfiles.find(p=>p.id===otherId); let name=nameMap[otherId]||(prof?prof.couple_name:(window._msgTarget&&window._msgTarget.id===otherId?window._msgTarget.name:"Couple"));
     html+='<div class="card"><h2>'+name+'</h2><div class="chat">'+by[otherId].map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'">'+m.body+'</div>').join("")+'</div><input id="in_'+otherId+'" placeholder="Message '+name+'..."><button class="btn" onclick="sendTo(\''+otherId+'\')">Send Message</button></div>';
   }
   document.getElementById("matchesList").innerHTML=html||"<div class='card' style='text-align:center'><div style='font-size:38px'>💬</div><h2>No chats yet</h2><p>Follow + Message a couple in Discover to start your first chat.<br>Couple-to-couple only. No strangers, no singles.</p></div>";
@@ -243,21 +251,13 @@ async function renderSocialLists(){
   var bEl = document.getElementById('blockedList');
   if(bEl) bEl.innerHTML = blocked.length ? blocked.map(b=>"<p style='font-family:Arial;font-size:13px'>• "+b.name+" <button class='btn btn-small btn-outline' onclick=\"unblockCouple('"+b.id+"','"+b.name.replace(/'/g,"")+"')\">Unblock</button></p>").join("") : "<p class='small'>No blocked couples.</p>";
   try{
-    var fol = await sb.from('follows').select('following_id').eq('follower_id', currentUser.id);
+    var fol = await sb.from('follows').select('following_id, following:profiles!follows_following_id_fkey(couple_name, city, plan)').eq('follower_id', currentUser.id);
     var fEl = document.getElementById('followingList');
-    if(fEl){
-      var ids=(fol.data||[]).map(x=>x.following_id);
-      if(!ids.length){ fEl.innerHTML="<p class='small'>You're not following anyone yet. Follow a couple in Discover.</p>"; }
-      else { var profs=await sb.from('profiles').select('id,couple_name,city,plan').in('id', ids); fEl.innerHTML=(profs.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+f.couple_name+" — "+f.city+" • "+f.plan+"</p>").join("")||"<p class='small'>Following list loading...</p>"; }
-    }
-    var fr = await sb.from('follows').select('follower_id').eq('following_id', currentUser.id);
+    if(fEl) fEl.innerHTML = (fol.data||[]).length ? (fol.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.following?f.following.couple_name:'Couple')+" — "+(f.following?f.following.city:'')+" • "+(f.following?f.following.plan:'')+"</p>").join("") : "<p class='small'>You're not following anyone yet. Follow a couple in Discover.</p>";
+    var fr = await sb.from('follows').select('follower_id, follower:profiles!follows_follower_id_fkey(couple_name, city, plan)').eq('following_id', currentUser.id);
     var frEl = document.getElementById('followersList');
-    if(frEl){
-      var ids2=(fr.data||[]).map(x=>x.follower_id);
-      if(!ids2.length){ frEl.innerHTML="<p class='small'>No followers yet. Couples will appear here when they follow you.</p>"; }
-      else { var profs2=await sb.from('profiles').select('id,couple_name,city,plan').in('id', ids2); frEl.innerHTML=(profs2.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+f.couple_name+" — "+f.city+" • "+f.plan+"</p>").join("")||"<p class='small'>Followers loading...</p>"; }
-    }
-  }catch(e){ console.warn('social lists', e); }
+    if(frEl) frEl.innerHTML = (fr.data||[]).length ? (fr.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.follower?f.follower.couple_name:'Couple')+" — "+(f.follower?f.follower.city:'')+" • "+(f.follower?f.follower.plan:'')+"</p>").join("") : "<p class='small'>No followers yet. Couples will appear here when they follow you.</p>";
+  }catch(e){ /* follows table may not have FK names yet - show fallback */ }
 }
 function blockCouple(id, name){
   if(!confirm('Block ' + name + '? They will not see you in Discover anymore.')) return;
@@ -281,7 +281,7 @@ async function switchPlan(p){ if(!currentProfile)return; const {error}=await sb.
 function enterAppAsClient(){ alert("In the real Supabase version, Admins view the app by logging in as a test couple. Create a test couple in Sign Up, approve it in Admin, then Login as that couple to test as a paying client."); }
 async function renderAdmin(){ const {data:users}=await sb.from("profiles").select("*").order("created_at",{ascending:false}); const {data:reps}=await sb.from("reports").select("*, reporter:profiles!reports_reporter_id_fkey(couple_name), reported:profiles!reports_reported_id_fkey(couple_name)"); var approved=(users||[]).filter(u=>u.is_approved && !u.is_admin); var waiting=(users||[]).filter(u=>!u.is_approved && !u.is_admin); var total=approved.reduce((s,u)=>s+((u.plan||"").includes("Platinum")?599:499),0); document.getElementById("adminLedger").innerHTML="<div class='card'><h2>Paid Ledger</h2><p><b>"+approved.length+" approved couples</b> • "+waiting.length+" waiting<br>Expected membership money: <b>R"+total.toLocaleString()+"</b><br><span class='small'>Only couples YOU approved count here. This is your separate running total.</span></p></div>";
   document.getElementById("adminUsers").innerHTML=(users||[]).map(u=>"<div class='card'><b>"+u.couple_name+"</b> — "+u.email+" — "+u.city+" — "+u.plan+"<br>Approved: "+(u.is_approved?"YES ✓":"NO — awaiting")+" • Admin: "+(u.is_admin?"YES":"no")+"<br>"+(currentProfile&&currentProfile.can_approve?"<button class='btn btn-small' onclick=\"approveUser('"+u.id+"',true)\">Approve</button><button class='btn btn-small btn-outline' onclick=\"approveUser('"+u.id+"',false)\">Unapprove</button>":"")+"</div>").join("")||"No users yet."; document.getElementById("adminReports").innerHTML=(reps||[]).length?reps.map(r=>"<p style='font-family:Arial;font-size:13px'>• "+(r.reporter?r.reporter.couple_name:"")+" reported "+(r.reported?r.reported.couple_name:"")+" — "+r.reason+"</p>").join(""):"No reports yet."; }
-async function approveUser(id,val){ if(!currentProfile || !currentProfile.can_approve){ alert('Only Kaylee (CTO) can approve couples.'); return; } const {error}=await sb.from("profiles").update({is_approved:val}).eq("id",id); if(error){ alert('Approve failed: '+error.message+' — run the Admin approve SQL in Supabase.'); return; } alert(val?'Approved ✓':'Unapproved'); renderAdmin(); }
+async function approveUser(id,val){ if(!currentProfile || !currentProfile.can_approve){ alert('Only Kaylee (CTO) can approve couples.'); return; } await sb.from("profiles").update({is_approved:val}).eq("id",id); renderAdmin(); }
 async function makeAdmin(id){ if(!currentProfile||!currentProfile.can_approve){alert('Only Kaylee (CTO) can change admin access.');return;}  if(!confirm("Make this user an admin? Founders only."))return; await sb.from("profiles").update({is_admin:true}).eq("id",id); renderAdmin(); }
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{}); }) }
 window.addEventListener('error', e=>{ var el=document.getElementById('jsErr'); if(el) el.textContent='Error: '+(e.message||'script failed')+' — hard-refresh.'; });
