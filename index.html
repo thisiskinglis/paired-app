@@ -343,7 +343,25 @@ function getLookingFor(cls){ return Array.from(document.querySelectorAll('.'+cls
 function setLookingFor(cls, val){ var arr = (val||'').split(',').map(s=>s.trim()); document.querySelectorAll('.'+cls).forEach(cb=>{ cb.checked = arr.includes(cb.value); }); }
 function loadProfileForm(){ if(!currentProfile)return; document.getElementById("pCouple").value=currentProfile.couple_name; document.getElementById("pCity").value=currentProfile.city; document.getElementById("pAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,""); setLookingFor("lookForProfile", currentProfile.looking_for || ((currentProfile.about||"").match(/^Looking for: (.*)/)||[])[1] || ""); document.getElementById("pPlan").value=currentProfile.plan; pendingPhotos=[].concat(currentProfile.photos||[]); renderPhotoGrid("profilePhotos",pendingPhotos); var cov=document.getElementById("profileCover"); cov.innerHTML=currentProfile.photos&&currentProfile.photos[0]?'<img src="'+currentProfile.photos[0]+'">':"🍍"; }
 function renderPhotoGrid(elId,photos){ var max=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?5:3; var html=""; for(var i=0;i<max;i++){ if(photos[i]){html+='<div class="photo-slot"><img src="'+photos[i]+'"><span onclick="removePhoto('+i+',\''+elId+'\')">✕</span></div>'}else{html+='<div class="photo-slot" onclick="addPhoto(\''+elId+'\')">+</div>'}} document.getElementById(elId).innerHTML=html; }
-function addPhoto(elId){ var inp=elId==="setupPhotos"?document.getElementById("setupFile"):document.getElementById("profileFile"); inp.onchange=function(e){var f=e.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(ev){pendingPhotos.push(ev.target.result); renderPhotoGrid(elId,pendingPhotos)}; r.readAsDataURL(f); inp.value=""}; inp.click(); }
+async function addPhoto(elId){
+  var inp=elId==="setupPhotos"?document.getElementById("setupFile"):document.getElementById("profileFile");
+  inp.onchange=async function(e){
+    var f=e.target.files[0]; if(!f) return;
+    var max=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?5:3;
+    if(pendingPhotos.length>=max){ alert("You can add "+max+" photos on "+currentProfile.plan); inp.value=""; return; }
+    try{
+      var ext=(f.name.split('.').pop()||'jpg').toLowerCase();
+      var path=currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+      var up=await sb.storage.from('couple-photos').upload(path, f, {upsert:false, contentType:f.type||'image/jpeg'});
+      if(up.error) throw up.error;
+      var pub=sb.storage.from('couple-photos').getPublicUrl(path);
+      pendingPhotos.push(pub.data.publicUrl);
+      renderPhotoGrid(elId,pendingPhotos);
+    }catch(err){ alert("Photo upload failed: "+err.message); }
+    inp.value="";
+  };
+  inp.click();
+}
 function removePhoto(i,elId){pendingPhotos.splice(i,1); renderPhotoGrid(elId,pendingPhotos)}
 async function saveProfile(){ if(!currentProfile)return; var lf=getLookingFor("lookForProfile"); let upd={couple_name:document.getElementById("pCouple").value.trim()||currentProfile.couple_name, city:document.getElementById("pCity").value, about:(lf?"Looking for: "+lf+"\n":"")+document.getElementById("pAbout").value, plan:document.getElementById("pPlan").value, photos:pendingPhotos, looking_for:lf}; let {error}=await sb.from("profiles").update(upd).eq("id",currentUser.id); if(error && error.message.includes('looking_for')){ delete upd.looking_for; let r=await sb.from("profiles").update(upd).eq("id",currentUser.id); error=r.error; } if(error){alert(error.message);return} currentProfile={...currentProfile,...upd}; updateTopIcon(); document.getElementById("whoLabel").textContent=currentProfile.couple_name; document.getElementById("planLabel").textContent=currentProfile.plan; document.getElementById("profileOk").style.display="block"; setTimeout(()=>document.getElementById("profileOk").style.display="none",2000); renderDiscover(); }
 async function switchPlan(p){ if(!currentProfile)return; const {error}=await sb.from("profiles").update({plan:p}).eq("id",currentUser.id); if(error){alert(error.message);return} currentProfile.plan=p; document.getElementById("planLabel").textContent=p; alert("Plan request saved as "+p+" — GOLD R499 / PLATINUM R599. Nicole will confirm payment + approval."); loadProfileForm(); }
