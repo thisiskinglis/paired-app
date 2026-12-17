@@ -1,21 +1,37 @@
 {
   "name": "The Pineapple Express",
   "short_name": "Pineapple Express",
-  "description": "WHERE EXCLUSIVE COUPLES MEET",
-  "start_url": "./index.html",
+  "description": "WHERE EXCLUSIVES MEET \u2014 Couples meeting couples.",
+  "start_url": "https://pineapple.akchally.com/",
+  "scope": "https://pineapple.akchally.com/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
