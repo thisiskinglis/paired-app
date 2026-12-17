@@ -237,8 +237,11 @@ async function renderMatches(){
   let by={}; (msgs||[]).forEach(m=>{ let other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id; if(!by[other])by[other]=[]; by[other].push(m); });
   let html="";
   if(window._msgTarget && !by[window._msgTarget.id]) by[window._msgTarget.id]=[];
+   var otherIds=Object.keys(by);
+  var nameMap={};
+  if(otherIds.length){ var pr=await sb.from('profiles').select('id,couple_name').in('id', otherIds); (pr.data||[]).forEach(x=>{ nameMap[x.id]=x.couple_name; }); }
   for(let otherId in by){
-    let prof=allProfiles.find(p=>p.id===otherId); let name=prof?prof.couple_name:(window._msgTarget&&window._msgTarget.id===otherId?window._msgTarget.name:"Couple");
+    let prof=allProfiles.find(p=>p.id===otherId); let name=nameMap[otherId]||(prof?prof.couple_name:(window._msgTarget&&window._msgTarget.id===otherId?window._msgTarget.name:"Couple"));
     html+='<div class="card"><h2>'+name+'</h2><div class="chat">'+by[otherId].map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'">'+m.body+'</div>').join("")+'</div><input id="in_'+otherId+'" placeholder="Message '+name+'..."><button class="btn" onclick="sendTo(\''+otherId+'\')">Send Message</button></div>';
   }
   document.getElementById("matchesList").innerHTML=html||"<div class='card' style='text-align:center'><div style='font-size:38px'>💬</div><h2>No chats yet</h2><p>Follow + Message a couple in Discover to start your first chat.<br>Couple-to-couple only. No strangers, no singles.</p></div>";
