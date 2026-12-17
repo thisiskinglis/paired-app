@@ -90,7 +90,11 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <label>Couple Names</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us</label><textarea id="pAbout" rows="4"></textarea>
 <label>Your Photos — tap + to add, tap ✕ to remove (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="profilePhotos"></div><input type="file" id="profileFile" accept="image/*" style="display:none">
 <label>Membership</label><select id="pPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select>
-<button class="btn" onclick="saveProfile()">Save Changes</button><p class="ok" id="profileOk">Profile saved ✓</p><button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
+<button class="btn" onclick="saveProfile()">Save Changes</button>
+<div class="card" style="margin-top:14px"><h2>Following</h2><div id="followingList"><p class="small">Loading...</p></div></div>
+<div class="card"><h2>Followers</h2><div id="followersList"><p class="small">Loading...</p></div></div>
+<div class="card"><h2>Blocked</h2><p class="small">Blocked couples won't see you in Discover. Tap Unblock to see them again.</p><div id="blockedList"><p class="small">No blocked couples.</p></div></div>
+<div class="card" style="border-color:#5a1a1a"><h2>Delete Account</h2><p class="small">Removes your profile from Discover. Your login is deleted by Nicole / Kaylee on request — message pineapple@send.akchally.com to fully delete your login.</p><button class="btn btn-outline" onclick="deleteAccount()" style="border-color:#ff8a8a;color:#ff8a8a">Delete My Profile</button></div><p class="ok" id="profileOk">Profile saved ✓</p><button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
 <footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
 </div></div>
 
@@ -174,8 +178,16 @@ async function finishSetup(){
   const {error}=await sb.from("profiles").update(upd).eq("id",currentUser.id); if(error){alert(error.message);return}
   currentProfile={...currentProfile,...upd}; enterApp();
 }
-function enterApp(){hideAll();document.getElementById("app").style.display="block";document.getElementById("whoLabel").textContent=currentProfile?currentProfile.couple_name:"";document.getElementById("planLabel").textContent=currentProfile?currentProfile.plan:"";document.getElementById("approveLabel").textContent=currentProfile&&currentProfile.is_approved?"Approved ✓":"Awaiting approval";updateTopIcon();renderDiscover();renderMatches();loadProfileForm();window.scrollTo(0,0)}
+function enterApp(){hideAll();document.getElementById("app").style.display="block";document.getElementById("whoLabel").textContent=currentProfile?currentProfile.couple_name:"";document.getElementById("planLabel").textContent=currentProfile?currentProfile.plan:"";document.getElementById("approveLabel").textContent=currentProfile&&currentProfile.is_approved?"Approved ✓":"Awaiting approval";updateTopIcon();renderDiscover();renderMatches();loadProfileForm();renderSocialLists();window.scrollTo(0,0)}
 async function openAdmin(){hideAll();document.getElementById("admin").style.display="block";await renderAdmin();window.scrollTo(0,0)}
+async function deleteAccount(){
+  if(!confirm('Delete your profile? You will disappear from Discover. This cannot be undone.')) return;
+  if(!confirm('Are you REALLY sure? Tap OK to delete.')) return;
+  const {error} = await sb.from('profiles').delete().eq('id', currentUser.id);
+  if(error){ alert('Could not delete: '+error.message+' — message Nicole / Kaylee and we will delete it for you.'); return; }
+  alert('Profile deleted. Message Nicole / Kaylee if you want your login fully removed too.');
+  await sb.auth.signOut(); currentUser=null; currentProfile=null; hideAll(); document.getElementById('gate').style.display='flex';
+}
 async function logout(){await sb.auth.signOut();currentUser=null;currentProfile=null;hideAll();document.getElementById("gate").style.display="flex"}
 function openMyProfile(){showTab("profile",document.querySelectorAll(".tabs button")[4]);window.scrollTo(0,0)}
 function updateTopIcon(){var el=document.getElementById("topProfileIcon"); if(currentProfile&&currentProfile.photos&&currentProfile.photos[0]){el.innerHTML='<img src="'+currentProfile.photos[0]+'">'}else{el.textContent="👤"}}
@@ -190,7 +202,7 @@ async function renderDiscover(){
   const {data,error}=await sb.from("profiles").select("*").eq("is_approved",true).order("created_at",{ascending:false});
   if(error){document.getElementById("discoverList").innerHTML="<p class='small'>"+error.message+"</p>";return}
   allProfiles=data||[]; var city=document.getElementById("filterCity").value;
-  var list=allProfiles.filter(c=>c.id!==currentUser?.id && (city==="All Cities"||c.city===city));
+  var blockedIds = getBlocked().map(b=>b.id); var list=allProfiles.filter(c=>c.id!==currentUser?.id && !blockedIds.includes(c.id) && (city==="All Cities"||c.city===city));
   if(!list.length){ document.getElementById("discoverList").innerHTML="<div class='card' style='text-align:center'><div style='font-size:42px'>🍍</div><h2>No couples in "+city+" yet</h2><p>Be the first exclusive couple in "+city+".<br>Invite a couple you trust — or check back soon.</p><button class='btn btn-outline' onclick=\"showTab('profile',document.querySelectorAll('.tabs button')[4])\">Complete My Profile →</button></div>"; return; }
   document.getElementById("discoverList").innerHTML=list.map(c=>{ var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>'; return '<div class="card"><div style="margin-bottom:8px">'+planBadge(c.plan,c.is_approved)+'</div><div class="couple">'+img+'<div><h2>'+c.couple_name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+(c.about||"")+'</p><span class="pill">'+c.city+'</span><div class="row" style="margin-top:12px"><button onclick="followCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Follow</button><button class="goldbtn" onclick="messageCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Message</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="blockCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Report</a></p></div>'}).join("");
   var sel=document.getElementById("plannerCouple"); if(sel) sel.innerHTML=allProfiles.map(p=>"<option value='"+p.id+"'>"+p.couple_name+"</option>").join("");
@@ -220,15 +232,34 @@ async function renderMatches(){
 async function sendTo(otherId){ var inp=document.getElementById("in_"+otherId); var v=inp.value.trim(); if(!v)return; const {error}=await sb.from("messages").insert({sender_id:currentUser.id,receiver_id:otherId,body:v}); if(error){alert(error.message);return} inp.value=""; await renderMatches(); }
 async function sendGroup(){ var v=document.getElementById("groupInput").value.trim(); if(!v)return; if(currentProfile.plan.indexOf("Platinum")<0){alert("Group chat is Platinum only — upgrade to Platinum to start a group chat.");return} const {error}=await sb.from("group_messages").insert({sender_id:currentUser.id,body:v}); if(error){alert(error.message);return} document.getElementById("groupInput").value=""; await renderMatches(); }
 async function sendDate(){ var d={sender_id:currentUser.id,receiver_id:document.getElementById("plannerCouple").value,date:document.getElementById("plannerDate").value,activity:document.getElementById("plannerAct").value,location:document.getElementById("plannerLoc").value}; const {error}=await sb.from("date_requests").insert(d); if(error){alert(error.message);return} alert("Date request sent!"); await renderMatches(); }
+function getBlocked(){ try{ return JSON.parse(localStorage.getItem('pineapple_blocked')||'[]'); }catch(e){ return []; } }
+function saveBlocked(list){ localStorage.setItem('pineapple_blocked', JSON.stringify(list)); }
+function unblockCouple(id, name){ var list = getBlocked().filter(b=>b.id!==id); saveBlocked(list); renderSocialLists(); alert('Unblocked ' + name); renderDiscover(); }
+async function renderSocialLists(){
+  if(!currentUser) return;
+  var blocked = getBlocked();
+  var bEl = document.getElementById('blockedList');
+  if(bEl) bEl.innerHTML = blocked.length ? blocked.map(b=>"<p style='font-family:Arial;font-size:13px'>• "+b.name+" <button class='btn btn-small btn-outline' onclick=\"unblockCouple('"+b.id+"','"+b.name.replace(/'/g,"")+"')\">Unblock</button></p>").join("") : "<p class='small'>No blocked couples.</p>";
+  try{
+    var fol = await sb.from('follows').select('following_id, following:profiles!follows_following_id_fkey(couple_name, city, plan)').eq('follower_id', currentUser.id);
+    var fEl = document.getElementById('followingList');
+    if(fEl) fEl.innerHTML = (fol.data||[]).length ? (fol.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.following?f.following.couple_name:'Couple')+" — "+(f.following?f.following.city:'')+" • "+(f.following?f.following.plan:'')+"</p>").join("") : "<p class='small'>You're not following anyone yet. Follow a couple in Discover.</p>";
+    var fr = await sb.from('follows').select('follower_id, follower:profiles!follows_follower_id_fkey(couple_name, city, plan)').eq('following_id', currentUser.id);
+    var frEl = document.getElementById('followersList');
+    if(frEl) frEl.innerHTML = (fr.data||[]).length ? (fr.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.follower?f.follower.couple_name:'Couple')+" — "+(f.follower?f.follower.city:'')+" • "+(f.follower?f.follower.plan:'')+"</p>").join("") : "<p class='small'>No followers yet. Couples will appear here when they follow you.</p>";
+  }catch(e){ /* follows table may not have FK names yet - show fallback */ }
+}
 function blockCouple(id, name){
   if(!confirm('Block ' + name + '? They will not see you in Discover anymore.')) return;
-  // v1: hide locally + send a report so founders can review
+  var list = getBlocked();
+  if(!list.find(b=>b.id===id)) list.push({id:id, name:name});
+  saveBlocked(list);
   allProfiles = allProfiles.filter(c=>c.id!==id);
-  renderDiscover();
+  renderDiscover(); renderSocialLists();
   reportCouple(id);
   alert('Blocked ' + name);
 }
-async function reportCouple(id){ const {error}=await sb.from("reports").insert({reporter_id:currentUser.id,reported_id:id,reason:"Reported from Discover"}); if(error){alert(error.message);return} alert("Reported — sent to Nicole & Kaylee for review."); }
+async function reportCouple(id){ var reason = prompt('Why are you reporting this couple?\nType a number:\n1 = Harassment / Rude\n2 = Fake profile\n3 = Underage / Not a real couple\n4 = Screenshots / Sharing chats outside app\n5 = Other'); if(!reason) return; var reasons = {'1':'Harassment / Rude','2':'Fake profile','3':'Underage / Not a real couple','4':'Screenshots / Sharing chats outside app','5':'Other'}; var label = reasons[reason] || ('Other: '+reason); const {error}=await sb.from("reports").insert({reporter_id:currentUser.id,reported_id:id,reason:label}); if(error){alert(error.message);return} alert('Reported — '+label+' — sent to Nicole & Kaylee for review.'); }
 function loadProfileForm(){ if(!currentProfile)return; document.getElementById("pCouple").value=currentProfile.couple_name; document.getElementById("pCity").value=currentProfile.city; document.getElementById("pAbout").value=currentProfile.about||""; document.getElementById("pPlan").value=currentProfile.plan; pendingPhotos=[].concat(currentProfile.photos||[]); renderPhotoGrid("profilePhotos",pendingPhotos); var cov=document.getElementById("profileCover"); cov.innerHTML=currentProfile.photos&&currentProfile.photos[0]?'<img src="'+currentProfile.photos[0]+'">':"🍍"; }
 function renderPhotoGrid(elId,photos){ var max=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?5:3; var html=""; for(var i=0;i<max;i++){ if(photos[i]){html+='<div class="photo-slot"><img src="'+photos[i]+'"><span onclick="removePhoto('+i+',\''+elId+'\')">✕</span></div>'}else{html+='<div class="photo-slot" onclick="addPhoto(\''+elId+'\')">+</div>'}} document.getElementById(elId).innerHTML=html; }
 function addPhoto(elId){ var inp=elId==="setupPhotos"?document.getElementById("setupFile"):document.getElementById("profileFile"); inp.onchange=function(e){var f=e.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(ev){pendingPhotos.push(ev.target.result); renderPhotoGrid(elId,pendingPhotos)}; r.readAsDataURL(f); inp.value=""}; inp.click(); }
