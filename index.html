@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Pineapple Express — WHERE EXCLUSIVE COUPLES MEET</title>
+<title>The Pineapple Express — WHERE EXCLUSIVES MEET</title>
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVE COUPLES MEET, Find your third, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
+<!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVES MEET, Find your third or fourth, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial,sans-serif;cursor:pointer}
 #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.gate-wrap{max-width:480px;width:100%}.gate-logo{width:min(280px,78vw);height:auto;display:block;margin:0 auto 22px;border-radius:999px;object-fit:cover}
@@ -31,8 +31,8 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <body>
 <section id="gate"><div class="gate-wrap">
 <img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
-<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
-<h1>Find your third.<br>Find your couple.<br>Find your people.</h1>
+<div class="slogan">WHERE EXCLUSIVES MEET</div>
+<h1>Find your third or fourth.</h1>
 <button class="btn" onclick="openAuth('Login')">Login</button>
 <button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
 <button class="btn btn-outline" onclick="openAuth('Admin Login')" style="opacity:.8;font-size:14px">Admin Login</button>
@@ -41,7 +41,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 
 
 <section id="paywall" style="display:none;min-height:100vh;padding:24px"><div class="wrap" style="text-align:center">
-<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
+<div class="slogan">WHERE EXCLUSIVES MEET</div>
 <h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Welcome, loves. 🍍<br>Email confirmed.</h1>
 <p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">Choose your membership to unlock Discover + Messaging.<br>Only Gold & Platinum members can log in.</p>
 <div class="card" style="text-align:left;margin-top:18px"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R499</button></div>
@@ -78,20 +78,20 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <button class="btn" onclick="finishSetup()">Save Profile &amp; Enter App →</button></div></div></section>
 
 <div id="app">
-<div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVE COUPLES MEET</small></div><div class="spacer"></div><div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div></div>
+<div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVES MEET</small></div><div class="spacer"></div><div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div></div>
 <div class="wrap">
 <p class="small" style="font-family:Arial;text-align:center">Logged in as <b id="whoLabel" style="color:#d4af5e"></b> • <span id="planLabel"></span> • Tap your profile icon (top right) to edit • <span id="approveLabel"></span></p>
 <div class="tabs"><button class="active" onclick="showTab('discover',this)">Discover</button><button onclick="showTab('matches',this)">Matches</button><button onclick="showTab('planner',this)">Date Planner</button><button onclick="showTab('premium',this)">Premium</button><button onclick="showTab('profile',this)">My Profile</button></div>
 <div id="discover"><div class="card"><h2>Discover</h2><p>Real couples from Supabase. Only approved couples show here.</p><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><div id="discoverList"><p class="small">Loading couples...</p></div></div></div>
 <div id="matches" style="display:none"><div class="card"><h2>Matches</h2><p>Couple-to-couple messaging only. Messages save in Supabase.</p></div><div id="matchesList"></div><div class="card"><h2 class="gold">Platinum Group Chat</h2><p>Platinum members can start a group chat for everyone to see.</p><div class="chat" id="groupChat"></div><input id="groupInput" placeholder="Message the group..."><button class="btn" onclick="sendGroup()">Send to Group</button></div></div>
 <div id="planner" style="display:none"><div class="card"><h2>Double Date Planner</h2><label>Pick a couple</label><select id="plannerCouple"></select><label>Date</label><input type="date" id="plannerDate"><label>Activity</label><select id="plannerAct"><option>Dinner</option><option>Beach Picnic</option><option>Wine Tasting</option><option>Games Night</option></select><label>Location</label><select id="plannerLoc"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><button class="btn" onclick="sendDate()">Send Date Request</button><div id="plannerList" style="margin-top:12px;font-family:Arial;font-size:13px"></div></div></div>
-<div id="premium" style="display:none"><div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVE COUPLES MEET</p></div><div class="card"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="switchPlan('Gold — 3 photos')">Switch to Gold — R499</button></div><div class="card"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="switchPlan('Platinum — 5 photos')">Switch to Platinum — R599</button></div><div class="card"><h2>How to Pay</h2><p>For launch v1: pay via the link Nicole sends you, then Nicole approves you in Admin. Your plan updates after approval. No payment is taken in this app yet.</p></div></div>
+<div id="premium" style="display:none"><div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVES MEET</p></div><div class="card"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="switchPlan('Gold — 3 photos')">Switch to Gold — R499</button></div><div class="card"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="switchPlan('Platinum — 5 photos')">Switch to Platinum — R599</button></div><div class="card"><h2>How to Pay</h2><p>For launch v1: pay via the link Nicole sends you, then Nicole approves you in Admin. Your plan updates after approval. No payment is taken in this app yet.</p></div></div>
 <div id="profile" style="display:none"><div class="card"><h2>Our Profile — One Joint Profile</h2><div class="cover" id="profileCover">🍍</div>
 <label>Couple Names</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us</label><textarea id="pAbout" rows="4"></textarea>
 <label>Your Photos — tap + to add, tap ✕ to remove (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="profilePhotos"></div><input type="file" id="profileFile" accept="image/*" style="display:none">
 <label>Membership</label><select id="pPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select>
 <button class="btn" onclick="saveProfile()">Save Changes</button><p class="ok" id="profileOk">Profile saved ✓</p><button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
-<footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVE COUPLES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
+<footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
 </div></div>
 
 <div id="admin"><div class="top"><img src="logo.png" class="logo" alt=""><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
@@ -150,7 +150,7 @@ function payNow(){
 async function paidAndEnter(){
   hideAll();
   document.getElementById('paywall').style.display='block';
-  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Nicole is checking your PayFast payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="enterApp()">Set Up My Profile →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
+  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Nicole is checking your PayFast payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="enterApp()">Set Up My Profile →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
   window.scrollTo(0,0);
 }
 function showPaywall(){ hideAll(); document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
@@ -180,14 +180,19 @@ async function logout(){await sb.auth.signOut();currentUser=null;currentProfile=
 function openMyProfile(){showTab("profile",document.querySelectorAll(".tabs button")[4]);window.scrollTo(0,0)}
 function updateTopIcon(){var el=document.getElementById("topProfileIcon"); if(currentProfile&&currentProfile.photos&&currentProfile.photos[0]){el.innerHTML='<img src="'+currentProfile.photos[0]+'">'}else{el.textContent="👤"}}
 function showTab(id,btn){["discover","matches","planner","premium","profile"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active")}
+function planBadge(plan, isApproved){
+  var isPlat = (plan||'').indexOf('Platinum') >= 0;
+  var badge = isPlat ? '<span style="background:#d4af5e;color:#000;font-family:Arial;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.1em">★ PLATINUM</span>' : '<span style="background:#1a1a1a;color:#d4af5e;border:1px solid #c9a86a;font-family:Arial;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.1em">GOLD</span>';
+  var ver = isApproved ? '<span style="background:#1a3a22;color:#9be7a8;font-family:Arial;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px">✓ VERIFIED</span>' : '';
+  return badge + ' ' + ver;
+}
 async function renderDiscover(){
   const {data,error}=await sb.from("profiles").select("*").eq("is_approved",true).order("created_at",{ascending:false});
   if(error){document.getElementById("discoverList").innerHTML="<p class='small'>"+error.message+"</p>";return}
   allProfiles=data||[]; var city=document.getElementById("filterCity").value;
   var list=allProfiles.filter(c=>c.id!==currentUser?.id && (city==="All Cities"||c.city===city));
-  document.getElementById("discoverList").innerHTML=list.length?list.map(c=>{
-    var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>';
-    return '<div class="card"><div class="couple">'+img+'<div><h2>'+c.couple_name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+c.plan+' — '+(c.about||"")+'</p><span class="pill">'+c.city+'</span><span class="pill">'+c.plan+'</span><div class="row" style="margin-top:12px"><button onclick="followCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Follow</button><button class="goldbtn" onclick="messageCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Message</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Report</a></p></div>'}).join(""):"<p class='small'>No approved couples in this city yet — be the first!</p>";
+  if(!list.length){ document.getElementById("discoverList").innerHTML="<div class='card' style='text-align:center'><div style='font-size:42px'>🍍</div><h2>No couples in "+city+" yet</h2><p>Be the first exclusive couple in "+city+".<br>Invite a couple you trust — or check back soon.</p><button class='btn btn-outline' onclick=\"showTab('profile',document.querySelectorAll('.tabs button')[4])\">Complete My Profile →</button></div>"; return; }
+  document.getElementById("discoverList").innerHTML=list.map(c=>{ var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>'; return '<div class="card"><div style="margin-bottom:8px">'+planBadge(c.plan,c.is_approved)+'</div><div class="couple">'+img+'<div><h2>'+c.couple_name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+(c.about||"")+'</p><span class="pill">'+c.city+'</span><div class="row" style="margin-top:12px"><button onclick="followCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Follow</button><button class="goldbtn" onclick="messageCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Message</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="blockCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Report</a></p></div>'}).join("");
   var sel=document.getElementById("plannerCouple"); if(sel) sel.innerHTML=allProfiles.map(p=>"<option value='"+p.id+"'>"+p.couple_name+"</option>").join("");
 }
 async function followCouple(id,name){ const {error}=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id}); if(error){ if(error.message.includes("duplicate")) alert("Already following "+name); else alert(error.message); return;} alert("Following "+name+" ✓"); }
@@ -206,11 +211,11 @@ async function renderMatches(){
     let prof=allProfiles.find(p=>p.id===otherId); let name=prof?prof.couple_name:(window._msgTarget&&window._msgTarget.id===otherId?window._msgTarget.name:"Couple");
     html+='<div class="card"><h2>'+name+'</h2><div class="chat">'+by[otherId].map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'">'+m.body+'</div>').join("")+'</div><input id="in_'+otherId+'" placeholder="Message '+name+'..."><button class="btn" onclick="sendTo(\''+otherId+'\')">Send Message</button></div>';
   }
-  document.getElementById("matchesList").innerHTML=html||"<div class='card'><p>Follow + Message a couple in Discover to start a chat.</p></div>";
+  document.getElementById("matchesList").innerHTML=html||"<div class='card' style='text-align:center'><div style='font-size:38px'>💬</div><h2>No chats yet</h2><p>Follow + Message a couple in Discover to start your first chat.<br>Couple-to-couple only. No strangers, no singles.</p></div>";
   const {data:gm}=await sb.from("group_messages").select("*, sender:profiles!group_messages_sender_id_fkey(couple_name)").order("created_at",{ascending:true}).limit(50);
-  document.getElementById("groupChat").innerHTML=(gm||[]).map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'"><b>'+(m.sender?m.sender.couple_name:"")+'</b>: '+m.body+'</div>').join("")||"No group messages yet.";
+  document.getElementById("groupChat").innerHTML=(gm||[]).map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'"><b>'+(m.sender?m.sender.couple_name:"")+'</b>: '+m.body+'</div>').join("")||"<div style='text-align:center;opacity:.7'>No group messages yet — Platinum couples start the conversation. 🍍</div>";
   const {data:ds}=await sb.from("date_requests").select("*").or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id).order("created_at",{ascending:false});
-  document.getElementById("plannerList").innerHTML=(ds||[]).length?("<b>Your dates:</b><br>"+ds.map(d=>d.activity+" — "+d.date+" — "+d.location+" — "+d.status).join("<br>")):"No dates yet.";
+  document.getElementById("plannerList").innerHTML=(ds||[]).length?("<b>Your dates:</b><br>"+ds.map(d=>d.activity+" — "+d.date+" — "+d.location+" — "+d.status).join("<br>")):"<div class='card' style='text-align:center'><div style='font-size:38px'>📅</div><h2>No dates planned yet</h2><p>Pick a couple + propose a double date above.<br>Dinner, beach picnic, wine tasting or games night.</p></div>";
 }
 async function sendTo(otherId){ var inp=document.getElementById("in_"+otherId); var v=inp.value.trim(); if(!v)return; const {error}=await sb.from("messages").insert({sender_id:currentUser.id,receiver_id:otherId,body:v}); if(error){alert(error.message);return} inp.value=""; await renderMatches(); }
 async function sendGroup(){ var v=document.getElementById("groupInput").value.trim(); if(!v)return; if(currentProfile.plan.indexOf("Platinum")<0){alert("Group chat is Platinum only — upgrade to Platinum to start a group chat.");return} const {error}=await sb.from("group_messages").insert({sender_id:currentUser.id,body:v}); if(error){alert(error.message);return} document.getElementById("groupInput").value=""; await renderMatches(); }
