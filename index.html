@@ -46,7 +46,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">Choose your membership to unlock Discover + Messaging.<br>Only Gold & Platinum members can log in.</p>
 <div class="card" style="text-align:left;margin-top:18px"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R499</button></div>
 <div class="card" style="text-align:left"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R599</button></div>
-<div class="card" style="text-align:left"><h2>How to Pay — PayFast</h2><p>1. Tap your plan above — it saves your choice.<br>2. Tap Pay Now below — it opens PayFast secure checkout.<br>3. After PayFast says Success, come back here + tap "I\'ve Paid".<br>4. Nicole checks PayFast + approves you in Admin.</p><button class="btn" onclick="payNow()">Pay Now via PayFast →</button><button class="btn btn-outline" onclick="paidAndEnter()">I've Paid — Enter App →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>
+<div class="card" style="text-align:left"><h2>How to Pay — iKhokha</h2><p>1. Tap your plan above — it saves your choice.<br>2. Tap Pay Now below — it opens iKhokha secure checkout.<br>3. After iKhokha says Success, come back here + tap "I\'ve Paid".<br>4. Kaylee verifies + approves you. You cannot access couples until approved.</p><button class="btn" onclick="payNow()">Pay Now via iKhokha →</button><button class="btn btn-outline" onclick="paidAndEnter()">I've Paid — Notify Kaylee →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>
 </div></section>
 
 
@@ -54,7 +54,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <h2>Terms + Privacy — The Pineapple Express</h2>
 <p style="font-family:Arial;font-size:13px;line-height:1.6;opacity:.9">
 <b>18+ only.</b> Both partners must be 18+. One joint profile per couple. Couple-to-couple messaging only.<br><br>
-<b>Membership:</b> Gold R499/mo (3 photos) • Platinum R599/mo (5 photos). Paid via PayFast. Only Gold + Platinum members can log in. Nicole approves after payment.<br><br>
+<b>Membership:</b> Gold R499/mo (3 photos) • Platinum R599/mo (5 photos). Paid via iKhokha. Only Gold + Platinum members can log in. Nicole approves after payment.<br><br>
 <b>Privacy:</b> Member photos, chats + identities are NEVER shared outside the app. Only founders Nicole Collins (CEO) + Kaylee-Jane Inglis (CTO) can see member data.<br><br>
 <b>Safety:</b> Use Follow + Message. You can Block + Report any profile. Reports go to Nicole + Kaylee for review. Be respectful — no harassment, no screenshots of other couples, no sharing chats outside the app.<br><br>
 <b>Content:</b> You own your photos. You can delete your profile anytime by messaging Nicole / Kaylee.<br><br>
@@ -100,7 +100,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 
 <div id="admin"><div class="top"><img src="logo.png" class="logo" alt=""><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
 <div class="wrap"><div class="card"><h2>Admin Dashboard</h2><p>Approve couples to make them visible in Discover. Only approved couples show.</p><button class="btn" onclick="enterAppAsClient()">👀 View App as Platinum Couple</button></div>
-<div class="card"><h2>All Couple Accounts</h2><div id="adminUsers"></div></div>
+<div class="card"><h2>All Couple Accounts</h2><div id="adminLedger"></div><div id="adminUsers"></div></div>
 <div class="card"><h2>Reports</h2><div id="adminReports"></div></div>
 </div></div>
 
@@ -146,15 +146,15 @@ async function choosePlan(plan){
 function payNow(){
   var plan = (currentProfile && currentProfile.plan) ? currentProfile.plan : '';
   // PASTE NICOLE'S REAL PAYFAST LINKS HERE - replace the # below
-  var goldLink = 'PASTE_NICOLE_PAYFAST_GOLD_R499_LINK_HERE';
-  var platLink = 'PASTE_NICOLE_PAYFAST_PLATINUM_R599_LINK_HERE';
-  if(plan.indexOf('Platinum') >= 0){ if(platLink.indexOf('PASTE_')===0){ alert('PayFast Platinum link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(platLink, '_blank'); }
-  else { if(goldLink.indexOf('PASTE_')===0){ alert('PayFast Gold link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(goldLink, '_blank'); }
+  var goldLink = 'PASTE_NICOLE_IKHOKHA_GOLD_R499_LINK_HERE';
+  var platLink = 'PASTE_NICOLE_IKHOKHA_PLATINUM_R599_LINK_HERE';
+  if(plan.indexOf('Platinum') >= 0){ if(platLink.indexOf('PASTE_')===0){ alert('iKhokha Platinum link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(platLink, '_blank'); }
+  else { if(goldLink.indexOf('PASTE_')===0){ alert('iKhokha Gold link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(goldLink, '_blank'); }
 }
 async function paidAndEnter(){
   hideAll();
   document.getElementById('paywall').style.display='block';
-  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Nicole is checking your PayFast payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="enterApp()">Set Up My Profile →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
+  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Kaylee is verifying your payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
   window.scrollTo(0,0);
 }
 function showPaywall(){ hideAll(); document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
@@ -167,7 +167,7 @@ async function loadSession(){
   currentProfile=prof;
   if(prof.is_admin){ openAdmin(); return; }
   if(window.location.hash && window.location.hash.includes('access_token')){ showPaywall(); return; }
-  if(!prof.is_approved){ alert("Thanks! Your profile is waiting for approval by Nicole / Kaylee. You can still edit your profile, but you won't show in Discover until approved."); }
+  if(!prof.is_approved && !prof.is_admin){ showWaiting(); return; }
   enterApp();
 }
 function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>document.getElementById(id).style.display="none")}
@@ -178,7 +178,14 @@ async function finishSetup(){
   let {error}=await sb.from("profiles").update(upd).eq("id",currentUser.id); if(error && error.message.includes('looking_for')){ delete upd.looking_for; let r=await sb.from("profiles").update(upd).eq("id",currentUser.id); error=r.error; } if(error){alert(error.message);return}
   currentProfile={...currentProfile,...upd}; enterApp();
 }
-function enterApp(){hideAll();document.getElementById("app").style.display="block";document.getElementById("whoLabel").textContent=currentProfile?currentProfile.couple_name:"";document.getElementById("planLabel").textContent=currentProfile?currentProfile.plan:"";document.getElementById("approveLabel").textContent=currentProfile&&currentProfile.is_approved?"Approved ✓":"Awaiting approval";updateTopIcon();renderDiscover();renderMatches();loadProfileForm();renderSocialLists();window.scrollTo(0,0)}
+function showWaiting(){
+  hideAll(); document.getElementById('paywall').style.display='block';
+  document.getElementById('paywall').innerHTML='<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px">Awaiting approval 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">You are signed in, but you cannot access Discover, couples or chats yet.<br><br>Kaylee verifies payment and approves every couple personally.<br>Once approved, log in again and the full app unlocks.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait</button><button class="btn btn-outline" onclick="loadSession()">Check Again — I\'ve Been Approved</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
+  window.scrollTo(0,0);
+}
+function enterApp(){
+  if(!currentProfile || (!currentProfile.is_approved && !currentProfile.is_admin)){ showWaiting(); return; }
+  hideAll();document.getElementById("app").style.display="block";document.getElementById("whoLabel").textContent=currentProfile?currentProfile.couple_name:"";document.getElementById("planLabel").textContent=currentProfile?currentProfile.plan:"";document.getElementById("approveLabel").textContent=currentProfile&&currentProfile.is_approved?"Approved ✓":"Awaiting approval";updateTopIcon();renderDiscover();renderMatches();loadProfileForm();renderSocialLists();window.scrollTo(0,0)}
 async function openAdmin(){hideAll();document.getElementById("admin").style.display="block";await renderAdmin();window.scrollTo(0,0)}
 async function deleteAccount(){
   if(!confirm('Delete your profile? You will disappear from Discover. This cannot be undone.')) return;
@@ -269,7 +276,8 @@ function removePhoto(i,elId){pendingPhotos.splice(i,1); renderPhotoGrid(elId,pen
 async function saveProfile(){ if(!currentProfile)return; var lf=getLookingFor("lookForProfile"); let upd={couple_name:document.getElementById("pCouple").value.trim()||currentProfile.couple_name, city:document.getElementById("pCity").value, about:(lf?"Looking for: "+lf+"\n":"")+document.getElementById("pAbout").value, plan:document.getElementById("pPlan").value, photos:pendingPhotos, looking_for:lf}; let {error}=await sb.from("profiles").update(upd).eq("id",currentUser.id); if(error && error.message.includes('looking_for')){ delete upd.looking_for; let r=await sb.from("profiles").update(upd).eq("id",currentUser.id); error=r.error; } if(error){alert(error.message);return} currentProfile={...currentProfile,...upd}; updateTopIcon(); document.getElementById("whoLabel").textContent=currentProfile.couple_name; document.getElementById("planLabel").textContent=currentProfile.plan; document.getElementById("profileOk").style.display="block"; setTimeout(()=>document.getElementById("profileOk").style.display="none",2000); renderDiscover(); }
 async function switchPlan(p){ if(!currentProfile)return; const {error}=await sb.from("profiles").update({plan:p}).eq("id",currentUser.id); if(error){alert(error.message);return} currentProfile.plan=p; document.getElementById("planLabel").textContent=p; alert("Plan request saved as "+p+" — GOLD R499 / PLATINUM R599. Nicole will confirm payment + approval."); loadProfileForm(); }
 function enterAppAsClient(){ alert("In the real Supabase version, Admins view the app by logging in as a test couple. Create a test couple in Sign Up, approve it in Admin, then Login as that couple to test as a paying client."); }
-async function renderAdmin(){ const {data:users}=await sb.from("profiles").select("*").order("created_at",{ascending:false}); const {data:reps}=await sb.from("reports").select("*, reporter:profiles!reports_reporter_id_fkey(couple_name), reported:profiles!reports_reported_id_fkey(couple_name)"); document.getElementById("adminUsers").innerHTML=(users||[]).map(u=>"<div class='card'><b>"+u.couple_name+"</b> — "+u.email+" — "+u.city+" — "+u.plan+"<br>Approved: "+(u.is_approved?"YES ✓":"NO — awaiting")+" • Admin: "+(u.is_admin?"YES":"no")+"<br><button class='btn btn-small' onclick=\"approveUser('"+u.id+"',true)\">Approve</button><button class='btn btn-small btn-outline' onclick=\"approveUser('"+u.id+"',false)\">Unapprove</button><button class='btn btn-small btn-outline' onclick=\"makeAdmin('"+u.id+"')\">Make Admin</button></div>").join("")||"No users yet."; document.getElementById("adminReports").innerHTML=(reps||[]).length?reps.map(r=>"<p style='font-family:Arial;font-size:13px'>• "+(r.reporter?r.reporter.couple_name:"")+" reported "+(r.reported?r.reported.couple_name:"")+" — "+r.reason+"</p>").join(""):"No reports yet."; }
+async function renderAdmin(){ const {data:users}=await sb.from("profiles").select("*").order("created_at",{ascending:false}); const {data:reps}=await sb.from("reports").select("*, reporter:profiles!reports_reporter_id_fkey(couple_name), reported:profiles!reports_reported_id_fkey(couple_name)"); var approved=(users||[]).filter(u=>u.is_approved && !u.is_admin); var waiting=(users||[]).filter(u=>!u.is_approved && !u.is_admin); var total=approved.reduce((s,u)=>s+((u.plan||"").includes("Platinum")?599:499),0); document.getElementById("adminLedger").innerHTML="<div class='card'><h2>Your Paid Ledger</h2><p><b>"+approved.length+" approved couples</b> • "+waiting.length+" waiting<br>Expected membership money: <b>R"+total.toLocaleString()+"</b><br><span class='small'>Only couples YOU approved count here. This is your separate running total.</span></p></div>";
+  document.getElementById("adminUsers").innerHTML=(users||[]).map(u=>"<div class='card'><b>"+u.couple_name+"</b> — "+u.email+" — "+u.city+" — "+u.plan+"<br>Approved: "+(u.is_approved?"YES ✓":"NO — awaiting")+" • Admin: "+(u.is_admin?"YES":"no")+"<br><button class='btn btn-small' onclick=\"approveUser('"+u.id+"',true)\">Approve</button><button class='btn btn-small btn-outline' onclick=\"approveUser('"+u.id+"',false)\">Unapprove</button><button class='btn btn-small btn-outline' onclick=\"makeAdmin('"+u.id+"')\">Make Admin</button></div>").join("")||"No users yet."; document.getElementById("adminReports").innerHTML=(reps||[]).length?reps.map(r=>"<p style='font-family:Arial;font-size:13px'>• "+(r.reporter?r.reporter.couple_name:"")+" reported "+(r.reported?r.reported.couple_name:"")+" — "+r.reason+"</p>").join(""):"No reports yet."; }
 async function approveUser(id,val){ await sb.from("profiles").update({is_approved:val}).eq("id",id); renderAdmin(); }
 async function makeAdmin(id){ if(!confirm("Make this user an admin? Founders only."))return; await sb.from("profiles").update({is_admin:true}).eq("id",id); renderAdmin(); }
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{}); }) }
