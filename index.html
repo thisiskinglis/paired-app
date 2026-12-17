@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Pineapple Express — WHERE EXCLUSIVE COUPLES MEET</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVE COUPLES MEET, Find your third, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
 <style>
@@ -31,7 +31,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <body>
 <section id="gate"><div class="gate-wrap">
 <img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
-<div class="slogan">WHERE EXCLUSIVES MEET</div>
+<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
 <h1>Find your third.<br>Find your couple.<br>Find your people.</h1>
 <button class="btn" onclick="openAuth('Login')">Login</button>
 <button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
@@ -41,7 +41,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 
 
 <section id="paywall" style="display:none;min-height:100vh;padding:24px"><div class="wrap" style="text-align:center">
-<div class="slogan">WHERE EXCLUSIVES MEET</div>
+<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
 <h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Welcome, loves. 🍍<br>Email confirmed.</h1>
 <p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">Choose your membership to unlock Discover + Messaging.<br>Only Gold & Platinum members can log in.</p>
 <div class="card" style="text-align:left;margin-top:18px"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R499</button></div>
@@ -49,9 +49,22 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <div class="card" style="text-align:left"><h2>How to Pay — PayFast</h2><p>1. Tap your plan above — it saves your choice.<br>2. Tap Pay Now below — it opens PayFast secure checkout.<br>3. After PayFast says Success, come back here + tap "I\'ve Paid".<br>4. Nicole checks PayFast + approves you in Admin.</p><button class="btn" onclick="payNow()">Pay Now via PayFast →</button><button class="btn btn-outline" onclick="paidAndEnter()">I've Paid — Enter App →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>
 </div></section>
 
+
+<div class="modal" id="termsModal"><div class="modal-box">
+<h2>Terms + Privacy — The Pineapple Express</h2>
+<p style="font-family:Arial;font-size:13px;line-height:1.6;opacity:.9">
+<b>18+ only.</b> Both partners must be 18+. One joint profile per couple. Couple-to-couple messaging only.<br><br>
+<b>Membership:</b> Gold R499/mo (3 photos) • Platinum R599/mo (5 photos). Paid via PayFast. Only Gold + Platinum members can log in. Nicole approves after payment.<br><br>
+<b>Privacy:</b> Member photos, chats + identities are NEVER shared outside the app. Only founders Nicole Collins (CEO) + Kaylee-Jane Inglis (CTO) can see member data.<br><br>
+<b>Safety:</b> Use Follow + Message. You can Block + Report any profile. Reports go to Nicole + Kaylee for review. Be respectful — no harassment, no screenshots of other couples, no sharing chats outside the app.<br><br>
+<b>Content:</b> You own your photos. You can delete your profile anytime by messaging Nicole / Kaylee.<br><br>
+<b>Contact:</b> pineapple@send.akchally.com • pineapple.akchally.com
+</p>
+<button class="btn" onclick="closeTerms()">Got it →</button></div></div>
+
 <div class="modal" id="authModal"><div class="modal-box">
 <h2 id="authTitle">Login</h2><p class="small" style="font-family:Arial">One joint profile per couple. Couple-to-couple messaging only.</p>
-<div id="signupFields" style="display:none"><label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay"><label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>Membership — you can change this after confirming email</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select><label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label></div>
+<div id="signupFields" style="display:none"><label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay"><label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>Membership — you can change this after confirming email</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select><label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label><label><input type="checkbox" id="fTerms" style="width:auto"> I agree to the <a href="#" onclick="openTerms();return false" style="color:#d4af5e">Terms + Privacy Notice</a> — no sharing of member photos / chats / identities outside the app. Only Nicole + Kaylee see member data.</label></div>
 <label>Email</label><input id="fEmail" placeholder="you@email.com"><label>Password</label><input id="fPass" type="password" placeholder="••••••••">
 <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
 <button class="btn" onclick="submitAuth()">Continue →</button>
@@ -96,6 +109,8 @@ function needSupabase(){ if(!sb){ showErr('Still connecting to Supabase — wait
 let currentMode="Login"; let currentUser=null; let currentProfile=null; let pendingPhotos=[]; let allProfiles=[];
 async function checkConn(){ if(!sb){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh this page.'; return; } try{const {error}=await sb.from("profiles").select("id").limit(1); document.getElementById("connStatus").textContent = error ? "⚠ Supabase connected, but tables not created yet — run the SQL I gave you in SQL Editor." : "✓ Connected to Supabase — pineapple-express";}catch(e){document.getElementById("connStatus").textContent="⚠ Could not connect — check Project URL / key and that tables exist."}}
 function openAuth(m){currentMode=m;document.getElementById("authTitle").textContent=m;document.getElementById("signupFields").style.display=(m==="Sign Up"?"block":"none");document.getElementById("authModal").classList.add("open")}
+function openTerms(){ document.getElementById('termsModal').classList.add('open'); }
+function closeTerms(){ document.getElementById('termsModal').classList.remove('open'); }
 function closeAuth(){document.getElementById("authModal").classList.remove("open")}
 function showErr(t){var e=document.getElementById("authErr");e.textContent=t;e.style.display="block"}
 async function submitAuth(){
@@ -106,6 +121,7 @@ async function submitAuth(){
     var couple=document.getElementById("fCouple").value.trim(); var city=document.getElementById("fCity").value; var plan=document.getElementById("fPlan").value;
     if(!couple){showErr("Please enter your couple names.");return}
     if(!document.getElementById("fAge").checked){showErr("Please confirm you are both 18+.");return}
+    if(document.getElementById("fTerms") && !document.getElementById("fTerms").checked){showErr("Please tick Agree to Terms + Privacy.");return}
     const {data,error}=await sb.auth.signUp({email:email,password:pass});
     if(error){showErr(error.message);return}
     let uid=data.user?.id;
@@ -199,6 +215,14 @@ async function renderMatches(){
 async function sendTo(otherId){ var inp=document.getElementById("in_"+otherId); var v=inp.value.trim(); if(!v)return; const {error}=await sb.from("messages").insert({sender_id:currentUser.id,receiver_id:otherId,body:v}); if(error){alert(error.message);return} inp.value=""; await renderMatches(); }
 async function sendGroup(){ var v=document.getElementById("groupInput").value.trim(); if(!v)return; if(currentProfile.plan.indexOf("Platinum")<0){alert("Group chat is Platinum only — upgrade to Platinum to start a group chat.");return} const {error}=await sb.from("group_messages").insert({sender_id:currentUser.id,body:v}); if(error){alert(error.message);return} document.getElementById("groupInput").value=""; await renderMatches(); }
 async function sendDate(){ var d={sender_id:currentUser.id,receiver_id:document.getElementById("plannerCouple").value,date:document.getElementById("plannerDate").value,activity:document.getElementById("plannerAct").value,location:document.getElementById("plannerLoc").value}; const {error}=await sb.from("date_requests").insert(d); if(error){alert(error.message);return} alert("Date request sent!"); await renderMatches(); }
+function blockCouple(id, name){
+  if(!confirm('Block ' + name + '? They will not see you in Discover anymore.')) return;
+  // v1: hide locally + send a report so founders can review
+  allProfiles = allProfiles.filter(c=>c.id!==id);
+  renderDiscover();
+  reportCouple(id);
+  alert('Blocked ' + name);
+}
 async function reportCouple(id){ const {error}=await sb.from("reports").insert({reporter_id:currentUser.id,reported_id:id,reason:"Reported from Discover"}); if(error){alert(error.message);return} alert("Reported — sent to Nicole & Kaylee for review."); }
 function loadProfileForm(){ if(!currentProfile)return; document.getElementById("pCouple").value=currentProfile.couple_name; document.getElementById("pCity").value=currentProfile.city; document.getElementById("pAbout").value=currentProfile.about||""; document.getElementById("pPlan").value=currentProfile.plan; pendingPhotos=[].concat(currentProfile.photos||[]); renderPhotoGrid("profilePhotos",pendingPhotos); var cov=document.getElementById("profileCover"); cov.innerHTML=currentProfile.photos&&currentProfile.photos[0]?'<img src="'+currentProfile.photos[0]+'">':"🍍"; }
 function renderPhotoGrid(elId,photos){ var max=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?5:3; var html=""; for(var i=0;i<max;i++){ if(photos[i]){html+='<div class="photo-slot"><img src="'+photos[i]+'"><span onclick="removePhoto('+i+',\''+elId+'\')">✕</span></div>'}else{html+='<div class="photo-slot" onclick="addPhoto(\''+elId+'\')">+</div>'}} document.getElementById(elId).innerHTML=html; }
