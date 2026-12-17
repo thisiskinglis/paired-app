@@ -104,7 +104,6 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <div id="app">
 <div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVES MEET</small></div><div class="spacer"></div><div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div></div>
 <div class="wrap">
-<p class="small" style="font-family:Arial;text-align:center">Logged in as <b id="whoLabel" style="color:#d4af5e"></b> • <span id="planLabel"></span> • Tap your profile icon (top right) to edit • <span id="approveLabel"></span></p>
 <div class="tabs"><button class="active" onclick="showTab('discover',this)">Discover</button><button onclick="showTab('matches',this)">Messages</button><button onclick="showTab('chat',this)">CHAT</button><button onclick="showTab('planner',this)">Date Planner</button><button onclick="showTab('profile',this)">My Profile</button></div>
 <div id="discover"><div class="card"><h2>Discover</h2><p>Real couples from Supabase. Only approved couples show here.</p><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><div id="discoverList"><p class="small">Loading couples...</p></div></div></div>
 <div id="matches" style="display:none"><div class="card"><h2>Messages</h2><p>Couple-to-couple messaging only. Messages save in Supabase.</p></div><div id="matchesList"></div></div>
