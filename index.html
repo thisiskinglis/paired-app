@@ -209,7 +209,8 @@ function showWaiting(){
 }
 function enterApp(){
   if(!currentProfile || (!currentProfile.is_approved && !currentProfile.is_admin)){ showWaiting(); return; }
-  hideAll();document.getElementById("app").style.display="block";updateTopIcon();
+  hideAll();document.getElementById("app").style.display="block";updateTopIcon();renderDiscover();renderMatches();loadProfileForm();renderSocialLists();window.scrollTo(0,0);
+}
 async function openAdmin(){hideAll();document.getElementById("admin").style.display="block";await renderAdmin();window.scrollTo(0,0)}
 async function deleteAccount(){
   if(!confirm('Delete your profile? You will disappear from Discover. This cannot be undone.')) return;
