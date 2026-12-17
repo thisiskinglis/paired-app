@@ -150,13 +150,8 @@ function payNow(){
   if(plan.indexOf('Platinum') >= 0){ if(platLink.indexOf('PASTE_')===0){ alert('iKhokha Platinum link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(platLink, '_blank'); }
   else { if(goldLink.indexOf('PASTE_')===0){ alert('iKhokha Gold link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(goldLink, '_blank'); }
 }
-async function paidAndEnter(){
-  hideAll();
-  document.getElementById('paywall').style.display='block';
-  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Kaylee is verifying your payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
-  window.scrollTo(0,0);
-}
-function showPaywall(){ hideAll(); document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
+async function paidAndEnter(){ if(!currentUser){ alert('Please Login first.'); return; } const {error}=await sb.from('profiles').update({has_paid:true}).eq('id', currentUser.id); if(error){ alert('Could not save I\'ve Paid: '+error.message+' — run the has_paid SQL.'); return; } if(currentProfile) currentProfile.has_paid=true; showWaiting(); }
+var paywallOriginal=null; function showPaywall(){ hideAll(); if(!paywallOriginal) paywallOriginal=document.getElementById('paywall').innerHTML; else document.getElementById('paywall').innerHTML=paywallOriginal; document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
 async function loadSession(){
   if(!sb){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh.'; return; }
   const {data:{user}}=await sb.auth.getUser(); if(!user){hideAll();document.getElementById("gate").style.display="flex";return}
@@ -166,7 +161,7 @@ async function loadSession(){
   currentProfile=prof;
   if(prof.is_admin){ openAdmin(); return; }
   if(window.location.hash && window.location.hash.includes('access_token')){ showPaywall(); return; }
-  if(!prof.is_approved && !prof.is_admin){ showWaiting(); return; }
+  if(!prof.is_approved && !prof.is_admin){ if(prof.has_paid){ showWaiting(); } else { showPaywall(); } return; }
   enterApp();
 }
 function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>document.getElementById(id).style.display="none")}
@@ -178,6 +173,7 @@ async function finishSetup(){
   currentProfile={...currentProfile,...upd}; enterApp();
 }
 function showWaiting(){
+  if(!paywallOriginal) paywallOriginal=document.getElementById('paywall').innerHTML;
   hideAll(); document.getElementById('paywall').style.display='block';
   document.getElementById('paywall').innerHTML='<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px">Awaiting approval 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">You are signed in, but you cannot access Discover, couples or chats yet.<br><br>Kaylee verifies payment and approves every couple personally.<br>Once approved, log in again and the full app unlocks.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait</button><button class="btn btn-outline" onclick="loadSession()">Check Again — I\'ve Been Approved</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
   window.scrollTo(0,0);
