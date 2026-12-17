@@ -31,7 +31,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <body>
 <section id="gate"><div class="gate-wrap">
 <img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
-<div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div>
+<div class="slogan">WHERE EXCLUSIVES MEET</div>
 <h1>Find your third.<br>Find your couple.<br>Find your people.</h1>
 <button class="btn" onclick="openAuth('Login')">Login</button>
 <button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
@@ -39,9 +39,19 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <p class="gate-note">18+ only • Gold &amp; Platinum members only<br><b>Durban • Cape Town • Johannesburg • Pretoria</b><br><span id="connStatus">Connecting to Supabase...</span><br><span id="jsErr" style="color:#ff8a8a"></span></p>
 </div></section>
 
+
+<section id="paywall" style="display:none;min-height:100vh;padding:24px"><div class="wrap" style="text-align:center">
+<div class="slogan">WHERE EXCLUSIVES MEET</div>
+<h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Welcome, loves. 🍍<br>Email confirmed.</h1>
+<p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">Choose your membership to unlock Discover + Messaging.<br>Only Gold & Platinum members can log in.</p>
+<div class="card" style="text-align:left;margin-top:18px"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R499</button></div>
+<div class="card" style="text-align:left"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R599</button></div>
+<div class="card" style="text-align:left"><h2>How to Pay — PayFast</h2><p>1. Tap your plan above — it saves your choice.<br>2. Tap Pay Now below — it opens PayFast secure checkout.<br>3. After PayFast says Success, come back here + tap "I\'ve Paid".<br>4. Nicole checks PayFast + approves you in Admin.</p><button class="btn" onclick="payNow()">Pay Now via PayFast →</button><button class="btn btn-outline" onclick="paidAndEnter()">I've Paid — Enter App →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>
+</div></section>
+
 <div class="modal" id="authModal"><div class="modal-box">
 <h2 id="authTitle">Login</h2><p class="small" style="font-family:Arial">One joint profile per couple. Couple-to-couple messaging only.</p>
-<div id="signupFields" style="display:none"><label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay"><label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>Membership</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select><label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label></div>
+<div id="signupFields" style="display:none"><label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay"><label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>Membership — you can change this after confirming email</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select><label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label></div>
 <label>Email</label><input id="fEmail" placeholder="you@email.com"><label>Password</label><input id="fPass" type="password" placeholder="••••••••">
 <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
 <button class="btn" onclick="submitAuth()">Continue →</button>
@@ -100,12 +110,34 @@ async function submitAuth(){
     if(error){showErr(error.message);return}
     let uid=data.user?.id;
     if(uid){ const {error:e2}=await sb.from("profiles").insert({id:uid,couple_name:couple,email:email,city:city,plan:plan,about:"We are a fun, luxe couple looking for genuine couples to share double dates and weekends with.",photos:[],is_approved:false}); if(e2){showErr("Profile error: "+e2.message);return} }
-    document.getElementById("authOk").textContent="Account created! Check your email to confirm, then Login."; document.getElementById("authOk").style.display="block"; return;
+    document.getElementById("authOk").textContent="Account created! Check your email to confirm — after you confirm you will choose Gold or Platinum + pay."; document.getElementById("authOk").style.display="block"; return;
   }
   const {data,error}=await sb.auth.signInWithPassword({email:email,password:pass});
   if(error){showErr(error.message);return}
   closeAuth(); await loadSession();
 }
+async function choosePlan(plan){
+  if(!sb || !currentUser){ alert('Please Login first, then choose your plan.'); return; }
+  const {error} = await sb.from('profiles').update({plan: plan}).eq('id', currentUser.id);
+  if(error){ alert(error.message); return; }
+  if(currentProfile) currentProfile.plan = plan;
+  alert(plan + ' saved! Now pay via the link Nicole sends you, then tap I\'ve Paid.');
+}
+function payNow(){
+  var plan = (currentProfile && currentProfile.plan) ? currentProfile.plan : '';
+  // PASTE NICOLE'S REAL PAYFAST LINKS HERE - replace the # below
+  var goldLink = 'PASTE_NICOLE_PAYFAST_GOLD_R499_LINK_HERE';
+  var platLink = 'PASTE_NICOLE_PAYFAST_PLATINUM_R599_LINK_HERE';
+  if(plan.indexOf('Platinum') >= 0){ if(platLink.indexOf('PASTE_')===0){ alert('PayFast Platinum link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(platLink, '_blank'); }
+  else { if(goldLink.indexOf('PASTE_')===0){ alert('PayFast Gold link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(goldLink, '_blank'); }
+}
+async function paidAndEnter(){
+  hideAll();
+  document.getElementById('paywall').style.display='block';
+  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVE COUPLES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Nicole is checking your PayFast payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="enterApp()">Set Up My Profile →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
+  window.scrollTo(0,0);
+}
+function showPaywall(){ hideAll(); document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
 async function loadSession(){
   if(!sb){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh.'; return; }
   const {data:{user}}=await sb.auth.getUser(); if(!user){hideAll();document.getElementById("gate").style.display="flex";return}
@@ -114,10 +146,11 @@ async function loadSession(){
   if(!prof){ openSetupEmpty(); return; }
   currentProfile=prof;
   if(prof.is_admin){ openAdmin(); return; }
+  if(window.location.hash && window.location.hash.includes('access_token')){ showPaywall(); return; }
   if(!prof.is_approved){ alert("Thanks! Your profile is waiting for approval by Nicole / Kaylee. You can still edit your profile, but you won't show in Discover until approved."); }
   enterApp();
 }
-function hideAll(){["gate","app","admin","setup"].forEach(id=>document.getElementById(id).style.display="none")}
+function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>document.getElementById(id).style.display="none")}
 function openSetupEmpty(){hideAll();document.getElementById("setup").style.display="block";document.getElementById("sCouple").value="";pendingPhotos=[];renderPhotoGrid("setupPhotos",pendingPhotos)}
 function openSetup(){hideAll();document.getElementById("setup").style.display="block";document.getElementById("sCouple").value=currentProfile.couple_name;document.getElementById("sCity").value=currentProfile.city;document.getElementById("sAbout").value=currentProfile.about||"";pendingPhotos=[].concat(currentProfile.photos||[]);renderPhotoGrid("setupPhotos",pendingPhotos)}
 async function finishSetup(){
