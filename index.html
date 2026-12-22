@@ -1,378 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Pineapple Express — WHERE EXCLUSIVES MEET</title>
-<meta property="og:type" content="website">
-<meta property="og:title" content="The Pineapple Express — WHERE EXCLUSIVES MEET">
-<meta property="og:description" content="Find your third or fourth. Couples meeting couples. Gold R499 / month • Platinum R599 / month. 18+ only.">
-<meta property="og:url" content="https://pineapple.akchally.com/">
-<meta property="og:image" content="https://pineapple.akchally.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Pineapple Express — WHERE EXCLUSIVES MEET">
-<meta name="twitter:description" content="Find your third or fourth. Couples meeting couples. Gold R499 / month • Platinum R599 / month. 18+ only.">
-<meta name="twitter:image" content="https://pineapple.akchally.com/og.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Golden Crown Club</title>
+<meta property="og:title" content="The Golden Crown Club">
+<meta property="og:description" content="Invite-only. 18+ only. Gold R149 / Platinum R249 / Single Men R299.">
+<meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<!-- EDIT ME: Ctrl+F for WHERE EXCLUSIVES MEET, Find your third or fourth, GOLD R499, PLATINUM R599 to change any sentence. Keys below are PUBLISHABLE only — never put service_role here. -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial,sans-serif;cursor:pointer}
-#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.gate-wrap{max-width:480px;width:100%}.gate-logo{width:min(280px,78vw);height:auto;display:block;margin:0 auto 22px;border-radius:999px;object-fit:cover}
-.slogan{font-size:12px;letter-spacing:.35em;color:#c9a86a;text-transform:uppercase;margin-bottom:16px}.gate-wrap h1{font-weight:400;font-size:38px;line-height:1.15;margin-bottom:26px}
-.btn{display:block;width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#e6c87a,#c9a86a);color:#000;font-weight:700;padding:16px;border-radius:999px;border:none;font-size:16px;text-align:center;text-decoration:none}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial;cursor:pointer}
+#splash{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center}#splash video{width:100%;height:100%;object-fit:cover}#splash span{position:absolute;bottom:28px;right:20px;font-family:Arial;font-size:12px;opacity:.7}
+#gate{min-height:100vh;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}.wrap{max-width:560px;margin:0 auto;padding:16px}.gate-wrap{max-width:480px;width:100%}
+.gate-logo{width:min(300px,82vw);display:block;margin:0 auto 18px;border-radius:50%}.slogan{font-size:12px;letter-spacing:.35em;color:#c9a86a;text-transform:uppercase;margin-bottom:14px}
+h1{font-weight:400;font-size:36px;line-height:1.15;margin-bottom:24px}.btn{display:block;width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#e6c87a,#c9a86a);color:#000;font-weight:700;padding:16px;border-radius:999px;border:0;font-size:16px;text-align:center;text-decoration:none}
 .btn-outline{background:transparent;color:#f5ead1;border:1px solid #c9a86a}.btn-small{padding:10px 14px;font-size:13px;width:auto;display:inline-block;margin:4px}
-.gate-note{font-size:12px;opacity:.6;margin-top:14px;line-height:1.5;font-family:Arial}.gate-note b{color:#c9a86a}
-#app,#admin,#setup{display:none}.top{position:sticky;top:0;background:rgba(10,10,10,.96);border-bottom:1px solid #2a2416;padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:20}.top img.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #c9a86a}.top b{letter-spacing:.16em;font-size:14px}.top small{display:block;font-size:9px;letter-spacing:.28em;color:#c9a86a;font-family:Arial}.top .spacer{flex:1}
-.profile-icon{width:44px;height:44px;border-radius:50%;border:1.5px solid #d4af5e;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0}.profile-icon img{width:100%;height:100%;object-fit:cover}
-.wrap{max-width:560px;margin:0 auto;padding:16px}.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px}.tabs button{background:#1a1a1a;color:#f5ead1;border:1px solid #333;padding:10px 12px;border-radius:999px;font-size:13px}.tabs button.active{background:#d4af5e;color:#000}
-.card{background:linear-gradient(180deg,#171713,#101010);border:1px solid #2a2416;border-radius:20px;padding:18px;margin-bottom:14px}.card h2{font-size:20px;margin-bottom:8px}.card p{font-family:Arial;font-size:14px;line-height:1.6;opacity:.85}
+.note{font-size:12px;opacity:.65;margin-top:14px;line-height:1.6;font-family:Arial}.note b{color:#c9a86a}
+#app,#admin,#setup,#paywall{display:none}.top{position:sticky;top:0;background:rgba(10,10,10,.97);border-bottom:1px solid #2a2416;padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:20}.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}.top b{letter-spacing:.14em;font-size:14px}.top small{display:block;font-size:9px;letter-spacing:.28em;color:#c9a86a;font-family:Arial}.spacer{flex:1}
+.profile-icon{width:44px;height:44px;border-radius:50%;border:1.5px solid #d4af5e;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer}.profile-icon img{width:100%;height:100%;object-fit:cover}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:65px;z-index:15;background:rgba(10,10,10,.97);padding:8px 0;margin:10px 0 16px}.tabs button{background:#1a1a1a;color:#f5ead1;border:1px solid #333;padding:10px 12px;border-radius:999px}.tabs button.active{background:#d4af5e;color:#000}
+.card{background:linear-gradient(180deg,#171713,#101010);border:1px solid #2a2416;border-radius:20px;padding:18px;margin-bottom:14px}.card h2{font-size:20px;margin-bottom:8px}.card p{font-family:Arial;font-size:14px;line-height:1.6;opacity:.88}
 .pill{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;border-radius:999px;padding:4px 10px;font-family:Arial;font-size:11px;margin:4px 4px 0 0}
-input,select,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:12px;margin:8px 0;font-family:Arial}label{font-family:Arial;font-size:12px;opacity:.7}
+input,select,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:12px;margin:8px 0;font-family:Arial}label{font-family:Arial;font-size:12px;opacity:.75}
 .couple{display:flex;gap:12px;align-items:center}.avatar{width:68px;height:68px;min-width:68px;border-radius:50%;background:#d4af5e;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;border:2px solid #c9a86a}.avatar img{width:100%;height:100%;object-fit:cover}
-.chat{border:1px solid #2a2416;border-radius:12px;padding:12px;margin-top:10px;font-family:Arial}.msg{background:#1f1a10;padding:10px;border-radius:12px;margin:8px 0;font-size:14px}.msg.me{background:#d4af5e;color:#000}
-.small{font-family:Arial;font-size:12px;opacity:.6}.gold{color:#d4af5e}.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff}.row button.goldbtn{background:#d4af5e;color:#000;border:none;font-weight:700}
-footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.5}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px;z-index:50;overflow:auto}.modal.open{display:flex}.modal-box{background:#141414;border:1px solid #2a2416;border-radius:20px;padding:22px;max-width:460px;width:100%;margin:auto}.err{color:#ff8a8a;font-family:Arial;font-size:13px;display:none;margin:6px 0}.ok{color:#9be7a8;font-family:Arial;font-size:13px;display:none;margin:6px 0}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.photo-slot{aspect-ratio:1;border:1.5px dashed #444;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:#1a1a1a;font-size:28px;cursor:pointer}.photo-slot img{width:100%;height:100%;object-fit:cover}.photo-slot span{position:absolute;bottom:4px;right:6px;font-size:16px;background:rgba(0,0,0,.6);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.chat{border:1px solid #2a2416;border-radius:12px;padding:12px;margin-top:10px;font-family:Arial}.msg{background:#1f1a10;padding:10px;border-radius:12px;margin:8px 0;font-size:14px;word-break:break-word}.msg.me{background:#d4af5e;color:#000}
+.small{font-family:Arial;font-size:12px;opacity:.65}.gold{color:#d4af5e}.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff}.row button.goldbtn{background:#d4af5e;color:#000;border:0;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:20px;z-index:60;overflow:auto}.modal.open{display:flex}.modal-box{background:#141414;border:1px solid #2a2416;border-radius:20px;padding:22px;max-width:460px;width:100%;margin:auto}.err{color:#ff8a8a;font-family:Arial;font-size:13px;display:none}.ok{color:#9be7a8;font-family:Arial;font-size:13px;display:none}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.photo-slot{aspect-ratio:1;border:1.5px dashed #444;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:#1a1a1a;font-size:28px;cursor:pointer}.photo-slot img{width:100%;height:100%;object-fit:cover}.photo-slot span{position:absolute;bottom:4px;right:6px;font-size:16px;background:rgba(0,0,0,.65);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 .cover{width:100%;height:180px;border-radius:16px;object-fit:cover;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
-/* STICKY NAV - real app feel */
-.tabs{
-  position:sticky;
-  top:60px;
-  z-index:15;
-  background:rgba(10,10,10,.96);
-  padding:8px 0;
-  margin:10px 0 16px;
-}
-.tabs button.active{
-  background:#d4af5e;
-  color:#000;
-  box-shadow:0 0 0 1px #d4af5e, 0 4px 18px rgba(212,175,94,.25);
-}
-</style>
-</head>
-<body>
+footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.5}
+</style></head><body>
+
+<div id="splash" onclick="endSplash()"><video id="introVid" src="intro.mp4" autoplay muted playsinline poster="logo.png"></video><span>Tap to skip</span></div>
+
 <section id="gate"><div class="gate-wrap">
-<img src="logo.png" alt="The Pineapple Express — gold pineapple in a thin gold circle on black" class="gate-logo">
-<div class="slogan">WHERE EXCLUSIVES MEET</div>
-<h1>Find your third or fourth.</h1>
+<img src="logo.png" class="gate-logo" alt="The Golden Crown Club">
+<div class="slogan">Invite Only • 18+</div><h1>The Golden Crown Club</h1>
 <button class="btn" onclick="openAuth('Login')">Login</button>
-<button class="btn btn-outline" onclick="openAuth('Sign Up')">Sign Up</button>
-<p class="gate-note">18+ only • Gold &amp; Platinum members only<br><b>Durban • Cape Town • Johannesburg • Pretoria</b><br><span id="connStatus">Connecting to Supabase...</span><br><span id="jsErr" style="color:#ff8a8a"></span></p>
+<button class="btn btn-outline" onclick="openAuth('Sign Up')">Request Access</button>
+<a class="btn btn-outline" target="_blank" href="https://wa.me/27735827631?text=Hi%2C%20I%20would%20like%20an%20invite%20to%20The%20Golden%20Crown%20Club">WhatsApp for Invite</a>
+<p class="note">Gold <b>R149</b> • Platinum <b>R249</b> • Single Men <b>R299</b><br>Durban • Cape Town • Johannesburg • Pretoria<br><span id="connStatus">Connecting…</span></p>
 </div></section>
 
+<section id="paywall"><div class="wrap" id="paywallInner"></div></section>
 
-<section id="paywall" style="display:none;min-height:100vh;padding:24px"><div class="wrap" style="text-align:center">
-<div class="slogan">WHERE EXCLUSIVES MEET</div>
-<h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Welcome, loves. 🍍<br>Email confirmed.</h1>
-<p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">Choose your membership to unlock Discover + Messaging.<br>Only Gold & Platinum members can log in.</p>
-<div class="card" style="text-align:left;margin-top:18px"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R499</button></div>
-<div class="card" style="text-align:left"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R599</button></div>
-<div class="card" style="text-align:left"><h2>How to Pay — iKhokha</h2><p>1. Tap your plan above — it saves your choice.<br>2. Tap Pay Now below — it opens iKhokha secure checkout.<br>3. After iKhokha says Success, come back here + tap "I\'ve Paid".<br>4. Kaylee verifies + approves you. You cannot access couples until approved.</p><button class="btn" onclick="payNow()">Pay Now via iKhokha →</button><button class="btn btn-outline" onclick="paidAndEnter()">I've Paid — Notify Kaylee →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>
-</div></section>
+<div class="modal" id="termsModal"><div class="modal-box"><h2>Terms + Privacy</h2>
+<p style="font-family:Arial;font-size:13px;line-height:1.6"><b>18+ only.</b> Invite-only. Gold R149/mo, Platinum R249/mo, Single Men Platinum R299/mo via Paystack. Access is approved personally after payment is confirmed.<br><br><b>Privacy:</b> No screenshots, no sharing member photos, chats or identities outside the app. Breach = removal without refund.<br><br><b>Safety:</b> Block and Report are available on every profile.<br><br><b>Contact:</b> WhatsApp 073 582 7631</p>
+<button class="btn" onclick="document.getElementById('termsModal').classList.remove('open')">Got it</button></div></div>
 
-
-<div class="modal" id="termsModal"><div class="modal-box">
-<h2>Terms + Privacy — The Pineapple Express</h2>
-<p style="font-family:Arial;font-size:13px;line-height:1.6;opacity:.9">
-<b>18+ only.</b> Both partners must be 18+. One joint profile per couple. Couple-to-couple messaging only.<br><br>
-<b>Membership:</b> Gold R499/mo (3 photos) • Platinum R599/mo (5 photos). Paid via iKhokha. Only Gold + Platinum members can log in. Nicole approves after payment.<br><br>
-<b>Privacy:</b> Member photos, chats + identities are NEVER shared outside the app. Only founders Nicole Collins (CEO) + Kaylee-Jane Inglis (CTO) can see member data.<br><br>
-<b>Safety:</b> Use Follow + Message. You can Block + Report any profile. Reports go to Nicole + Kaylee for review. Be respectful — no harassment, no screenshots of other couples, no sharing chats outside the app.<br><br>
-<b>Content:</b> You own your photos. You can delete your profile anytime by messaging Nicole / Kaylee.<br><br>
-<b>Contact:</b> pineapple@send.akchally.com • pineapple.akchally.com
-</p>
-<button class="btn" onclick="closeTerms()">Got it →</button></div></div>
-
-<div class="modal" id="authModal"><div class="modal-box">
-<h2 id="authTitle">Login</h2><p class="small" style="font-family:Arial">One joint profile per couple. Couple-to-couple messaging only.</p>
-<div id="signupFields" style="display:none"><label>Couple Names</label><input id="fCouple" placeholder="e.g. Mia & Jay"><label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>Membership — you can change this after confirming email</label><select id="fPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select><label><input type="checkbox" id="fAge" style="width:auto"> I confirm we are both 18+</label><label><input type="checkbox" id="fTerms" style="width:auto"> I agree to the <a href="#" onclick="openTerms();return false" style="color:#d4af5e">Terms + Privacy Notice</a> — no sharing of member photos / chats / identities outside the app. Only Nicole + Kaylee see member data.</label></div>
-<label>Email</label><input id="fEmail" placeholder="you@email.com"><label>Password</label><input id="fPass" type="password" placeholder="••••••••">
+<div class="modal" id="authModal"><div class="modal-box"><h2 id="authTitle">Login</h2>
+<div id="signupFields" style="display:none">
+<label>Profile name</label><input id="fCouple" placeholder="e.g. Mia & Jay / Superstar123">
+<label>I am a</label><select id="fType" onchange="syncPlanOptions()"><option>Couple</option><option>Single Woman</option><option>Single Man</option></select>
+<label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select>
+<label>Membership</label><select id="fPlan"></select>
+<label><input type="checkbox" id="fAge" style="width:auto"> I confirm I am 18+ (both partners if a couple)</label><br>
+<label><input type="checkbox" id="fTerms" style="width:auto"> I agree to <a href="#" onclick="document.getElementById('termsModal').classList.add('open');return false" style="color:#d4af5e">Terms + Privacy</a></label>
+</div>
+<label>Email</label><input id="fEmail" autocomplete="email"><label>Password</label><input id="fPass" type="password" autocomplete="current-password">
 <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
-<button class="btn" onclick="submitAuth()">Continue →</button>
-<button class="btn btn-outline" onclick="closeAuth()">Back</button>
-<p class="gate-note">Admins: sign in with your Supabase account that has is_admin = true in profiles. No hardcoded password in this version.</p>
+<button class="btn" onclick="submitAuth()">Continue</button><button class="btn btn-outline" onclick="closeAuth()">Back</button>
 </div></div>
 
-<section id="setup"><div class="wrap"><div class="card"><h2>✨ Create Your Couple Profile</h2><p>This is what other couples will see. You can change it anytime by tapping your profile icon at the top.</p>
-<label>Couple Names</label><input id="sCouple"><label>City</label><select id="sCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us — tell couples your vibe</label><textarea id="sAbout" rows="3" placeholder="e.g. Married 8 years, love a good dinner + laugh, looking for genuine couples, no drama."></textarea><label>What are you looking for? Tick all that apply</label><div style="font-family:Arial;font-size:14px;margin:8px 0"><label style="display:block;margin:6px 0"><input type="checkbox" class="lookForSetup" value="Date nights" style="width:auto"> 🌙 Date nights</label><label style="display:block;margin:6px 0"><input type="checkbox" class="lookForSetup" value="Weekends away" style="width:auto"> 🏖️ Weekends away</label><label style="display:block;margin:6px 0"><input type="checkbox" class="lookForSetup" value="Parties" style="width:auto"> 🍍 Parties</label></div>
-<label>Your Photos — tap + to add (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="setupPhotos"></div><input type="file" id="setupFile" accept="image/*" style="display:none">
-<button class="btn" onclick="finishSetup()">Save Profile &amp; Enter App →</button></div></div></section>
+<section id="setup"><div class="wrap"><div class="card"><h2>Create Your Profile</h2><p id="setupNote"></p>
+<label>Profile name</label><input id="sCouple"><label>City</label><select id="sCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select>
+<label>About</label><textarea id="sAbout" rows="3"></textarea>
+<label>Looking for</label><div id="lookSetup"></div>
+<label>Photos (Gold 3 / Platinum 5)</label><div class="photo-grid" id="setupPhotos"></div><input type="file" id="setupFile" accept="image/*" style="display:none">
+<button class="btn" onclick="finishSetup()">Save Profile</button></div></div></section>
 
-<div id="app">
-<div class="top"><img src="logo.png" class="logo" alt="The Pineapple Express"><div><b>THE PINEAPPLE EXPRESS</b><small>WHERE EXCLUSIVES MEET</small></div><div class="spacer"></div><div class="profile-icon" id="topProfileIcon" onclick="openMyProfile()" title="My Profile — tap to edit">👤</div></div>
+<div id="app"><div class="top"><img src="logo.png"><div><b>THE GOLDEN CROWN CLUB</b><small>INVITE ONLY</small></div><div class="spacer"></div><div class="profile-icon" id="topIcon" onclick="openMyProfile()">👤</div></div>
 <div class="wrap">
+<div id="adminViewBar" style="display:none" class="card"><b>Admin View</b><button class="btn btn-small" onclick="openAdmin()">Exit to Admin</button></div>
 <div class="tabs"><button class="active" onclick="showTab('discover',this)">Discover</button><button onclick="showTab('matches',this)">Messages</button><button onclick="showTab('chat',this)">CHAT</button><button onclick="showTab('planner',this)">Date Planner</button><button onclick="showTab('profile',this)">My Profile</button></div>
-<div id="discover"><div class="card"><h2>Discover</h2><p>Real couples from Supabase. Only approved couples show here.</p><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><div id="discoverList"><p class="small">Loading couples...</p></div></div></div>
-<div id="matches" style="display:none"><div class="card"><h2>Messages</h2><p>Couple-to-couple messaging only. Messages save in Supabase.</p></div><div id="matchesList"></div></div>
-<div id="chat" style="display:none"><div class="card"><h2 class="gold">CHAT — Platinum Only</h2><p>Platinum couples only. Start any subject you like — it becomes its own feed. Tap a subject to comment.</p><div id="chatHome"><div style="display:flex;gap:8px"><input id="newTopicTitle" placeholder="New subject... e.g. Party in Durban on 22/12"><button class="btn" onclick="createChatTopic()" style="width:auto;white-space:nowrap">+ New Subject</button></div><div id="chatTopicsList" style="margin-top:14px"><p class="small">Loading subjects...</p></div></div><div id="chatThread" style="display:none"><button class="btn btn-outline btn-small" onclick="backToChatTopics()">← All Subjects</button><h2 id="chatThreadTitle" style="margin-top:12px"></h2><div class="chat" id="chatThreadMessages"></div><input id="chatThreadInput" placeholder="Add a comment..."><button class="btn" onclick="sendChatComment()">Send Comment</button></div></div></div>
-<div id="planner" style="display:none"><div class="card"><h2>Double Date Planner</h2><label>Pick a couple</label><select id="plannerCouple"></select><label>Date</label><input type="date" id="plannerDate"><label>Activity</label><select id="plannerAct"><option>Dinner</option><option>Beach Picnic</option><option>Wine Tasting</option><option>Games Night</option></select><label>Location</label><select id="plannerLoc"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><button class="btn" onclick="sendDate()">Send Date Request</button><div id="plannerList" style="margin-top:12px;font-family:Arial;font-size:13px"></div></div></div>
-<div id="premium" style="display:none"><div class="card"><h2 class="gold">Premium Club</h2><p>WHERE EXCLUSIVES MEET</p></div><div class="card"><h2>GOLD — R499 / month</h2><p>• Add 3 photos<br>• Search by location<br>• Message other couples<br>• Block &amp; Report</p><button class="btn" onclick="switchPlan('Gold — 3 photos')">Switch to Gold — R499</button></div><div class="card"><h2>PLATINUM — R599 / month</h2><p>• Add 5 photos<br>• Everything in Gold<br>• Start group chats for all to see<br>• Priority in Discover</p><button class="btn" onclick="switchPlan('Platinum — 5 photos')">Switch to Platinum — R599</button></div><div class="card"><h2>How to Pay</h2><p>For launch v1: pay via the link Nicole sends you, then Nicole approves you in Admin. Your plan updates after approval. No payment is taken in this app yet.</p></div></div>
-<div id="profile" style="display:none"><div class="card"><h2>Our Profile — One Joint Profile</h2><div class="cover" id="profileCover">🍍</div>
-<label>Couple Names</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><label>About Us — tell couples your vibe</label><textarea id="pAbout" rows="4" placeholder="e.g. Married 8 years, love a good dinner + laugh, looking for genuine couples, no drama."></textarea><label>What are you looking for? Tick all that apply</label><div style="font-family:Arial;font-size:14px;margin:8px 0"><label style="display:block;margin:6px 0"><input type="checkbox" class="lookForProfile" value="Date nights" style="width:auto"> 🌙 Date nights</label><label style="display:block;margin:6px 0"><input type="checkbox" class="lookForProfile" value="Weekends away" style="width:auto"> 🏖️ Weekends away</label><label style="display:block;margin:6px 0"><input type="checkbox" class="lookForProfile" value="Parties" style="width:auto"> 🍍 Parties</label></div>
-<label>Your Photos — tap + to add, tap ✕ to remove (Gold: 3 / Platinum: 5)</label><div class="photo-grid" id="profilePhotos"></div><input type="file" id="profileFile" accept="image/*" style="display:none">
-<label>Membership</label><select id="pPlan"><option>Gold — 3 photos</option><option>Platinum — 5 photos</option></select>
-<button class="btn" onclick="saveProfile()">Save Changes</button>
-<div class="card" style="margin-top:14px"><h2>Following</h2><div id="followingList"><p class="small">Loading...</p></div></div>
-<div class="card"><h2>Followers</h2><div id="followersList"><p class="small">Loading...</p></div></div>
-<div class="card"><h2>Blocked</h2><p class="small">Blocked couples won't see you in Discover. Tap Unblock to see them again.</p><div id="blockedList"><p class="small">No blocked couples.</p></div></div>
-<div class="card" style="border-color:#5a1a1a"><h2>Delete Account</h2><p class="small">Removes your profile from Discover. Your login is deleted by Nicole / Kaylee on request — message pineapple@send.akchally.com to fully delete your login.</p><button class="btn btn-outline" onclick="deleteAccount()" style="border-color:#ff8a8a;color:#ff8a8a">Delete My Profile</button></div><p class="ok" id="profileOk">Profile saved ✓</p><button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
-<footer>THE PINEAPPLE EXPRESS • WHERE EXCLUSIVES MEET • 18+ • Nicole Collins (CEO) • Kaylee-Jane Inglis (CTO)</footer>
+
+<div id="discover"><div class="card"><h2>Discover</h2><label>City</label><select id="filterCity" onchange="renderDiscover()"><option>All Cities</option><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select>
+<label>Show</label><select id="filterType" onchange="renderDiscover()"><option>All</option><option>Couple</option><option>Single Woman</option><option>Single Man</option></select>
+<div id="discoverList"></div></div></div>
+
+<div id="matches" style="display:none"><div class="card"><h2>Messages</h2><p>Private in-app messaging only.</p></div><div id="matchesList"></div></div>
+
+<div id="chat" style="display:none"><div class="card"><h2 class="gold">CHAT — Platinum Only</h2>
+<div id="chatHome"><div style="display:flex;gap:8px"><input id="newTopicTitle" placeholder="New subject"><button class="btn" style="width:auto" onclick="createChatTopic()">+ Subject</button></div><div id="chatTopicsList"></div></div>
+<div id="chatThread" style="display:none"><button class="btn btn-outline btn-small" onclick="backTopics()">← Subjects</button><h2 id="chatThreadTitle"></h2><div class="chat" id="chatThreadMessages"></div><input id="chatThreadInput" placeholder="Comment"><button class="btn" onclick="sendChatComment()">Send</button></div>
 </div></div>
 
-<div id="admin"><div class="top"><img src="logo.png" class="logo" alt=""><div><b>ADMIN — PINEAPPLE EXPRESS</b><small>FOUNDERS ONLY</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()" style="margin:0">Log Out</button></div>
-<div class="wrap"><div class="card"><h2>Admin Dashboard</h2><p>Approve couples to make them visible in Discover. Only approved couples show.</p><button class="btn" onclick="enterAppAsClient()">👀 View App as Platinum Couple</button></div>
-<div class="card"><h2>All Couple Accounts</h2><div id="adminLedger"></div><div id="adminUsers"></div></div>
-<div class="card"><h2>Reports</h2><div id="adminReports"></div></div>
-</div></div>
+<div id="planner" style="display:none"><div class="card"><h2>Date Planner</h2><label>Pick a profile</label><select id="plannerCouple"></select><label>Date</label><input type="date" id="plannerDate"><label>Activity</label><select id="plannerAct"><option>Dinner</option><option>Beach Picnic</option><option>Wine Tasting</option><option>Games Night</option></select><label>Location</label><select id="plannerLoc"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select><button class="btn" onclick="sendDate()">Send Request</button><div id="plannerList"></div></div></div>
+
+<div id="profile" style="display:none"><div class="card"><h2>My Profile</h2><div class="cover" id="profileCover">👑</div>
+<label>Profile name</label><input id="pCouple"><label>City</label><select id="pCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select>
+<label>About</label><textarea id="pAbout" rows="4"></textarea><label>Looking for</label><div id="lookProfile"></div>
+<label>Photos (Gold 3 / Platinum 5)</label><div class="photo-grid" id="profilePhotos"></div><input type="file" id="profileFile" accept="image/*" style="display:none">
+<label>Membership (admin controlled)</label><input id="pPlan" disabled>
+<button class="btn" onclick="saveProfile()">Save Changes</button><p class="ok" id="profileOk">Saved ✓</p>
+<div class="card"><h2>Following</h2><div id="followingList"></div></div>
+<div class="card"><h2>Followers</h2><div id="followersList"></div></div>
+<div class="card"><h2>Blocked</h2><div id="blockedList"></div></div>
+<a class="btn btn-outline" target="_blank" href="https://wa.me/27735827631">WhatsApp Support</a>
+<div class="card" style="border-color:#5a1a1a"><h2>Delete Account</h2><button class="btn btn-outline" onclick="deleteAccount()">Delete My Profile</button></div>
+<button class="btn btn-outline" onclick="logout()">Log Out</button></div></div>
+<footer>THE GOLDEN CROWN CLUB • 18+ • INVITE ONLY</footer></div></div>
+
+<div id="admin"><div class="top"><img src="logo.png"><div><b>ADMIN</b><small>THE GOLDEN CROWN CLUB</small></div><div class="spacer"></div><button class="btn btn-small btn-outline" onclick="logout()">Log Out</button></div>
+<div class="wrap" id="adminInner"></div></div>
 
 <script>
-const SUPABASE_URL = "https://efswyjdxftlpurrzugna.supabase.co";
-const SUPABASE_KEY = "sb_publishable__R8KOTfuyS62sa0rNiz3AQ_-RJjGRVt";
-let sb = null;
-try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.warn('Supabase CDN failed', e); }
-function needSupabase(){ if(!sb){ showErr('Still connecting to Supabase — wait 3 seconds and try again. If this keeps happening, hard-refresh (hold refresh) to clear the old cached app.'); return false; } return true; }
-let currentMode="Login"; let currentUser=null; let currentProfile=null; let pendingPhotos=[]; let allProfiles=[];
-async function checkConn(){ if(!sb){ document.getElementById('connStatus').textContent='Supabase library did not load — hard-refresh.'; return; } try{ var q=sb.from("profiles").select("id").limit(1); var timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),6000)); var res=await Promise.race([q,timeout]); var error=res.error; document.getElementById("connStatus").textContent = error ? "Connected, but profiles query failed: "+error.message+" — check RLS." : "Connected to Supabase — pineapple-express"; }catch(e){ document.getElementById("connStatus").textContent="Connection timed out after 6s — hard-refresh / clear site data for pineapple.akchally.com"; } }
-function openAuth(m){currentMode=m;document.getElementById("authTitle").textContent=m;document.getElementById("signupFields").style.display=(m==="Sign Up"?"block":"none");document.getElementById("authModal").classList.add("open")}
-function openTerms(){ document.getElementById('termsModal').classList.add('open'); }
-function closeTerms(){ document.getElementById('termsModal').classList.remove('open'); }
-function closeAuth(){document.getElementById("authModal").classList.remove("open")}
-function showErr(t){var e=document.getElementById("authErr");e.textContent=t;e.style.display="block"}
+const SUPABASE_URL="https://efswyjdxftlpurrzugna.supabase.co";
+const SUPABASE_KEY="sb_publishable__R8KOTfuyS62sa0rNiz3AQ_-RJjGRVt";
+const PAYSTACK={gold:"PASTE_PAYSTACK_GOLD_R149_LINK",platinum:"PASTE_PAYSTACK_PLATINUM_R249_LINK",singleMan:"PASTE_PAYSTACK_SINGLE_MAN_R299_LINK"};
+const WHATSAPP="27735827631";
+let sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let mode="Login",currentUser=null,currentProfile=null,pendingPhotos=[],allProfiles=[],blockedSet=new Set(),signedCache={};
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isPlat(p){return (p||"").includes("Platinum")}
+function maxPhotos(){return isPlat(currentProfile?.plan)?5:3}
+function priceFor(plan,type){if(type==="Single Man")return 299;return isPlat(plan)?249:149}
+function endSplash(){if($("splash").style.display==="none")return;$("splash").style.display="none";if(!currentUser)$("gate").style.display="flex"}
+setTimeout(endSplash,5200);$("introVid").addEventListener("ended",endSplash);$("introVid").addEventListener("error",()=>setTimeout(endSplash,800));
+function lookHtml(cls){return ["Date nights","Weekends away","Parties"].map(v=>`<label style="display:block;margin:6px 0"><input type="checkbox" class="${cls}" value="${v}" style="width:auto"> ${v}</label>`).join("")}
+$("lookSetup").innerHTML=lookHtml("lookForSetup");$("lookProfile").innerHTML=lookHtml("lookForProfile");
+function getLooking(cls){return [...document.querySelectorAll("."+cls+":checked")].map(x=>x.value).join(", ")}
+function setLooking(cls,val){let a=(val||"").split(",").map(s=>s.trim());document.querySelectorAll("."+cls).forEach(c=>c.checked=a.includes(c.value))}
+function syncPlanOptions(){let t=$("fType").value;$("fPlan").innerHTML=t==="Single Man"?`<option>Platinum — 5 photos</option>`:`<option>Gold — 3 photos</option><option>Platinum — 5 photos</option>`}
+syncPlanOptions();
+async function checkConn(){let r=await sb.from("profiles").select("id").limit(1);$("connStatus").textContent=r.error?"Connection issue — refresh":"Connected"}
+function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>$(id).style.display="none")}
+function openAuth(m){mode=m;$("authTitle").textContent=m;$("signupFields").style.display=m==="Sign Up"?"block":"none";$("authModal").classList.add("open")}
+function closeAuth(){$("authModal").classList.remove("open")}
+function showErr(t){$("authErr").textContent=t;$("authErr").style.display="block"}
 async function submitAuth(){
-  if(!needSupabase()) return;
-  var email=document.getElementById("fEmail").value.trim().toLowerCase(); var pass=document.getElementById("fPass").value;
-  if(!email||!pass){showErr("Please enter email + password.");return}
-  if(currentMode==="Sign Up"){
-    var couple=document.getElementById("fCouple").value.trim(); var city=document.getElementById("fCity").value; var plan=document.getElementById("fPlan").value;
-    if(!couple){showErr("Please enter your couple names.");return}
-    if(!document.getElementById("fAge").checked){showErr("Please confirm you are both 18+.");return}
-    if(document.getElementById("fTerms") && !document.getElementById("fTerms").checked){showErr("Please tick Agree to Terms + Privacy.");return}
-    const {data,error}=await sb.auth.signUp({email:email,password:pass});
-    if(error){showErr(error.message);return}
-    let uid=data.user?.id;
-    if(uid){ const {error:e2}=await sb.from("profiles").insert({id:uid,couple_name:couple,email:email,city:city,plan:plan,about:"We are a fun, luxe couple looking for genuine couples to share double dates and weekends with.",photos:[],is_approved:false}); if(e2){showErr("Profile error: "+e2.message);return} }
-    document.getElementById("authOk").textContent="Account created! Check your email to confirm — after you confirm you will choose Gold or Platinum + pay."; document.getElementById("authOk").style.display="block"; return;
-  }
-  const {data,error}=await sb.auth.signInWithPassword({email:email,password:pass});
-  if(error){showErr(error.message);return}
-  closeAuth(); await loadSession();
+ let email=$("fEmail").value.trim().toLowerCase(),pass=$("fPass").value;
+ if(!email||!pass)return showErr("Enter email + password");
+ if(mode==="Sign Up"){
+  let name=$("fCouple").value.trim(),type=$("fType").value,plan=type==="Single Man"?"Platinum — 5 photos":$("fPlan").value;
+  if(!name)return showErr("Enter profile name");
+  if(!$("fAge").checked||!$("fTerms").checked)return showErr("Tick 18+ and Terms");
+  let {data,error}=await sb.auth.signUp({email,password:pass});if(error)return showErr(error.message);
+  if(data.user){let r=await sb.from("profiles").insert({id:data.user.id,couple_name:name,email,city:$("fCity").value,plan,profile_type:type,about:"",photos:[],is_approved:false,has_paid:false});if(r.error)return showErr(r.error.message)}
+  $("authOk").textContent="Request received. Confirm your email, then login to choose payment.";$("authOk").style.display="block";return;
+ }
+ let {error}=await sb.auth.signInWithPassword({email,password:pass});if(error)return showErr(error.message);
+ closeAuth();await loadSession();
+}
+async function loadSession(){
+ let {data:{user}}=await sb.auth.getUser();currentUser=user;
+ if(!user){hideAll();if($("splash").style.display==="none")$("gate").style.display="flex";return}
+ let {data:prof,error}=await sb.from("profiles").select("*").eq("id",user.id).single();
+ if(error||!prof){hideAll();$("setup").style.display="block";pendingPhotos=[];renderGrid("setupPhotos");return}
+ currentProfile=prof;endSplash();
+ if(prof.is_admin)return openAdmin();
+ if(!prof.is_approved)return showPaywall();
+ enterApp();
+}
+function planCards(){
+ let type=currentProfile.profile_type||"Couple";
+ if(type==="Single Man")return `<div class="card" style="text-align:left"><h2>PLATINUM SINGLE MAN — R299/month</h2><p>5 photos • Discover • Messages • CHAT</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R299</button></div>`;
+ return `<div class="card" style="text-align:left"><h2>GOLD — R149/month</h2><p>3 photos • Discover • Messages • Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R149</button></div>
+ <div class="card" style="text-align:left"><h2>PLATINUM — R249/month</h2><p>5 photos • Everything in Gold • CHAT • Priority</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R249</button></div>`;
+}
+function showPaywall(){
+ hideAll();$("paywall").style.display="block";
+ $("paywallInner").innerHTML=`<div style="text-align:center"><div class="slogan">The Golden Crown Club</div><h1>Awaiting approval</h1><p style="font-family:Arial;line-height:1.6">Choose membership, pay via Paystack, then WhatsApp us your profile name: <b>${esc(currentProfile.couple_name)}</b><br>Access unlocks only after payment is confirmed and approved.</p></div>
+ ${planCards()}
+ <div class="card"><h2>Pay</h2><p>Current choice: <b>${esc(currentProfile.plan)}</b> — R${priceFor(currentProfile.plan,currentProfile.profile_type)}</p>
+ <button class="btn" onclick="payNow()">Pay via Paystack</button>
+ <a class="btn btn-outline" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi, I have paid. Profile name: "+currentProfile.couple_name+" / "+currentProfile.plan)}">I've Paid — WhatsApp</a>
+ <button class="btn btn-outline" onclick="openSetup()">Set Up Profile While I Wait</button>
+ <button class="btn btn-outline" onclick="loadSession()">Check Again</button>
+ <button class="btn btn-outline" onclick="logout()">Log Out</button></div>`;
 }
 async function choosePlan(plan){
-  if(!sb || !currentUser){ alert('Please Login first, then choose your plan.'); return; }
-  const {error} = await sb.from('profiles').update({plan: plan}).eq('id', currentUser.id);
-  if(error){ alert(error.message); return; }
-  if(currentProfile) currentProfile.plan = plan;
-  alert(plan + ' saved! Now pay via the link Nicole sends you, then tap I\'ve Paid.');
+ if(currentProfile.profile_type==="Single Man")plan="Platinum — 5 photos";
+ let r=await sb.from("profiles").update({plan}).eq("id",currentUser.id);if(r.error)return alert(r.error.message);
+ currentProfile.plan=plan;showPaywall();
 }
 function payNow(){
-  var plan = (currentProfile && currentProfile.plan) ? currentProfile.plan : '';
-  // PASTE NICOLE'S REAL PAYFAST LINKS HERE - replace the # below
-  var goldLink = 'PASTE_NICOLE_IKHOKHA_GOLD_R499_LINK_HERE';
-  var platLink = 'PASTE_NICOLE_IKHOKHA_PLATINUM_R599_LINK_HERE';
-  if(plan.indexOf('Platinum') >= 0){ if(platLink.indexOf('PASTE_')===0){ alert('iKhokha Platinum link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(platLink, '_blank'); }
-  else { if(goldLink.indexOf('PASTE_')===0){ alert('iKhokha Gold link not added yet — ask Nicole for it. For now tap I\'ve Paid after you pay.'); return; } window.open(goldLink, '_blank'); }
+ let link=currentProfile.profile_type==="Single Man"?PAYSTACK.singleMan:isPlat(currentProfile.plan)?PAYSTACK.platinum:PAYSTACK.gold;
+ if(link.startsWith("PASTE_"))return alert("Paystack link not added yet — WhatsApp 073 582 7631 to pay.");
+ window.open(link,"_blank");
 }
-async function paidAndEnter(){
-  hideAll();
-  document.getElementById('paywall').style.display='block';
-  document.getElementById('paywall').innerHTML = '<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px;margin-bottom:12px">Thanks, loves. 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">We got your "I\'ve Paid".<br>Kaylee is verifying your payment.<br><br>You can\'t see other couples yet.<br>You\'ll get WhatsApp / email when you\'re approved.<br><br>Want to set up your profile while you wait? Tap below.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait →</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
-  window.scrollTo(0,0);
-}
-function showPaywall(){ hideAll(); document.getElementById('paywall').style.display='block'; window.scrollTo(0,0); }
-async function loadSession(){
-  if(!sb){ document.getElementById('connStatus').textContent='⚠ Supabase library did not load — hard-refresh.'; return; }
-  const {data:{user}}=await sb.auth.getUser(); if(!user){hideAll();document.getElementById("gate").style.display="flex";return}
-  currentUser=user;
-  const {data:prof}=await sb.from("profiles").select("*").eq("id",user.id).single();
-  if(!prof){ openSetupEmpty(); return; }
-  currentProfile=prof;
-  if(prof.is_admin){ openAdmin(); return; }
-  if(window.location.hash && window.location.hash.includes('access_token')){ showPaywall(); return; }
-  if(!prof.is_approved && !prof.is_admin){ showWaiting(); return; }
-  enterApp();
-}
-function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>document.getElementById(id).style.display="none")}
-function openSetupEmpty(){hideAll();document.getElementById("setup").style.display="block";document.getElementById("sCouple").value="";pendingPhotos=[];renderPhotoGrid("setupPhotos",pendingPhotos)}
-function openSetup(){hideAll();document.getElementById("setup").style.display="block";document.getElementById("sCouple").value=currentProfile.couple_name;document.getElementById("sCity").value=currentProfile.city;document.getElementById("sAbout").value=currentProfile.about||"";pendingPhotos=[].concat(currentProfile.photos||[]);renderPhotoGrid("setupPhotos",pendingPhotos)}
+function openSetup(){hideAll();$("setup").style.display="block";$("sCouple").value=currentProfile.couple_name;$("sCity").value=currentProfile.city;$("sAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,"");setLooking("lookForSetup",currentProfile.looking_for||"");pendingPhotos=[...(currentProfile.photos||[])];renderGrid("setupPhotos");$("setupNote").textContent=currentProfile.is_approved?"":"Your profile stays hidden until approved."}
 async function finishSetup(){
-  var lf2=getLookingFor("lookForSetup"); let upd={couple_name:document.getElementById("sCouple").value.trim()||currentProfile.couple_name, city:document.getElementById("sCity").value, about:(lf2?"Looking for: "+lf2+"\n":"")+document.getElementById("sAbout").value, photos:pendingPhotos, looking_for:lf2};
-  let {error}=await sb.from("profiles").update(upd).eq("id",currentUser.id); if(error && error.message.includes('looking_for')){ delete upd.looking_for; let r=await sb.from("profiles").update(upd).eq("id",currentUser.id); error=r.error; } if(error){alert(error.message);return}
-  currentProfile={...currentProfile,...upd}; enterApp();
+ let lf=getLooking("lookForSetup");
+ let upd={couple_name:$("sCouple").value.trim()||currentProfile.couple_name,city:$("sCity").value,about:$("sAbout").value,photos:pendingPhotos,looking_for:lf};
+ let r=await sb.from("profiles").update(upd).eq("id",currentUser.id);if(r.error)return alert(r.error.message);
+ Object.assign(currentProfile,upd);
+ if(currentProfile.is_approved||currentProfile.is_admin)enterApp();else{showPaywall();alert("Profile saved. Awaiting approval.")}
 }
-function showWaiting(){
-  hideAll(); document.getElementById('paywall').style.display='block';
-  document.getElementById('paywall').innerHTML='<div class="wrap" style="text-align:center"><div class="slogan">WHERE EXCLUSIVES MEET</div><h1 style="font-weight:400;font-size:32px">Awaiting approval 🍍</h1><p style="font-family:Arial;font-size:14px;opacity:.85;line-height:1.6">You are signed in, but you cannot access Discover, couples or chats yet.<br><br>Kaylee verifies payment and approves every couple personally.<br>Once approved, log in again and the full app unlocks.</p><button class="btn" onclick="openSetup()">Set Up My Profile While I Wait</button><button class="btn btn-outline" onclick="loadSession()">Check Again — I\'ve Been Approved</button><button class="btn btn-outline" onclick="logout()">Log Out</button></div>';
-  window.scrollTo(0,0);
+async function signedUrl(photo){
+ if(!photo)return "";
+ if(photo.startsWith("data:")||photo.startsWith("http"))return photo;
+ if(signedCache[photo])return signedCache[photo];
+ let r=await sb.storage.from("couple-photos").createSignedUrl(photo,3600);
+ let url=r.data?.signedUrl||"";signedCache[photo]=url;return url;
 }
-function enterApp(){
-  if(!currentProfile || (!currentProfile.is_approved && !currentProfile.is_admin)){ showWaiting(); return; }
-  hideAll();document.getElementById("app").style.display="block";updateTopIcon();renderDiscover();renderMatches();loadProfileForm();renderSocialLists();window.scrollTo(0,0);
+async function photoHtml(photo,cls=""){let u=await signedUrl(photo);return u?`<img class="${cls}" src="${esc(u)}">`:"👑"}
+async function renderGrid(elId){
+ let max=maxPhotos(),html="";
+ for(let i=0;i<max;i++){
+  if(pendingPhotos[i]){let u=await signedUrl(pendingPhotos[i]);html+=`<div class="photo-slot"><img src="${esc(u)}"><span onclick="removePhoto(${i},'${elId}')">✕</span></div>`}
+  else html+=`<div class="photo-slot" onclick="addPhoto('${elId}')">+</div>`;
+ }
+ $(elId).innerHTML=html;
 }
-async function openAdmin(){hideAll();document.getElementById("admin").style.display="block";await renderAdmin();window.scrollTo(0,0)}
-async function deleteAccount(){
-  if(!confirm('Delete your profile? You will disappear from Discover. This cannot be undone.')) return;
-  if(!confirm('Are you REALLY sure? Tap OK to delete.')) return;
-  const {error} = await sb.from('profiles').delete().eq('id', currentUser.id);
-  if(error){ alert('Could not delete: '+error.message+' — message Nicole / Kaylee and we will delete it for you.'); return; }
-  alert('Profile deleted. Message Nicole / Kaylee if you want your login fully removed too.');
-  await sb.auth.signOut(); currentUser=null; currentProfile=null; hideAll(); document.getElementById('gate').style.display='flex';
+function addPhoto(elId){
+ let inp=elId==="setupPhotos"?$("setupFile"):$("profileFile");
+ inp.onchange=async e=>{
+  let f=e.target.files[0];if(!f)return;
+  if(pendingPhotos.length>=maxPhotos())return alert("Photo limit reached for your plan");
+  if(!f.type.startsWith("image/")||f.size>8*1024*1024)return alert("Image only, max 8MB");
+  let ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+  let path=`${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  let up=await sb.storage.from("couple-photos").upload(path,f,{contentType:f.type,upsert:false});
+  if(up.error)return alert(up.error.message);
+  pendingPhotos.push(path);await renderGrid(elId);inp.value="";
+ };
+ inp.click();
 }
-async function logout(){await sb.auth.signOut();currentUser=null;currentProfile=null;hideAll();document.getElementById("gate").style.display="flex"}
-function openMyProfile(){showTab("profile",document.querySelectorAll(".tabs button")[4]);window.scrollTo(0,0)}
-function updateTopIcon(){var el=document.getElementById("topProfileIcon"); if(currentProfile&&currentProfile.photos&&currentProfile.photos[0]){el.innerHTML='<img src="'+currentProfile.photos[0]+'">'}else{el.textContent="👤"}}
-function showTab(id,btn){ if(id==="chat"){ renderChatTopics(); } if(id==="chat" && currentProfile && currentProfile.plan && currentProfile.plan.indexOf("Platinum")<0){ alert("CHAT is Platinum only. Upgrade to Platinum to enter."); return; } ["discover","matches","chat","planner","profile"].forEach(t=>document.getElementById(t).style.display=(t===id?"block":"none"));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active")}
-function planBadge(plan, isApproved){
-  var isPlat = (plan||'').indexOf('Platinum') >= 0;
-  var badge = isPlat ? '<span style="background:#d4af5e;color:#000;font-family:Arial;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.1em">★ PLATINUM</span>' : '<span style="background:#1a1a1a;color:#d4af5e;border:1px solid #c9a86a;font-family:Arial;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.1em">GOLD</span>';
-  var ver = isApproved ? '<span style="background:#1a3a22;color:#9be7a8;font-family:Arial;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px">✓ VERIFIED</span>' : '';
-  return badge + ' ' + ver;
+function removePhoto(i,elId){pendingPhotos.splice(i,1);renderGrid(elId)}
+async function loadBlocks(){
+ let r=await sb.from("blocks").select("blocker_id,blocked_id").or(`blocker_id.eq.${currentUser.id},blocked_id.eq.${currentUser.id}`);
+ blockedSet=new Set((r.data||[]).map(b=>b.blocker_id===currentUser.id?b.blocked_id:b.blocker_id));
+ window._myBlocks=(r.data||[]).filter(b=>b.blocker_id===currentUser.id);
 }
+async function enterApp(){
+ if(!currentProfile.is_approved&&!currentProfile.is_admin)return showPaywall();
+ hideAll();$("app").style.display="block";await loadBlocks();await updateTopIcon();await renderDiscover();await renderMatches();await loadProfileForm();await renderSocial();
+}
+async function updateTopIcon(){let u=currentProfile.photos?.[0]?await signedUrl(currentProfile.photos[0]):"";$("topIcon").innerHTML=u?`<img src="${esc(u)}">`:"👤"}
+function showTab(id,btn){
+ if(id==="chat"&&!isPlat(currentProfile.plan)&&!currentProfile.is_admin)return alert("CHAT is Platinum only");
+ ["discover","matches","chat","planner","profile"].forEach(t=>$(t).style.display=t===id?"block":"none");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn?.classList.add("active");
+ if(id==="chat")renderChatTopics();if(id==="matches")renderMatches();
+}
+function badge(c){return `<span class="pill">${isPlat(c.plan)?"★ PLATINUM":"GOLD"}</span><span class="pill">✓ VERIFIED</span><span class="pill">${esc(c.profile_type||"Couple")}</span>`}
 async function renderDiscover(){
-  const {data,error}=await sb.from("profiles").select("*").eq("is_approved",true).eq("is_admin",false).order("created_at",{ascending:false});
-  if(error){document.getElementById("discoverList").innerHTML="<p class='small'>"+error.message+"</p>";return}
-  allProfiles=data||[]; var city=document.getElementById("filterCity").value;
-  var blockedIds = getBlocked().map(b=>b.id); var list=allProfiles.filter(c=>c.id!==currentUser?.id && !blockedIds.includes(c.id) && (city==="All Cities"||c.city===city));
-  if(!list.length){ document.getElementById("discoverList").innerHTML="<div class='card' style='text-align:center'><div style='font-size:42px'>🍍</div><h2>No couples in "+city+" yet</h2><p>You’re early — that’s a good thing.<br>Be the first exclusive couple in "+city+".<br>Finish your profile with photos so couples can find YOU.</p><button class='btn' onclick=\"showTab('profile',document.querySelectorAll('.tabs button')[4])\">Complete My Profile →</button><p class='small' style='margin-top:10px'>Invite a couple you trust — this stays exclusive on purpose.</p></div>"; return; }
-  document.getElementById("discoverList").innerHTML=list.map(c=>{ var img=c.photos&&c.photos[0]?'<div class="avatar"><img src="'+c.photos[0]+'"></div>':'<div class="avatar">🍍</div>'; return '<div class="card"><div style="margin-bottom:8px">'+planBadge(c.plan,c.is_approved)+'</div><div class="couple">'+img+'<div><h2>'+c.couple_name+'</h2><p class="small">'+c.city+' • Verified couple</p></div></div><p style="margin-top:10px">'+(c.about||"")+'</p><span class="pill">'+c.city+'</span>'+(c.looking_for?c.looking_for.split(',').map(x=>'<span class="pill">'+x.trim()+'</span>').join(''):'')+'<div class="row" style="margin-top:12px"><button onclick="followCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Follow</button><button class="goldbtn" onclick="messageCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\')">Message</button></div><p class="small" style="margin-top:10px"><a href="#" onclick="blockCouple(\''+c.id+'\',\''+c.couple_name.replace(/'/g,"")+'\');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple(\''+c.id+'\');return false" style="color:#fff">Report</a></p></div>'}).join("");
-  var sel=document.getElementById("plannerCouple"); if(sel) sel.innerHTML=allProfiles.map(p=>"<option value='"+p.id+"'>"+p.couple_name+"</option>").join("");
+ await loadBlocks();
+ let r=await sb.from("profiles").select("*").eq("is_approved",true).eq("is_admin",false).order("created_at",{ascending:false});
+ if(r.error){$("discoverList").innerHTML=`<p class="small">${esc(r.error.message)}</p>`;return}
+ allProfiles=r.data||[];
+ let city=$("filterCity").value,type=$("filterType").value;
+ let list=allProfiles.filter(c=>c.id!==currentUser.id&&!blockedSet.has(c.id)&&(city==="All Cities"||c.city===city)&&(type==="All"||(c.profile_type||"Couple")===type));
+ let cards=[];
+ for(let c of list){
+  let u=c.photos?.[0]?await signedUrl(c.photos[0]):"";
+  cards.push(`<div class="card"><div>${badge(c)}</div><div class="couple"><div class="avatar">${u?`<img src="${esc(u)}">`:"👑"}</div><div><h2>${esc(c.couple_name)}</h2><p class="small">${esc(c.city)}</p></div></div>
+  <p style="margin-top:10px">${esc((c.about||"").replace(/^Looking for:.*\n/,""))}</p><span class="pill">${esc(c.city)}</span>${(c.looking_for||"").split(",").filter(Boolean).map(x=>`<span class="pill">${esc(x.trim())}</span>`).join("")}
+  <div class="row" style="margin-top:12px"><button onclick="followCouple('${c.id}')">Follow</button><button class="goldbtn" onclick="messageCouple('${c.id}')">Message</button></div>
+  <p class="small" style="margin-top:10px"><a href="#" onclick="blockCouple('${c.id}');return false" style="color:#fff">Block</a> • <a href="#" onclick="reportCouple('${c.id}');return false" style="color:#fff">Report</a></p></div>`);
+ }
+ $("discoverList").innerHTML=cards.join("")||`<div class="card" style="text-align:center"><h2>No profiles here yet</h2><p>You're early. Complete your profile so members can find you.</p></div>`;
+ $("plannerCouple").innerHTML=allProfiles.filter(c=>c.id!==currentUser.id&&!blockedSet.has(c.id)).map(c=>`<option value="${c.id}">${esc(c.couple_name)}</option>`).join("");
 }
-async function followCouple(id,name){ const {error}=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id}); if(error){ if(error.message.includes("duplicate")) alert("Already following "+name); else alert(error.message); return;} alert("Following "+name+" ✓"); }
-async function messageCouple(id,name){
-  // open a chat by inserting a first message? Instead just switch to Matches and show a composer for that couple
-  window._msgTarget={id:id,name:name}; showTab("matches",document.querySelectorAll(".tabs button")[1]); await renderMatches(); alert("Message "+name+" — type below and send.");
-}
+async function followCouple(id){let r=await sb.from("follows").insert({follower_id:currentUser.id,following_id:id});alert(r.error?(r.error.message.includes("duplicate")?"Already following":r.error.message):"Following ✓");renderSocial()}
+async function messageCouple(id){window._msgTarget=id;showTab("matches",document.querySelectorAll(".tabs button")[1]);await renderMatches()}
 async function renderMatches(){
-  if(!currentUser) return;
-  const {data:msgs}=await sb.from("messages").select("*, sender:profiles!messages_sender_id_fkey(couple_name)").or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id).order("created_at",{ascending:true});
-  // group by other person
-  let by={}; (msgs||[]).forEach(m=>{ let other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id; if(!by[other])by[other]=[]; by[other].push(m); });
-  let html="";
-  if(window._msgTarget && !by[window._msgTarget.id]) by[window._msgTarget.id]=[];
-   var otherIds=Object.keys(by);
-  var nameMap={};
-  if(otherIds.length){ var pr=await sb.from('profiles').select('id,couple_name').in('id', otherIds); (pr.data||[]).forEach(x=>{ nameMap[x.id]=x.couple_name; }); }
-  for(let otherId in by){
-    let prof=allProfiles.find(p=>p.id===otherId); let name=nameMap[otherId]||(prof?prof.couple_name:(window._msgTarget&&window._msgTarget.id===otherId?window._msgTarget.name:"Couple"));
-    html+='<div class="card"><h2>'+name+'</h2><div class="chat">'+by[otherId].map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'">'+m.body+'</div>').join("")+'</div><input id="in_'+otherId+'" placeholder="Message '+name+'..."><button class="btn" onclick="sendTo(\''+otherId+'\')">Send Message</button></div>';
-  }
-  document.getElementById("matchesList").innerHTML=html||"<div class='card' style='text-align:center'><div style='font-size:38px'>💬</div><h2>No chats yet</h2><p>Follow + Message a couple in Discover to start your first chat.<br>Couple-to-couple only. No strangers, no singles.</p></div>";
-  const {data:gm}=await sb.from("group_messages").select("*, sender:profiles!group_messages_sender_id_fkey(couple_name)").order("created_at",{ascending:true}).limit(50);
-  var _cn=document.getElementById("chatLockNote"); if(_cn) _cn.textContent=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?"You are Platinum — welcome to CHAT.":"Gold: you can read CHAT, but only Platinum can send. Upgrade on the paywall after login."; document.getElementById("groupChat").innerHTML=(gm||[]).map(m=>'<div class="msg '+(m.sender_id===currentUser.id?"me":"")+'"><b>'+(m.sender?m.sender.couple_name:"")+'</b>: '+m.body+'</div>').join("")||"<div style='text-align:center;opacity:.7'>No group messages yet — Platinum couples start the conversation. 🍍</div>";
-  const {data:ds}=await sb.from("date_requests").select("*").or("sender_id.eq."+currentUser.id+",receiver_id.eq."+currentUser.id).order("created_at",{ascending:false});
-  document.getElementById("plannerList").innerHTML=(ds||[]).length?("<b>Your dates:</b><br>"+ds.map(d=>d.activity+" — "+d.date+" — "+d.location+" — "+d.status).join("<br>")):"<div class='card' style='text-align:center'><div style='font-size:38px'>📅</div><h2>No dates planned yet</h2><p>Pick a couple + propose a double date above.<br>Dinner, beach picnic, wine tasting or games night.</p></div>";
+ await loadBlocks();
+ let r=await sb.from("messages").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at");
+ let by={};(r.data||[]).forEach(m=>{let o=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;if(blockedSet.has(o))return;(by[o]??=[]).push(m)});
+ if(window._msgTarget&&!blockedSet.has(window._msgTarget))by[window._msgTarget]??=[];
+ let ids=Object.keys(by),names={};
+ if(ids.length){let p=await sb.from("profiles").select("id,couple_name").in("id",ids);(p.data||[]).forEach(x=>names[x.id]=x.couple_name)}
+ $("matchesList").innerHTML=ids.map(id=>`<div class="card"><h2>${esc(names[id]||"Member")}</h2><div class="chat">${by[id].map(m=>`<div class="msg ${m.sender_id===currentUser.id?"me":""}">${esc(m.body)}</div>`).join("")}</div><input id="in_${id}" placeholder="Message"><button class="btn" onclick="sendTo('${id}')">Send</button></div>`).join("")||`<div class="card" style="text-align:center"><h2>No chats yet</h2><p>Message someone in Discover.</p></div>`;
+ let d=await sb.from("date_requests").select("*").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false});
+ $("plannerList").innerHTML=(d.data||[]).map(x=>`<p class="small">${esc(x.activity)} — ${esc(x.date)} — ${esc(x.location)} — ${esc(x.status||"pending")}</p>`).join("");
 }
-async function sendTo(otherId){ var inp=document.getElementById("in_"+otherId); var v=inp.value.trim(); if(!v)return; const {error}=await sb.from("messages").insert({sender_id:currentUser.id,receiver_id:otherId,body:v}); if(error){alert(error.message);return} inp.value=""; await renderMatches(); }
-
+async function sendTo(id){
+ await loadBlocks();if(blockedSet.has(id))return alert("Blocked");
+ let v=$("in_"+id).value.trim();if(!v)return;
+ let r=await sb.from("messages").insert({sender_id:currentUser.id,receiver_id:id,body:v});if(r.error)return alert(r.error.message);
+ renderMatches();
+}
 async function renderChatTopics(){
-  var el=document.getElementById('chatTopicsList'); if(!el) return;
-  var res=await sb.from('chat_topics').select('*, creator:profiles!chat_topics_created_by_fkey(couple_name)').order('created_at',{ascending:false});
-  if(res.error){ el.innerHTML="<p class='small'>Could not load subjects: "+res.error.message+" — run the CHAT SQL in Supabase.</p>"; return; }
-  var topics=res.data||[];
-  if(!topics.length){ el.innerHTML="<p class='small'>No subjects yet. Start the first one — e.g. Party in Durban on 22/12</p>"; return; }
-  var html="";
-  for(var i=0;i<topics.length;i++){ var tp=topics[i]; var cnt=await sb.from('chat_messages').select('id',{count:'exact',head:true}).eq('topic_id', tp.id); html+='<div class="card" style="cursor:pointer" onclick="openChatTopic(\''+tp.id+'\',\''+(tp.title||'').replace(/'/g,"")+'\')"><b>'+(tp.title||'')+'</b><p class="small">Started by '+(tp.creator?tp.creator.couple_name:'Couple')+' • '+(cnt.count||0)+' comments • Tap to open →</p></div>'; }
-  el.innerHTML=html;
+ let r=await sb.from("chat_topics").select("*,creator:profiles!chat_topics_created_by_fkey(couple_name)").order("created_at",{ascending:false});
+ if(r.error){$("chatTopicsList").innerHTML=`<p class="small">${esc(r.error.message)}</p>`;return}
+ $("chatTopicsList").innerHTML=(r.data||[]).map(t=>`<div class="card" onclick="openTopic('${t.id}','${esc(t.title).replace(/'/g,"")}')"><b>${esc(t.title)}</b><p class="small">Started by ${esc(t.creator?.couple_name||"Member")} • Tap to open</p></div>`).join("")||`<p class="small">No subjects yet.</p>`;
 }
-async function createChatTopic(){
-  var inp=document.getElementById('newTopicTitle'); var title=(inp.value||'').trim(); if(!title){ alert('Type a subject first — e.g. Party in Durban on 22/12'); return; }
-  var res=await sb.from('chat_topics').insert({title:title, created_by:currentUser.id}).select().single();
-  if(res.error){ alert('Could not create subject: '+res.error.message+' — run the CHAT SQL.'); return; }
-  inp.value=''; await renderChatTopics(); openChatTopic(res.data.id, title);
+async function createChatTopic(){let title=$("newTopicTitle").value.trim();if(!title)return;let r=await sb.from("chat_topics").insert({title,created_by:currentUser.id}).select().single();if(r.error)return alert(r.error.message);$("newTopicTitle").value="";openTopic(r.data.id,title)}
+async function openTopic(id,title){window._topic={id,title};$("chatHome").style.display="none";$("chatThread").style.display="block";$("chatThreadTitle").textContent=title;renderThread()}
+function backTopics(){$("chatThread").style.display="none";$("chatHome").style.display="block";renderChatTopics()}
+async function renderThread(){let r=await sb.from("chat_messages").select("*,sender:profiles!chat_messages_sender_id_fkey(couple_name)").eq("topic_id",window._topic.id).order("created_at");$("chatThreadMessages").innerHTML=(r.data||[]).filter(m=>!blockedSet.has(m.sender_id)).map(m=>`<div class="msg ${m.sender_id===currentUser.id?"me":""}"><b>${esc(m.sender?.couple_name||"Member")}</b>: ${esc(m.body)}</div>`).join("")||`<p class="small">No comments yet.</p>`}
+async function sendChatComment(){let v=$("chatThreadInput").value.trim();if(!v)return;let r=await sb.from("chat_messages").insert({topic_id:window._topic.id,sender_id:currentUser.id,body:v});if(r.error)return alert(r.error.message);$("chatThreadInput").value="";renderThread()}
+async function sendDate(){let r=await sb.from("date_requests").insert({sender_id:currentUser.id,receiver_id:$("plannerCouple").value,date:$("plannerDate").value,activity:$("plannerAct").value,location:$("plannerLoc").value});if(r.error)return alert(r.error.message);alert("Date request sent");renderMatches()}
+async function blockCouple(id){if(!confirm("Block this profile?"))return;let r=await sb.from("blocks").insert({blocker_id:currentUser.id,blocked_id:id});if(r.error&&!r.error.message.includes("duplicate"))return alert(r.error.message);await renderDiscover();await renderSocial();alert("Blocked")}
+async function unblock(id){await sb.from("blocks").delete().eq("blocker_id",currentUser.id).eq("blocked_id",id);await renderDiscover();await renderSocial()}
+async function reportCouple(id){let reason=prompt("Report reason:\n1 Harassment\n2 Fake profile\n3 Underage\n4 Screenshots/sharing\n5 Other");if(!reason)return;let map={"1":"Harassment","2":"Fake profile","3":"Underage","4":"Screenshots/sharing","5":"Other"};let r=await sb.from("reports").insert({reporter_id:currentUser.id,reported_id:id,reason:map[reason]||reason});alert(r.error?r.error.message:"Reported for review")}
+async function renderSocial(){
+ await loadBlocks();
+ let ids=(window._myBlocks||[]).map(b=>b.blocked_id),names={};
+ if(ids.length){let p=await sb.from("profiles").select("id,couple_name").in("id",ids);(p.data||[]).forEach(x=>names[x.id]=x.couple_name)}
+ $("blockedList").innerHTML=ids.map(id=>`<p class="small">${esc(names[id]||"Member")} <button class="btn btn-small btn-outline" onclick="unblock('${id}')">Unblock</button></p>`).join("")||`<p class="small">No blocked profiles.</p>`;
+ let f=await sb.from("follows").select("following:profiles!follows_following_id_fkey(couple_name,city)").eq("follower_id",currentUser.id);
+ $("followingList").innerHTML=(f.data||[]).map(x=>`<p class="small">${esc(x.following?.couple_name||"Member")} — ${esc(x.following?.city||"")}</p>`).join("")||`<p class="small">Not following anyone yet.</p>`;
+ let fr=await sb.from("follows").select("follower:profiles!follows_follower_id_fkey(couple_name,city)").eq("following_id",currentUser.id);
+ $("followersList").innerHTML=(fr.data||[]).map(x=>`<p class="small">${esc(x.follower?.couple_name||"Member")} — ${esc(x.follower?.city||"")}</p>`).join("")||`<p class="small">No followers yet.</p>`;
 }
-async function openChatTopic(id, title){
-  window._chatTopic={id:id, title:title};
-  document.getElementById('chatHome').style.display='none';
-  document.getElementById('chatThread').style.display='block';
-  document.getElementById('chatThreadTitle').textContent=title;
-  await renderChatThread();
+async function loadProfileForm(){
+ $("pCouple").value=currentProfile.couple_name;$("pCity").value=currentProfile.city;$("pAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,"");
+ setLooking("lookForProfile",currentProfile.looking_for||"");$("pPlan").value=`${currentProfile.profile_type||"Couple"} • ${currentProfile.plan} • R${priceFor(currentProfile.plan,currentProfile.profile_type)}/month`;
+ pendingPhotos=[...(currentProfile.photos||[])];await renderGrid("profilePhotos");
+ let u=pendingPhotos[0]?await signedUrl(pendingPhotos[0]):"";$("profileCover").innerHTML=u?`<img src="${esc(u)}">`:"👑";
 }
-function backToChatTopics(){
-  window._chatTopic=null;
-  document.getElementById('chatThread').style.display='none';
-  document.getElementById('chatHome').style.display='block';
-  renderChatTopics();
+async function saveProfile(){
+ let lf=getLooking("lookForProfile");
+ let upd={couple_name:$("pCouple").value.trim()||currentProfile.couple_name,city:$("pCity").value,about:$("pAbout").value,photos:pendingPhotos.slice(0,maxPhotos()),looking_for:lf};
+ let r=await sb.from("profiles").update(upd).eq("id",currentUser.id);if(r.error)return alert(r.error.message);
+ Object.assign(currentProfile,upd);$("profileOk").style.display="block";setTimeout(()=>$("profileOk").style.display="none",2000);updateTopIcon();renderDiscover();loadProfileForm();
 }
-async function renderChatThread(){
-  if(!window._chatTopic) return;
-  var res=await sb.from('chat_messages').select('*, sender:profiles!chat_messages_sender_id_fkey(couple_name)').eq('topic_id', window._chatTopic.id).order('created_at',{ascending:true});
-  var el=document.getElementById('chatThreadMessages');
-  if(res.error){ el.innerHTML="<p class='small'>Could not load comments: "+res.error.message+"</p>"; return; }
-  el.innerHTML=(res.data||[]).map(function(m){ return '<div class="msg '+(m.sender_id===currentUser.id?'me':'')+'"><b>'+(m.sender?m.sender.couple_name:'Couple')+'</b>: '+m.body+'</div>'; }).join('')||"<p class='small'>No comments yet — be the first.</p>";
+function openMyProfile(){showTab("profile",document.querySelectorAll(".tabs button")[4])}
+async function deleteAccount(){if(!confirm("Delete your profile?")||!confirm("Really delete?"))return;let r=await sb.from("profiles").delete().eq("id",currentUser.id);if(r.error)return alert(r.error.message);logout()}
+async function logout(){await sb.auth.signOut();currentUser=null;currentProfile=null;hideAll();$("gate").style.display="flex"}
+async function openAdmin(){
+ hideAll();$("admin").style.display="block";$("adminViewBar").style.display="none";
+ if(!currentProfile.can_approve){
+  let r=await sb.from("profiles").select("id",{count:"exact",head:true}).eq("is_approved",false).eq("is_admin",false);
+  $("adminInner").innerHTML=`<div class="card" style="text-align:center"><img src="logo.png" style="width:160px;border-radius:50%"><h2>The Golden Crown Club</h2><p>${r.count||0} awaiting approval</p><p class="small">Approvals are handled by the system administrator. WhatsApp the profile name of anyone who has paid.</p><a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}">WhatsApp Admin</a></div>`;
+  return;
+ }
+ await renderAdmin();
 }
-async function sendChatComment(){
-  if(!window._chatTopic){ alert('Open a subject first.'); return; }
-  var inp=document.getElementById('chatThreadInput'); var v=(inp.value||'').trim(); if(!v) return;
-  var res=await sb.from('chat_messages').insert({topic_id:window._chatTopic.id, sender_id:currentUser.id, body:v});
-  if(res.error){ alert(res.error.message); return; }
-  inp.value=''; await renderChatThread();
+async function renderAdmin(){
+ let u=await sb.from("profiles").select("*").order("created_at",{ascending:false});
+ let reps=await sb.from("reports").select("*,reporter:profiles!reports_reporter_id_fkey(couple_name),reported:profiles!reports_reported_id_fkey(couple_name)");
+ let users=u.data||[],approved=users.filter(x=>x.is_approved&&!x.is_admin),waiting=users.filter(x=>!x.is_approved&&!x.is_admin);
+ let total=approved.reduce((s,x)=>s+priceFor(x.plan,x.profile_type),0);
+ $("adminInner").innerHTML=`
+ <div class="card"><h2>Master Admin — Kaylee-Jane Only</h2><p>${approved.length} approved • ${waiting.length} waiting<br>Expected monthly: <b>R${total.toLocaleString()}</b></p>
+ <button class="btn" onclick="viewAsClient()">View App as Platinum Member</button></div>
+ <div class="card"><h2>All Accounts</h2>${users.map(x=>`<div class="card"><b>${esc(x.couple_name)}</b> — ${esc(x.profile_type||"Couple")}<br><span class="small">${esc(x.email)} • ${esc(x.city)} • ${esc(x.plan)} • R${priceFor(x.plan,x.profile_type)}<br>Paid: ${x.has_paid?"YES":"NO"} • Approved: ${x.is_approved?"YES":"NO"} • Admin: ${x.is_admin?"YES":"no"} • Can approve: ${x.can_approve?"YES":"no"}</span><br>
+ ${x.is_admin?"":`<button class="btn btn-small" onclick="adminSet('${x.id}',{has_paid:true,is_approved:true})">Paid + Approve</button>
+ <button class="btn btn-small btn-outline" onclick="adminSet('${x.id}',{is_approved:false})">Unapprove</button>
+ <button class="btn btn-small btn-outline" onclick="adminPlan('${x.id}','Gold — 3 photos')">Set Gold</button>
+ <button class="btn btn-small btn-outline" onclick="adminPlan('${x.id}','Platinum — 5 photos')">Set Platinum</button>`}
+ </div>`).join("")}</div>
+ <div class="card"><h2>Reports</h2>${(reps.data||[]).map(r=>`<p class="small">${esc(r.reporter?.couple_name||"")} reported ${esc(r.reported?.couple_name||"")} — ${esc(r.reason)}</p>`).join("")||"No reports"}</div>`;
 }
-async function sendGroup(){ var v=document.getElementById("groupInput").value.trim(); if(!v)return; if(currentProfile.plan.indexOf("Platinum")<0){alert("Group chat is Platinum only — upgrade to Platinum to start a group chat.");return} const {error}=await sb.from("group_messages").insert({sender_id:currentUser.id,body:v}); if(error){alert(error.message);return} document.getElementById("groupInput").value=""; await renderMatches(); }
-async function sendDate(){ var d={sender_id:currentUser.id,receiver_id:document.getElementById("plannerCouple").value,date:document.getElementById("plannerDate").value,activity:document.getElementById("plannerAct").value,location:document.getElementById("plannerLoc").value}; const {error}=await sb.from("date_requests").insert(d); if(error){alert(error.message);return} alert("Date request sent!"); await renderMatches(); }
-function getBlocked(){ try{ return JSON.parse(localStorage.getItem('pineapple_blocked')||'[]'); }catch(e){ return []; } }
-function saveBlocked(list){ localStorage.setItem('pineapple_blocked', JSON.stringify(list)); }
-function unblockCouple(id, name){ var list = getBlocked().filter(b=>b.id!==id); saveBlocked(list); renderSocialLists(); alert('Unblocked ' + name); renderDiscover(); }
-async function renderSocialLists(){
-  if(!currentUser) return;
-  var blocked = getBlocked();
-  var bEl = document.getElementById('blockedList');
-  if(bEl) bEl.innerHTML = blocked.length ? blocked.map(b=>"<p style='font-family:Arial;font-size:13px'>• "+b.name+" <button class='btn btn-small btn-outline' onclick=\"unblockCouple('"+b.id+"','"+b.name.replace(/'/g,"")+"')\">Unblock</button></p>").join("") : "<p class='small'>No blocked couples.</p>";
-  try{
-    var fol = await sb.from('follows').select('following_id, following:profiles!follows_following_id_fkey(couple_name, city, plan)').eq('follower_id', currentUser.id);
-    var fEl = document.getElementById('followingList');
-    if(fEl) fEl.innerHTML = (fol.data||[]).length ? (fol.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.following?f.following.couple_name:'Couple')+" — "+(f.following?f.following.city:'')+" • "+(f.following?f.following.plan:'')+"</p>").join("") : "<p class='small'>You're not following anyone yet. Follow a couple in Discover.</p>";
-    var fr = await sb.from('follows').select('follower_id, follower:profiles!follows_follower_id_fkey(couple_name, city, plan)').eq('following_id', currentUser.id);
-    var frEl = document.getElementById('followersList');
-    if(frEl) frEl.innerHTML = (fr.data||[]).length ? (fr.data||[]).map(f=>"<p style='font-family:Arial;font-size:13px'>• "+(f.follower?f.follower.couple_name:'Couple')+" — "+(f.follower?f.follower.city:'')+" • "+(f.follower?f.follower.plan:'')+"</p>").join("") : "<p class='small'>No followers yet. Couples will appear here when they follow you.</p>";
-  }catch(e){ /* follows table may not have FK names yet - show fallback */ }
-}
-function blockCouple(id, name){
-  if(!confirm('Block ' + name + '? They will not see you in Discover anymore.')) return;
-  var list = getBlocked();
-  if(!list.find(b=>b.id===id)) list.push({id:id, name:name});
-  saveBlocked(list);
-  allProfiles = allProfiles.filter(c=>c.id!==id);
-  renderDiscover(); renderSocialLists();
-  reportCouple(id);
-  alert('Blocked ' + name);
-}
-async function reportCouple(id){ var reason = prompt('Why are you reporting this couple?\nType a number:\n1 = Harassment / Rude\n2 = Fake profile\n3 = Underage / Not a real couple\n4 = Screenshots / Sharing chats outside app\n5 = Other'); if(!reason) return; var reasons = {'1':'Harassment / Rude','2':'Fake profile','3':'Underage / Not a real couple','4':'Screenshots / Sharing chats outside app','5':'Other'}; var label = reasons[reason] || ('Other: '+reason); const {error}=await sb.from("reports").insert({reporter_id:currentUser.id,reported_id:id,reason:label}); if(error){alert(error.message);return} alert('Reported — '+label+' — sent to Nicole & Kaylee for review.'); }
-function getLookingFor(cls){ return Array.from(document.querySelectorAll('.'+cls+':checked')).map(x=>x.value).join(', '); }
-function setLookingFor(cls, val){ var arr = (val||'').split(',').map(s=>s.trim()); document.querySelectorAll('.'+cls).forEach(cb=>{ cb.checked = arr.includes(cb.value); }); }
-function loadProfileForm(){ if(!currentProfile)return; document.getElementById("pCouple").value=currentProfile.couple_name; document.getElementById("pCity").value=currentProfile.city; document.getElementById("pAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,""); setLookingFor("lookForProfile", currentProfile.looking_for || ((currentProfile.about||"").match(/^Looking for: (.*)/)||[])[1] || ""); document.getElementById("pPlan").value=currentProfile.plan; pendingPhotos=[].concat(currentProfile.photos||[]); renderPhotoGrid("profilePhotos",pendingPhotos); var cov=document.getElementById("profileCover"); cov.innerHTML=currentProfile.photos&&currentProfile.photos[0]?'<img src="'+currentProfile.photos[0]+'">':"🍍"; }
-function renderPhotoGrid(elId,photos){ var max=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?5:3; var html=""; for(var i=0;i<max;i++){ if(photos[i]){html+='<div class="photo-slot"><img src="'+photos[i]+'"><span onclick="removePhoto('+i+',\''+elId+'\')">✕</span></div>'}else{html+='<div class="photo-slot" onclick="addPhoto(\''+elId+'\')">+</div>'}} document.getElementById(elId).innerHTML=html; }
-async function addPhoto(elId){
-  var inp=elId==="setupPhotos"?document.getElementById("setupFile"):document.getElementById("profileFile");
-  inp.onchange=async function(e){
-    var f=e.target.files[0]; if(!f) return;
-    var max=(currentProfile&&currentProfile.plan&&currentProfile.plan.indexOf("Platinum")>=0)?5:3;
-    if(pendingPhotos.length>=max){ alert("You can add "+max+" photos on "+currentProfile.plan); inp.value=""; return; }
-    try{
-      var ext=(f.name.split('.').pop()||'jpg').toLowerCase();
-      var path=currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
-      var up=await sb.storage.from('couple-photos').upload(path, f, {upsert:false, contentType:f.type||'image/jpeg'});
-      if(up.error) throw up.error;
-      var pub=sb.storage.from('couple-photos').getPublicUrl(path);
-      pendingPhotos.push(pub.data.publicUrl);
-      renderPhotoGrid(elId,pendingPhotos);
-    }catch(err){ alert("Photo upload failed: "+err.message); }
-    inp.value="";
-  };
-  inp.click();
-}
-function removePhoto(i,elId){pendingPhotos.splice(i,1); renderPhotoGrid(elId,pendingPhotos)}
-async function saveProfile(){ if(!currentProfile)return; var lf=getLookingFor("lookForProfile"); let upd={couple_name:document.getElementById("pCouple").value.trim()||currentProfile.couple_name, city:document.getElementById("pCity").value, about:(lf?"Looking for: "+lf+"\n":"")+document.getElementById("pAbout").value, plan:document.getElementById("pPlan").value, photos:pendingPhotos, looking_for:lf}; let {error}=await sb.from("profiles").update(upd).eq("id",currentUser.id); if(error && error.message.includes('looking_for')){ delete upd.looking_for; let r=await sb.from("profiles").update(upd).eq("id",currentUser.id); error=r.error; } if(error){alert(error.message);return} currentProfile={...currentProfile,...upd}; updateTopIcon(); document.getElementById("profileOk").style.display="block"; setTimeout(()=>document.getElementById("profileOk").style.display="none",2000); renderDiscover(); }
-async function switchPlan(p){ if(!currentProfile)return; const {error}=await sb.from("profiles").update({plan:p}).eq("id",currentUser.id); if(error){alert(error.message);return} currentProfile.plan=p; alert("Plan request saved as "+p+" — GOLD R499 / PLATINUM R599. Nicole will confirm payment + approval."); loadProfileForm(); }
-function enterAppAsClient(){ alert("In the real Supabase version, Admins view the app by logging in as a test couple. Create a test couple in Sign Up, approve it in Admin, then Login as that couple to test as a paying client."); }
-async function renderAdmin(){ const {data:users}=await sb.from("profiles").select("*").order("created_at",{ascending:false}); const {data:reps}=await sb.from("reports").select("*, reporter:profiles!reports_reporter_id_fkey(couple_name), reported:profiles!reports_reported_id_fkey(couple_name)"); var approved=(users||[]).filter(u=>u.is_approved && !u.is_admin); var waiting=(users||[]).filter(u=>!u.is_approved && !u.is_admin); var total=approved.reduce((s,u)=>s+((u.plan||"").includes("Platinum")?599:499),0); document.getElementById("adminLedger").innerHTML="<div class='card'><h2>Paid Ledger</h2><p><b>"+approved.length+" approved couples</b> • "+waiting.length+" waiting<br>Expected membership money: <b>R"+total.toLocaleString()+"</b><br><span class='small'>Only couples YOU approved count here. This is your separate running total.</span></p></div>";
-  document.getElementById("adminUsers").innerHTML=(users||[]).map(u=>"<div class='card'><b>"+u.couple_name+"</b> — "+u.email+" — "+u.city+" — "+u.plan+"<br>Approved: "+(u.is_approved?"YES ✓":"NO — awaiting")+" • Admin: "+(u.is_admin?"YES":"no")+"<br>"+(currentProfile&&currentProfile.can_approve?"<button class='btn btn-small' onclick=\"approveUser('"+u.id+"',true)\">Approve</button><button class='btn btn-small btn-outline' onclick=\"approveUser('"+u.id+"',false)\">Unapprove</button>":"")+"</div>").join("")||"No users yet."; document.getElementById("adminReports").innerHTML=(reps||[]).length?reps.map(r=>"<p style='font-family:Arial;font-size:13px'>• "+(r.reporter?r.reporter.couple_name:"")+" reported "+(r.reported?r.reported.couple_name:"")+" — "+r.reason+"</p>").join(""):"No reports yet."; }
-async function approveUser(id,val){ if(!currentProfile || !currentProfile.can_approve){ alert('Only Kaylee (CTO) can approve couples.'); return; } await sb.from("profiles").update({is_approved:val}).eq("id",id); renderAdmin(); }
-async function makeAdmin(id){ if(!currentProfile||!currentProfile.can_approve){alert('Only Kaylee (CTO) can change admin access.');return;}  if(!confirm("Make this user an admin? Founders only."))return; await sb.from("profiles").update({is_admin:true}).eq("id",id); renderAdmin(); }
-if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{}); }) }
-window.addEventListener('error', e=>{ var el=document.getElementById('jsErr'); if(el) el.textContent='Error: '+(e.message||'script failed')+' — hard-refresh.'; });
-checkConn(); loadSession();
-</script>
-</body>
-</html>
+async function adminSet(id,upd){if(!currentProfile.can_approve)return alert("Only Kaylee-Jane can approve");let r=await sb.from("profiles").update(upd).eq("id",id);if(r.error)return alert(r.error.message);renderAdmin()}
+async function adminPlan(id,plan){adminSet(id,{plan})}
+async function viewAsClient(){$("adminViewBar").style.display="block";await enterApp();$("adminViewBar").style.display="block"}
+checkConn();loadSession();
+</script></body></html>
