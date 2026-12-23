@@ -4,7 +4,7 @@
 <title>The Golden Crown Club</title>
 <meta property="og:title" content="The Golden Crown Club">
 <meta property="og:description" content="Invite-only. 18+ only. Gold R149 / Platinum R249 / Single Men R299.">
-<meta property="og:image" content="logo.png">
+<meta property="og:image" content="https://goldencrown.akchally.com/logo.png"><meta property="og:url" content="https://goldencrown.akchally.com/">
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -30,15 +30,18 @@ input,select,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:
 footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.5}
 </style></head><body>
 
-<div id="splash" onclick="endSplash()"><video id="introVid" src="intro.mp4" autoplay muted playsinline poster="logo.png"></video><span>Tap to skip</span></div>
+<div id="splash" onclick="endSplash()"><video id="introVid" src="intro.mp4" autoplay muted playsinline></video><span>Tap to skip</span></div>
 
 <section id="gate"><div class="gate-wrap">
 <img src="logo.png" class="gate-logo" alt="The Golden Crown Club">
 <div class="slogan">Invite Only • 18+</div><h1>The Golden Crown Club</h1>
-<button class="btn" onclick="openAuth('Login')">Login</button>
-<button class="btn btn-outline" onclick="openAuth('Sign Up')">Request Access</button>
+<div class="card" style="text-align:left"><h2>GOLD — R149/month</h2><p>Couples & Single Women • 3 photos • Discover • Messages</p><button class="btn" onclick="chooseGate('Gold')">Choose Gold — R149</button></div>
+<div class="card" style="text-align:left"><h2>PLATINUM — R249/month</h2><p>Couples & Single Women • 5 photos • CHAT • Priority</p><button class="btn" onclick="chooseGate('Platinum')">Choose Platinum — R249</button></div>
+<div class="card" style="text-align:left"><h2>SINGLE MAN — R299/month</h2><p>Platinum only • 5 photos • CHAT • Priority</p><button class="btn" onclick="chooseGate('SingleMan')">Choose Single Man — R299</button></div>
+<button class="btn btn-outline" onclick="installApp()">📲 Install App on My Phone</button>
+<button class="btn btn-outline" onclick="openAuth('Login')">Already a Member? Login</button>
 <a class="btn btn-outline" target="_blank" href="https://wa.me/27735827631?text=Hi%2C%20I%20would%20like%20an%20invite%20to%20The%20Golden%20Crown%20Club">WhatsApp for Invite</a>
-<p class="note">Gold <b>R149</b> • Platinum <b>R249</b> • Single Men <b>R299</b><br>Durban • Cape Town • Johannesburg • Pretoria<br><span id="connStatus">Connecting…</span></p>
+<p class="note">Durban • Cape Town • Johannesburg • Pretoria<br><span id="connStatus">Connecting…</span></p>
 </div></section>
 
 <section id="paywall"><div class="wrap" id="paywallInner"></div></section>
@@ -58,7 +61,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 </div>
 <label>Email</label><input id="fEmail" autocomplete="email"><label>Password</label><input id="fPass" type="password" autocomplete="current-password">
 <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
-<button class="btn" onclick="submitAuth()">Continue</button><button class="btn btn-outline" onclick="closeAuth()">Back</button>
+<button class="btn" onclick="submitAuth()">Continue</button><button class="btn btn-outline" onclick="forgotPass()">Forgot Password</button><button class="btn btn-outline" onclick="closeAuth()">Back</button>
 </div></div>
 
 <section id="setup"><div class="wrap"><div class="card"><h2>Create Your Profile</h2><p id="setupNote"></p>
@@ -106,7 +109,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <script>
 const SUPABASE_URL="https://efswyjdxftlpurrzugna.supabase.co";
 const SUPABASE_KEY="sb_publishable__R8KOTfuyS62sa0rNiz3AQ_-RJjGRVt";
-const PAYSTACK={gold:"PASTE_PAYSTACK_GOLD_R149_LINK",platinum:"PASTE_PAYSTACK_PLATINUM_R249_LINK",singleMan:"PASTE_PAYSTACK_SINGLE_MAN_R299_LINK"};
+const PAYSTACK={gold:"https://paystack.shop/pay/goldencrown-gold",platinum:"https://paystack.shop/pay/goldencrown-platinum",singleMan:"https://paystack.shop/pay/goldencrown-single"};
 const WHATSAPP="27735827631";
 let sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let mode="Login",currentUser=null,currentProfile=null,pendingPhotos=[],allProfiles=[],blockedSet=new Set(),signedCache={};
@@ -123,6 +126,17 @@ function getLooking(cls){return [...document.querySelectorAll("."+cls+":checked"
 function setLooking(cls,val){let a=(val||"").split(",").map(s=>s.trim());document.querySelectorAll("."+cls).forEach(c=>c.checked=a.includes(c.value))}
 function syncPlanOptions(){let t=$("fType").value;$("fPlan").innerHTML=t==="Single Man"?`<option>Platinum — 5 photos</option>`:`<option>Gold — 3 photos</option><option>Platinum — 5 photos</option>`}
 syncPlanOptions();
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+async function installApp(){
+ if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}
+ alert('To install:\n\nAndroid: tap ⋮ menu > Install app / Add to Home screen\n\niPhone: tap Share > Add to Home Screen\n\nThen open The Golden Crown Club from your home screen icon.');
+}
+function chooseGate(choice){
+ openAuth('Sign Up');
+ if(choice==='SingleMan'){$('fType').value='Single Man';syncPlanOptions()}
+ else{$('fType').value='Couple';syncPlanOptions();$('fPlan').value=choice==='Gold'?'Gold — 3 photos':'Platinum — 5 photos'}
+}
 async function checkConn(){let r=await sb.from("profiles").select("id").limit(1);$("connStatus").textContent=r.error?"Connection issue — refresh":"Connected"}
 function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>$(id).style.display="none")}
 function openAuth(m){mode=m;$("authTitle").textContent=m;$("signupFields").style.display=m==="Sign Up"?"block":"none";$("authModal").classList.add("open")}
@@ -142,6 +156,7 @@ async function submitAuth(){
  let {error}=await sb.auth.signInWithPassword({email,password:pass});if(error)return showErr(error.message);
  closeAuth();await loadSession();
 }
+async function forgotPass(){let email=$("fEmail").value.trim().toLowerCase();if(!email)return showErr("Enter your email first, then tap Forgot Password");let r=await sb.auth.resetPasswordForEmail(email,{redirectTo:"https://goldencrown.akchally.com/"});if(r.error)return showErr(r.error.message);$("authOk").textContent="Password reset email sent. Check inbox + spam.";$("authOk").style.display="block"}
 async function loadSession(){
  let {data:{user}}=await sb.auth.getUser();currentUser=user;
  if(!user){hideAll();if($("splash").style.display==="none")$("gate").style.display="flex";return}
@@ -176,13 +191,12 @@ async function choosePlan(plan){
 }
 function payNow(){
  let link=currentProfile.profile_type==="Single Man"?PAYSTACK.singleMan:isPlat(currentProfile.plan)?PAYSTACK.platinum:PAYSTACK.gold;
- if(link.startsWith("PASTE_"))return alert("Paystack link not added yet — WhatsApp 073 582 7631 to pay.");
  window.open(link,"_blank");
 }
 function openSetup(){hideAll();$("setup").style.display="block";$("sCouple").value=currentProfile.couple_name;$("sCity").value=currentProfile.city;$("sAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,"");setLooking("lookForSetup",currentProfile.looking_for||"");pendingPhotos=[...(currentProfile.photos||[])];renderGrid("setupPhotos");$("setupNote").textContent=currentProfile.is_approved?"":"Your profile stays hidden until approved."}
 async function finishSetup(){
  let lf=getLooking("lookForSetup");
- let upd={couple_name:$("sCouple").value.trim()||currentProfile.couple_name,city:$("sCity").value,about:$("sAbout").value,photos:pendingPhotos,looking_for:lf};
+ let upd={couple_name:$("sCouple").value.trim()||currentProfile?.couple_name||"Member",city:$("sCity").value,about:$("sAbout").value,photos:pendingPhotos,looking_for:lf};
  let r=await sb.from("profiles").update(upd).eq("id",currentUser.id);if(r.error)return alert(r.error.message);
  Object.assign(currentProfile,upd);
  if(currentProfile.is_approved||currentProfile.is_admin)enterApp();else{showPaywall();alert("Profile saved. Awaiting approval.")}
