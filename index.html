@@ -3,48 +3,50 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Golden Crown Club</title>
 <meta property="og:title" content="The Golden Crown Club">
-<meta property="og:description" content="Invite-only. 18+ only. Gold R149 / Platinum R249 / Single Men R299.">
-<meta property="og:image" content="logo.png">
+<meta property="og:description" content="Invite-only. 18+ only. Gold R149 / Platinum R249. Single men Platinum only.">
+<meta property="og:image" content="https://goldencrown.akchally.com/logo.png"><meta property="og:url" content="https://goldencrown.akchally.com/">
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0a0a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}body{overscroll-behavior-y:none}body{background:#0a0a0a;color:#f5ead1;font-family:Georgia,serif}button,a{font-family:Arial;cursor:pointer}
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center}#splash video{width:100%;height:100%;object-fit:cover}#splash span{position:absolute;bottom:28px;right:20px;font-family:Arial;font-size:12px;opacity:.7}
 #gate{min-height:100vh;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}.wrap{max-width:560px;margin:0 auto;padding:16px}.gate-wrap{max-width:480px;width:100%}
-.gate-logo{width:min(300px,82vw);display:block;margin:0 auto 18px;border-radius:50%}.slogan{font-size:12px;letter-spacing:.35em;color:#c9a86a;text-transform:uppercase;margin-bottom:14px}
-h1{font-weight:400;font-size:36px;line-height:1.15;margin-bottom:24px}.btn{display:block;width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#e6c87a,#c9a86a);color:#000;font-weight:700;padding:16px;border-radius:999px;border:0;font-size:16px;text-align:center;text-decoration:none}
-.btn-outline{background:transparent;color:#f5ead1;border:1px solid #c9a86a}.btn-small{padding:10px 14px;font-size:13px;width:auto;display:inline-block;margin:4px}
-.note{font-size:12px;opacity:.65;margin-top:14px;line-height:1.6;font-family:Arial}.note b{color:#c9a86a}
-#app,#admin,#setup,#paywall{display:none}.top{position:sticky;top:0;background:rgba(10,10,10,.97);border-bottom:1px solid #2a2416;padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:20}.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}.top b{letter-spacing:.14em;font-size:14px}.top small{display:block;font-size:9px;letter-spacing:.28em;color:#c9a86a;font-family:Arial}.spacer{flex:1}
-.profile-icon{width:44px;height:44px;border-radius:50%;border:1.5px solid #d4af5e;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer}.profile-icon img{width:100%;height:100%;object-fit:cover}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:65px;z-index:15;background:rgba(10,10,10,.97);padding:8px 0;margin:10px 0 16px}.tabs button{background:#1a1a1a;color:#f5ead1;border:1px solid #333;padding:10px 12px;border-radius:999px}.tabs button.active{background:#d4af5e;color:#000}
+.gate-logo{width:min(300px,82vw);display:block;margin:0 auto 18px;border-radius:50%}.slogan{font-size:12px;letter-spacing:.35em;color:#b08d3e;text-transform:uppercase;margin-bottom:14px}
+h1{font-weight:400;font-size:36px;line-height:1.15;margin-bottom:24px}.btn{display:block;width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#e3c878,#b08d3e);color:#000;font-weight:700;padding:16px;border-radius:999px;border:0;font-size:16px;text-align:center;text-decoration:none}
+.btn-outline{background:transparent;color:#f5ead1;border:1px solid #b08d3e}.btn-small{padding:10px 14px;font-size:13px;width:auto;display:inline-block;margin:4px}
+.note{font-size:12px;opacity:.65;margin-top:14px;line-height:1.6;font-family:Arial}.note b{color:#b08d3e}
+#app,#admin,#setup,#paywall{display:none}.top{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #2a2416;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.55);display:flex;align-items:center;gap:12px;z-index:20}.top img{width:44px;height:44px;border-radius:50%;object-fit:cover}.top b{letter-spacing:.14em;font-size:14px}.top small{display:block;font-size:9px;letter-spacing:.28em;color:#b08d3e;font-family:Arial}.spacer{flex:1}
+.profile-icon{width:44px;height:44px;border-radius:50%;border:1.5px solid #c5a253;overflow:hidden;background:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer}.profile-icon img{width:100%;height:100%;object-fit:cover}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:15;background:#0a0a0a;padding:10px 2px;margin:0 -16px 16px;padding-left:16px;padding-right:16px;border-bottom:1px solid #2a2416;box-shadow:0 8px 18px rgba(0,0,0,.5)}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap;flex:0 0 auto}.tabs button{background:#1a1a1a;color:#f5ead1;border:1px solid #333;padding:10px 12px;border-radius:999px}.tabs button.active{background:#c5a253;color:#000}
 .card{background:linear-gradient(180deg,#171713,#101010);border:1px solid #2a2416;border-radius:20px;padding:18px;margin-bottom:14px}.card h2{font-size:20px;margin-bottom:8px}.card p{font-family:Arial;font-size:14px;line-height:1.6;opacity:.88}
-.pill{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;border-radius:999px;padding:4px 10px;font-family:Arial;font-size:11px;margin:4px 4px 0 0}
+.pill{display:inline-block;border:1px solid #a9822f;color:#e8cf8a;background:linear-gradient(180deg,rgba(197,162,83,.22),rgba(169,130,47,.10));font-weight:700;letter-spacing:.04em;border-radius:999px;padding:4px 10px;font-family:Arial;font-size:11px;margin:4px 4px 0 0}
 input,select,textarea{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:12px;margin:8px 0;font-family:Arial}label{font-family:Arial;font-size:12px;opacity:.75}
-.couple{display:flex;gap:12px;align-items:center}.avatar{width:68px;height:68px;min-width:68px;border-radius:50%;background:#d4af5e;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;border:2px solid #c9a86a}.avatar img{width:100%;height:100%;object-fit:cover}
-.chat{border:1px solid #2a2416;border-radius:12px;padding:12px;margin-top:10px;font-family:Arial}.msg{background:#1f1a10;padding:10px;border-radius:12px;margin:8px 0;font-size:14px;word-break:break-word}.msg.me{background:#d4af5e;color:#000}
-.small{font-family:Arial;font-size:12px;opacity:.65}.gold{color:#d4af5e}.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff}.row button.goldbtn{background:#d4af5e;color:#000;border:0;font-weight:700}
+.couple{display:flex;gap:12px;align-items:center}.avatar{width:68px;height:68px;min-width:68px;border-radius:50%;background:#c5a253;color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;border:2px solid #b08d3e}.avatar img{width:100%;height:100%;object-fit:cover}
+.chat{border:1px solid #2a2416;border-radius:12px;padding:12px;margin-top:10px;font-family:Arial}.msg{background:#1f1a10;padding:10px;border-radius:12px;margin:8px 0;font-size:14px;word-break:break-word}.msg.me{background:#c5a253;color:#000}
+.small{font-family:Arial;font-size:12px;opacity:.65}.gold{color:#c5a253}.row{display:flex;gap:8px}.row button{flex:1;padding:12px;border-radius:999px;border:1px solid #333;background:#222;color:#fff}.row button.goldbtn{background:#c5a253;color:#000;border:0;font-weight:700}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:20px;z-index:60;overflow:auto}.modal.open{display:flex}.modal-box{background:#141414;border:1px solid #2a2416;border-radius:20px;padding:22px;max-width:460px;width:100%;margin:auto}.err{color:#ff8a8a;font-family:Arial;font-size:13px;display:none}.ok{color:#9be7a8;font-family:Arial;font-size:13px;display:none}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.photo-slot{aspect-ratio:1;border:1.5px dashed #444;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:#1a1a1a;font-size:28px;cursor:pointer}.photo-slot img{width:100%;height:100%;object-fit:cover}.photo-slot span{position:absolute;bottom:4px;right:6px;font-size:16px;background:rgba(0,0,0,.65);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
 .cover{width:100%;height:180px;border-radius:16px;object-fit:cover;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
 footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.5}
 </style></head><body>
 
-<div id="splash" onclick="endSplash()"><video id="introVid" src="intro.mp4" autoplay muted playsinline poster="logo.png"></video><span>Tap to skip</span></div>
+<div id="splash" onclick="endSplash()"><video id="introVid" src="intro.mp4" autoplay muted playsinline></video><span>Tap to skip</span></div>
 
 <section id="gate"><div class="gate-wrap">
 <img src="logo.png" class="gate-logo" alt="The Golden Crown Club">
 <div class="slogan">Invite Only • 18+</div><h1>The Golden Crown Club</h1>
-<button class="btn" onclick="openAuth('Login')">Login</button>
-<button class="btn btn-outline" onclick="openAuth('Sign Up')">Request Access</button>
+<div class="card" style="text-align:left"><h2>GOLD — R149/month</h2><p>Couples & Single Women • 3 photos • Discover • Messages</p><button class="btn" onclick="chooseGate('Gold')">Choose Gold — R149</button></div>
+<div class="card" style="text-align:left"><h2>PLATINUM — R249/month</h2><p>Couples, Single Women & Single Men • 5 photos • CHAT • Priority</p><button class="btn" onclick="chooseGate('Platinum')">Choose Platinum — R249</button></div>
+<button class="btn btn-outline" onclick="installApp()">📲 Install App on My Phone</button>
+<button class="btn btn-outline" onclick="openAuth('Login')">Already a Member? Login</button>
 <a class="btn btn-outline" target="_blank" href="https://wa.me/27735827631?text=Hi%2C%20I%20would%20like%20an%20invite%20to%20The%20Golden%20Crown%20Club">WhatsApp for Invite</a>
-<p class="note">Gold <b>R149</b> • Platinum <b>R249</b> • Single Men <b>R299</b><br>Durban • Cape Town • Johannesburg • Pretoria<br><span id="connStatus">Connecting…</span></p>
+<p class="note">Durban • Cape Town • Johannesburg • Pretoria<br><span id="connStatus">Connecting…</span></p>
 </div></section>
 
 <section id="paywall"><div class="wrap" id="paywallInner"></div></section>
 
 <div class="modal" id="termsModal"><div class="modal-box"><h2>Terms + Privacy</h2>
-<p style="font-family:Arial;font-size:13px;line-height:1.6"><b>18+ only.</b> Invite-only. Gold R149/mo, Platinum R249/mo, Single Men Platinum R299/mo via Paystack. Access is approved personally after payment is confirmed.<br><br><b>Privacy:</b> No screenshots, no sharing member photos, chats or identities outside the app. Breach = removal without refund.<br><br><b>Safety:</b> Block and Report are available on every profile.<br><br><b>Contact:</b> WhatsApp 073 582 7631</p>
+<p style="font-family:Arial;font-size:13px;line-height:1.6"><b>18+ only.</b> Invite-only. Gold R149/mo, Platinum R249/mo via Paystack. Single men may join on Platinum only. Access is approved personally after payment is confirmed.<br><br><b>Privacy:</b> No screenshots, no sharing member photos, chats or identities outside the app. Breach = removal without refund.<br><br><b>Safety:</b> Block and Report are available on every profile.<br><br><b>Contact:</b> WhatsApp 073 582 7631</p>
 <button class="btn" onclick="document.getElementById('termsModal').classList.remove('open')">Got it</button></div></div>
 
 <div class="modal" id="authModal"><div class="modal-box"><h2 id="authTitle">Login</h2>
@@ -54,11 +56,11 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <label>City</label><select id="fCity"><option>Durban</option><option>Cape Town</option><option>Johannesburg</option><option>Pretoria</option></select>
 <label>Membership</label><select id="fPlan"></select>
 <label><input type="checkbox" id="fAge" style="width:auto"> I confirm I am 18+ (both partners if a couple)</label><br>
-<label><input type="checkbox" id="fTerms" style="width:auto"> I agree to <a href="#" onclick="document.getElementById('termsModal').classList.add('open');return false" style="color:#d4af5e">Terms + Privacy</a></label>
+<label><input type="checkbox" id="fTerms" style="width:auto"> I agree to <a href="#" onclick="document.getElementById('termsModal').classList.add('open');return false" style="color:#c5a253">Terms + Privacy</a></label>
 </div>
 <label>Email</label><input id="fEmail" autocomplete="email"><label>Password</label><input id="fPass" type="password" autocomplete="current-password">
 <p class="err" id="authErr"></p><p class="ok" id="authOk"></p>
-<button class="btn" onclick="submitAuth()">Continue</button><button class="btn btn-outline" onclick="closeAuth()">Back</button>
+<button class="btn" onclick="submitAuth()">Continue</button><button class="btn btn-outline" onclick="forgotPass()">Forgot Password</button><button class="btn btn-outline" onclick="closeAuth()">Back</button>
 </div></div>
 
 <section id="setup"><div class="wrap"><div class="card"><h2>Create Your Profile</h2><p id="setupNote"></p>
@@ -106,7 +108,7 @@ footer{padding:24px;text-align:center;font-family:Arial;font-size:11px;opacity:.
 <script>
 const SUPABASE_URL="https://efswyjdxftlpurrzugna.supabase.co";
 const SUPABASE_KEY="sb_publishable__R8KOTfuyS62sa0rNiz3AQ_-RJjGRVt";
-const PAYSTACK={gold:"PASTE_PAYSTACK_GOLD_R149_LINK",platinum:"PASTE_PAYSTACK_PLATINUM_R249_LINK",singleMan:"PASTE_PAYSTACK_SINGLE_MAN_R299_LINK"};
+const PAYSTACK={gold:"https://paystack.shop/pay/goldencrown-gold",platinum:"https://paystack.shop/pay/goldencrown-platinum",singleMan:"https://paystack.shop/pay/goldencrown-platinum"};
 const WHATSAPP="27735827631";
 let sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let mode="Login",currentUser=null,currentProfile=null,pendingPhotos=[],allProfiles=[],blockedSet=new Set(),signedCache={};
@@ -114,7 +116,7 @@ const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function isPlat(p){return (p||"").includes("Platinum")}
 function maxPhotos(){return isPlat(currentProfile?.plan)?5:3}
-function priceFor(plan,type){if(type==="Single Man")return 299;return isPlat(plan)?249:149}
+function priceFor(plan,type){return isPlat(plan)?249:149}
 function endSplash(){if($("splash").style.display==="none")return;$("splash").style.display="none";if(!currentUser)$("gate").style.display="flex"}
 setTimeout(endSplash,5200);$("introVid").addEventListener("ended",endSplash);$("introVid").addEventListener("error",()=>setTimeout(endSplash,800));
 function lookHtml(cls){return ["Date nights","Weekends away","Parties"].map(v=>`<label style="display:block;margin:6px 0"><input type="checkbox" class="${cls}" value="${v}" style="width:auto"> ${v}</label>`).join("")}
@@ -123,6 +125,17 @@ function getLooking(cls){return [...document.querySelectorAll("."+cls+":checked"
 function setLooking(cls,val){let a=(val||"").split(",").map(s=>s.trim());document.querySelectorAll("."+cls).forEach(c=>c.checked=a.includes(c.value))}
 function syncPlanOptions(){let t=$("fType").value;$("fPlan").innerHTML=t==="Single Man"?`<option>Platinum — 5 photos</option>`:`<option>Gold — 3 photos</option><option>Platinum — 5 photos</option>`}
 syncPlanOptions();
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+async function installApp(){
+ if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}
+ alert('To install:\n\nAndroid: tap ⋮ menu > Install app / Add to Home screen\n\niPhone: tap Share > Add to Home Screen\n\nThen open The Golden Crown Club from your home screen icon.');
+}
+function chooseGate(choice){
+ openAuth('Sign Up');
+ if(choice==='SingleMan'){$('fType').value='Single Man';syncPlanOptions()}
+ else{$('fType').value='Couple';syncPlanOptions();$('fPlan').value=choice==='Gold'?'Gold — 3 photos':'Platinum — 5 photos'}
+}
 async function checkConn(){let r=await sb.from("profiles").select("id").limit(1);$("connStatus").textContent=r.error?"Connection issue — refresh":"Connected"}
 function hideAll(){["gate","app","admin","setup","paywall"].forEach(id=>$(id).style.display="none")}
 function openAuth(m){mode=m;$("authTitle").textContent=m;$("signupFields").style.display=m==="Sign Up"?"block":"none";$("authModal").classList.add("open")}
@@ -142,6 +155,7 @@ async function submitAuth(){
  let {error}=await sb.auth.signInWithPassword({email,password:pass});if(error)return showErr(error.message);
  closeAuth();await loadSession();
 }
+async function forgotPass(){let email=$("fEmail").value.trim().toLowerCase();if(!email)return showErr("Enter your email first, then tap Forgot Password");let r=await sb.auth.resetPasswordForEmail(email,{redirectTo:"https://goldencrown.akchally.com/"});if(r.error)return showErr(r.error.message);$("authOk").textContent="Password reset email sent. Check inbox + spam.";$("authOk").style.display="block"}
 async function loadSession(){
  let {data:{user}}=await sb.auth.getUser();currentUser=user;
  if(!user){hideAll();if($("splash").style.display==="none")$("gate").style.display="flex";return}
@@ -154,7 +168,7 @@ async function loadSession(){
 }
 function planCards(){
  let type=currentProfile.profile_type||"Couple";
- if(type==="Single Man")return `<div class="card" style="text-align:left"><h2>PLATINUM SINGLE MAN — R299/month</h2><p>5 photos • Discover • Messages • CHAT</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R299</button></div>`;
+ if(type==="Single Man")return `<div class="card" style="text-align:left"><h2>PLATINUM — R249/month</h2><p>Single men join on Platinum only • 5 photos • Discover • Messages • CHAT</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R249</button></div>`;
  return `<div class="card" style="text-align:left"><h2>GOLD — R149/month</h2><p>3 photos • Discover • Messages • Block & Report</p><button class="btn" onclick="choosePlan('Gold — 3 photos')">Choose Gold — R149</button></div>
  <div class="card" style="text-align:left"><h2>PLATINUM — R249/month</h2><p>5 photos • Everything in Gold • CHAT • Priority</p><button class="btn" onclick="choosePlan('Platinum — 5 photos')">Choose Platinum — R249</button></div>`;
 }
@@ -176,13 +190,12 @@ async function choosePlan(plan){
 }
 function payNow(){
  let link=currentProfile.profile_type==="Single Man"?PAYSTACK.singleMan:isPlat(currentProfile.plan)?PAYSTACK.platinum:PAYSTACK.gold;
- if(link.startsWith("PASTE_"))return alert("Paystack link not added yet — WhatsApp 073 582 7631 to pay.");
  window.open(link,"_blank");
 }
 function openSetup(){hideAll();$("setup").style.display="block";$("sCouple").value=currentProfile.couple_name;$("sCity").value=currentProfile.city;$("sAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,"");setLooking("lookForSetup",currentProfile.looking_for||"");pendingPhotos=[...(currentProfile.photos||[])];renderGrid("setupPhotos");$("setupNote").textContent=currentProfile.is_approved?"":"Your profile stays hidden until approved."}
 async function finishSetup(){
  let lf=getLooking("lookForSetup");
- let upd={couple_name:$("sCouple").value.trim()||currentProfile.couple_name,city:$("sCity").value,about:$("sAbout").value,photos:pendingPhotos,looking_for:lf};
+ let upd={couple_name:$("sCouple").value.trim()||currentProfile?.couple_name||"Member",city:$("sCity").value,about:$("sAbout").value,photos:pendingPhotos,looking_for:lf};
  let r=await sb.from("profiles").update(upd).eq("id",currentUser.id);if(r.error)return alert(r.error.message);
  Object.assign(currentProfile,upd);
  if(currentProfile.is_approved||currentProfile.is_admin)enterApp();else{showPaywall();alert("Profile saved. Awaiting approval.")}
@@ -232,7 +245,7 @@ function showTab(id,btn){
  if(id==="chat"&&!isPlat(currentProfile.plan)&&!currentProfile.is_admin)return alert("CHAT is Platinum only");
  ["discover","matches","chat","planner","profile"].forEach(t=>$(t).style.display=t===id?"block":"none");
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn?.classList.add("active");
- if(id==="chat")renderChatTopics();if(id==="matches")renderMatches();
+ if(id==="chat")renderChatTopics();if(id==="matches")renderMatches();if(id==="profile")renderSocial();
 }
 function badge(c){return `<span class="pill">${isPlat(c.plan)?"★ PLATINUM":"GOLD"}</span><span class="pill">✓ VERIFIED</span><span class="pill">${esc(c.profile_type||"Couple")}</span>`}
 async function renderDiscover(){
@@ -291,10 +304,14 @@ async function renderSocial(){
  let ids=(window._myBlocks||[]).map(b=>b.blocked_id),names={};
  if(ids.length){let p=await sb.from("profiles").select("id,couple_name").in("id",ids);(p.data||[]).forEach(x=>names[x.id]=x.couple_name)}
  $("blockedList").innerHTML=ids.map(id=>`<p class="small">${esc(names[id]||"Member")} <button class="btn btn-small btn-outline" onclick="unblock('${id}')">Unblock</button></p>`).join("")||`<p class="small">No blocked profiles.</p>`;
- let f=await sb.from("follows").select("following:profiles!follows_following_id_fkey(couple_name,city)").eq("follower_id",currentUser.id);
- $("followingList").innerHTML=(f.data||[]).map(x=>`<p class="small">${esc(x.following?.couple_name||"Member")} — ${esc(x.following?.city||"")}</p>`).join("")||`<p class="small">Not following anyone yet.</p>`;
- let fr=await sb.from("follows").select("follower:profiles!follows_follower_id_fkey(couple_name,city)").eq("following_id",currentUser.id);
- $("followersList").innerHTML=(fr.data||[]).map(x=>`<p class="small">${esc(x.follower?.couple_name||"Member")} — ${esc(x.follower?.city||"")}</p>`).join("")||`<p class="small">No followers yet.</p>`;
+ let f=await sb.from("follows").select("following_id").eq("follower_id",currentUser.id);
+ let fids=(f.data||[]).map(x=>x.following_id),fmap={};
+ if(fids.length){let fp=await sb.from("profiles").select("id,couple_name,city").in("id",fids);(fp.data||[]).forEach(x=>fmap[x.id]=x)}
+ $("followingList").innerHTML=f.error?`<p class="small">${esc(f.error.message)}</p>`:fids.map(id=>`<p class="small">${esc(fmap[id]?.couple_name||"Member")} — ${esc(fmap[id]?.city||"")}</p>`).join("")||`<p class="small">Not following anyone yet.</p>`;
+ let fr=await sb.from("follows").select("follower_id").eq("following_id",currentUser.id);
+ let rids=(fr.data||[]).map(x=>x.follower_id),rmap={};
+ if(rids.length){let rp=await sb.from("profiles").select("id,couple_name,city").in("id",rids);(rp.data||[]).forEach(x=>rmap[x.id]=x)}
+ $("followersList").innerHTML=fr.error?`<p class="small">${esc(fr.error.message)}</p>`:rids.map(id=>`<p class="small">${esc(rmap[id]?.couple_name||"Member")} — ${esc(rmap[id]?.city||"")}</p>`).join("")||`<p class="small">No followers yet.</p>`;
 }
 async function loadProfileForm(){
  $("pCouple").value=currentProfile.couple_name;$("pCity").value=currentProfile.city;$("pAbout").value=(currentProfile.about||"").replace(/^Looking for:.*\n/,"");
